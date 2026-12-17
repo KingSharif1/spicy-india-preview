@@ -58,6 +58,7 @@ h1,h2,h3{font-family:"Yeseva One",Georgia,"Times New Roman",serif;font-weight:40
 .strip-item .ic svg{width:22px;height:22px}
 .strip-item b{display:block;font-size:16px;line-height:1.3}
 .strip-item span{display:block;font-size:14px;color:var(--ink-2);line-height:1.35}
+.hours-item span{white-space:nowrap}
 .strip-item a{text-decoration:none}
 .strip-actions{display:flex;gap:10px}
 
@@ -183,10 +184,10 @@ section{padding:64px 0}
   .strip-item b,.strip-item span{white-space:nowrap}
 
   section{padding:44px 0}
-  .photos{grid-template-columns:1fr 1fr;grid-template-rows:auto}
-  .photos figure{aspect-ratio:1/1}
-  .photos .tall{grid-row:auto;grid-column:span 2;aspect-ratio:760/420}
-  .photos .south{grid-column:span 2;aspect-ratio:1400/534;background:#fff}
+  .photos{grid-template-columns:1fr;grid-template-rows:auto}
+  .photos figure{aspect-ratio:956/420}
+  .photos .tall{grid-row:auto;grid-column:auto;aspect-ratio:760/420}
+  .photos .south{grid-column:auto;aspect-ratio:1400/534;background:#fff}
   .about-band{margin-top:44px}
   .about,.cards,.visit-grid,.items{grid-template-columns:1fr}
   .visit-grid .card.wide{grid-column:auto}
