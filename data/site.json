@@ -1,0 +1,52 @@
+{
+  "name": "Spicy India",
+  "tagline": "ADD SPICE TO LIFE",
+  "phone": "(325) 215-4770",
+  "phoneTel": "+13252154770",
+  "address": "243 W Stamford St",
+  "city": "Abilene, TX 79601",
+  "orderUrl": "https://www.orderspicyindia.com/",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Spicy+India+243+W+Stamford+St+Abilene+TX+79601",
+  "closedNote": "Closed Tuesdays",
+  "heroHours": "Mon, Wed–Sun 11 AM–3 PM & 5 PM–10 PM",
+  "businessHours": [
+    {
+      "days": "Monday",
+      "times": [
+        "11:00 AM – 3:00 PM",
+        "5:00 PM – 10:00 PM"
+      ]
+    },
+    {
+      "days": "Tuesday",
+      "closed": true
+    },
+    {
+      "days": "Wednesday – Sunday",
+      "times": [
+        "11:00 AM – 3:00 PM",
+        "5:00 PM – 10:00 PM"
+      ]
+    }
+  ],
+  "carryoutHours": [
+    {
+      "days": "Monday",
+      "times": [
+        "11:00 AM – 2:30 PM",
+        "5:00 PM – 9:30 PM"
+      ]
+    },
+    {
+      "days": "Tuesday",
+      "closed": true
+    },
+    {
+      "days": "Wednesday – Sunday",
+      "times": [
+        "11:00 AM – 2:30 PM",
+        "5:00 PM – 9:30 PM"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,663 @@
+[
+ {
+  "cat": "APPETIZERS - VEGETARIAN",
+  "items": [
+   {
+    "name": "Samosa",
+    "desc": "",
+    "price": "$4.99",
+    "upg": "false"
+   },
+   {
+    "name": "Cut Mirchi",
+    "desc": "Batter-fried green peppers cut into small pieces.",
+    "price": "$6.99",
+    "upg": "false"
+   },
+   {
+    "name": "Onion Pakora",
+    "desc": "Batter-fried sliced onions mixed with basin flour and spices.",
+    "price": "$6.99",
+    "upg": "false"
+   },
+   {
+    "name": "Spinach Pakora",
+    "desc": "Batter-fried spinach mixed with basin flour and spices.",
+    "price": "$6.99",
+    "upg": "false"
+   },
+   {
+    "name": "Paneer Pakora",
+    "desc": "Batter-fried sliced paneer mixed with basin flour and spices.",
+    "price": "$9.99",
+    "upg": "false"
+   },
+   {
+    "name": "Vegetable Manchurian",
+    "desc": "Batter-fried mixed vegetables tossed with onion, bell peppers, and special Manchurian sauce.",
+    "price": "$9.99",
+    "upg": "false"
+   },
+   {
+    "name": "Gobi Manchurian",
+    "desc": "Batter-fried cauliflower tossed with onion, bell peppers, and special Manchurian sauce.",
+    "price": "$9.99",
+    "upg": "false"
+   },
+   {
+    "name": "Baby Corn Manchurian",
+    "desc": "Cut baby corn batter-fried and tossed with chili sauce.",
+    "price": "$9.99",
+    "upg": "false"
+   },
+   {
+    "name": "Chilli Paneer",
+    "desc": "Cubes of Indian cottage cheese tossed with 65 sauce.",
+    "price": "$10.99",
+    "upg": "false"
+   },
+   {
+    "name": "Samosa Chat",
+    "desc": "",
+    "price": "$7.99",
+    "upg": "false"
+   },
+   {
+    "name": "Papidi Chat",
+    "desc": "",
+    "price": "$7.99",
+    "upg": "false"
+   },
+   {
+    "name": "Bhele Poori",
+    "desc": "",
+    "price": "$7.99",
+    "upg": "false"
+   }
+  ]
+ },
+ {
+  "cat": "BIRIYANI",
+  "items": [
+   {
+    "name": "Vegetable Dum Biryani",
+    "desc": "",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Spicy India Chicken Dum Biryani",
+    "desc": "",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Spicy India Boneless Chicken Biryani",
+    "desc": "",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Goat Dum Biryani",
+    "desc": "",
+    "price": "$17.99",
+    "upg": "false"
+   },
+   {
+    "name": "Shrimp Dum Biryani",
+    "desc": "",
+    "price": "$15.99",
+    "upg": "false"
+   },
+   {
+    "name": "Fish Biryani",
+    "desc": "",
+    "price": "$15.99",
+    "upg": "false"
+   },
+   {
+    "name": "Egg Dum Biryani",
+    "desc": "",
+    "price": "$11.99",
+    "upg": "false"
+   },
+   {
+    "name": "Lamb Biryani",
+    "desc": "",
+    "price": "$17.99",
+    "upg": "false"
+   }
+  ]
+ },
+ {
+  "cat": "KEBABS",
+  "items": [
+   {
+    "name": "Chicken Tikka Kebab",
+    "desc": "",
+    "price": "$15.99",
+    "upg": "false"
+   },
+   {
+    "name": "Hariyali Kebab",
+    "desc": "",
+    "price": "$16.99",
+    "upg": "false"
+   },
+   {
+    "name": "Malai Kebab",
+    "desc": "",
+    "price": "$16.99",
+    "upg": "false"
+   },
+   {
+    "name": "Chicken Tandoori Kebab",
+    "desc": "",
+    "price": "$15.99",
+    "upg": "false"
+   },
+   {
+    "name": "Kebab Platter",
+    "desc": "",
+    "price": "$16.99",
+    "upg": "false"
+   },
+   {
+    "name": "Sheek Kabab",
+    "desc": "",
+    "price": "$13.99",
+    "upg": "false"
+   }
+  ]
+ },
+ {
+  "cat": "ENTREES - VEGETARIAN CURRIES",
+  "items": [
+   {
+    "name": "Mirch Ka Salan",
+    "desc": "Chiles and peanuts cooked with dry coconut, cumin seeds, and bay leaf.",
+    "price": "$10.99",
+    "upg": "false"
+   },
+   {
+    "name": "Mushroom Mutter Masala",
+    "desc": "Mushroom and green peas cooked in butter sauce.",
+    "price": "$13.99",
+    "upg": "false"
+   },
+   {
+    "name": "Kadai Vegetable",
+    "desc": "Vegetables, onion, and peppers cooked in onion sauce.",
+    "price": "$13.99",
+    "upg": "false"
+   },
+   {
+    "name": "Malai Kofta",
+    "desc": "Golden brown cheeseball cooked in creamy sauce.",
+    "price": "$13.99",
+    "upg": "false"
+   },
+   {
+    "name": "Vegetable Korma",
+    "desc": "Vegetable and Indian cottage cheese cooked in a rich mild sauce with nuts and cream.",
+    "price": "$13.99",
+    "upg": "false"
+   },
+   {
+    "name": "Vegetable Chettinad",
+    "desc": "Vegetables cooked in a spicy chettinad sauce in a south Indian style.",
+    "price": "$13.99",
+    "upg": "false"
+   },
+   {
+    "name": "Dal-Tadka Indian Style",
+    "desc": "Dal-tadka - cooked yellow lentils tampered with oil and ghee along with fresh spices.",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Dal-Tomato Indian Style",
+    "desc": "Dal-tomato - cooked yellow lentils tampered with oil and ghee along with fresh spices.",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Dal-Spinach Indian Style",
+    "desc": "Dal-spinach - cooked yellow lentils tampered with oil and ghee along with fresh spices.",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Gongura Dal",
+    "desc": "Cooked gongura and yellow lentils tampered with oil and ghee along with fresh spices and tomatoes.",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Gutti Vankaya",
+    "desc": "Indian eggplant curry (Andhra style)",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Paneer Tikka Masala",
+    "desc": "Fried cottage cheese, bell peppers, and onion cubes cooked with butter creamy sauce.",
+    "price": "$13.99",
+    "upg": "false"
+   },
+   {
+    "name": "Palak Paneer",
+    "desc": "Cottage cheese cooked with blended Indian spices and spinach sauce.",
+    "price": "$13.99",
+    "upg": "false"
+   },
+   {
+    "name": "Mutter Paneer",
+    "desc": "Fried cottage cheese and green peas cooked in a creamy butter sauce.",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Paneer Butter Masala",
+    "desc": "Fried cottage cheese cooked in butter sauce.",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Aloo Gobi Curry",
+    "desc": "Potato and gobi cooked with traditional spices.",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Aloo Gobi Dry",
+    "desc": "",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Okra Masala",
+    "desc": "Fresh okra cooked south Indian style with a hint of tamarind.",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Okra Fry",
+    "desc": "Fresh okra fried and tossed with peanuts and coconut.",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Dal Makhani",
+    "desc": "",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Channa Masala",
+    "desc": "",
+    "price": "$12.99",
+    "upg": "false"
+   }
+  ]
+ },
+ {
+  "cat": "ENTREES - NON-VEGETARIAN CURRIES",
+  "items": [
+   {
+    "name": "Chicken Saag",
+    "desc": "Chicken cooked in a fresh spinach sauce.",
+    "price": "$13.99",
+    "upg": "false"
+   },
+   {
+    "name": "Chicken Kadai",
+    "desc": "Onion sauce made with special Indian spices, onions, and bell peppers.",
+    "price": "$13.99",
+    "upg": "false"
+   },
+   {
+    "name": "Chicken Tikka Masala",
+    "desc": "Chicken tikka cooked in a creamy sauce.",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Spicy India Chicken Curry",
+    "desc": "Chicken cooked with traditional Andhra spicy sauce.",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Chicken Chettinad",
+    "desc": "Chicken cooked in spicy chettinad sauce.",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Butter Chicken",
+    "desc": "Boneless tandoori chicken cooked in a creamy butter sauce.",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Gongura Chicken Curry",
+    "desc": "Chicken cooked with traditional Andhra spicy sauce and sour greens.",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Methi Chicken Curry",
+    "desc": "Chicken cooked with methi leaves with traditional Andhra spicy sauce and sour greens.",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Chicken Korma",
+    "desc": "Chicken and Indian cottage cheese cooked in a rich mild sauce with nuts and cream.",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Chicken Vindaloo",
+    "desc": "Curry made with chicken and potatoes flavored with a touch of vinegar and garlic.",
+    "price": "$14.99",
+    "upg": "false"
+   },
+   {
+    "name": "Spicy India Goat Curry",
+    "desc": "Spicy Indian curry with tender pieces of goat.",
+    "price": "$16.99",
+    "upg": "false"
+   },
+   {
+    "name": "Goat Rogan Josh",
+    "desc": "Goat cooked in a Kashmiri tradition with chili powder and ginger powder.",
+    "price": "$16.99",
+    "upg": "false"
+   },
+   {
+    "name": "Gongura Mutton",
+    "desc": "Goat cooked with traditional Andhra spicy sauce and sour greens.",
+    "price": "$16.99",
+    "upg": "false"
+   },
+   {
+    "name": "Lamb Vindaloo",
+    "desc": "Curry made with lamb and potatoes flavored with a touch of vinegar and garlic.",
+    "price": "$16.99",
+    "upg": "false"
+   },
+   {
+    "name": "Lamb Curry",
+    "desc": "Spiced Indian curry with tender pieces of lamb.",
+    "price": "$16.99",
+    "upg": "false"
+   },
+   {
+    "name": "Lamb Rogan Josh",
+    "desc": "Spiced Indian curry with tender pieces of lamb.",
+    "price": "$16.99",
+    "upg": "false"
+   },
+   {
+    "name": "Spicy India Fish Curry",
+    "desc": "Fish cooked in a coconut and tamarind paste.",
+    "price": "$15.99",
+    "upg": "false"
+   },
+   {
+    "name": "Shrimp Masala",
+    "desc": "Spiced shrimp cooked in south Indian style.",
+    "price": "$15.99",
+    "upg": "false"
+   },
+   {
+    "name": "Malabar Fish",
+    "desc": "Fish cooked in a coconut sauce garnished with curry leaves.",
+    "price": "$15.99",
+    "upg": "false"
+   },
+   {
+    "name": "Malabar Shrimp",
+    "desc": "Shrimp cooked in a coconut sauce garnished with curry leaves.",
+    "price": "$15.99",
+    "upg": "false"
+   },
+   {
+    "name": "Spicy India Shrimp Curry",
+    "desc": "",
+    "price": "$15.99",
+    "upg": "false"
+   },
+   {
+    "name": "Extra Meat",
+    "desc": "",
+    "price": "$2.00",
+    "upg": "false"
+   }
+  ]
+ },
+ {
+  "cat": "INDO CHINESE - FRIED RICE",
+  "items": [
+   {
+    "name": "Vegetable Fried Rice",
+    "desc": "",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Egg Fried Rice",
+    "desc": "",
+    "price": "$11.99",
+    "upg": "false"
+   },
+   {
+    "name": "Chicken Fried Rice",
+    "desc": "",
+    "price": "$13.99",
+    "upg": "false"
+   }
+  ]
+ },
+ {
+  "cat": "INDO CHINESE - NOODLES",
+  "items": [
+   {
+    "name": "Vegetable Noodles",
+    "desc": "",
+    "price": "$12.99",
+    "upg": "false"
+   },
+   {
+    "name": "Egg Noodles",
+    "desc": "",
+    "price": "$11.99",
+    "upg": "false"
+   },
+   {
+    "name": "Chicken Noodles",
+    "desc": "",
+    "price": "$13.99",
+    "upg": "false"
+   }
+  ]
+ },
+ {
+  "cat": "SOUTH INDIAN RICE",
+  "items": [
+   {
+    "name": "Curd Rice",
+    "desc": "",
+    "price": "$7.99",
+    "upg": "false"
+   },
+   {
+    "name": "Tamarind Rice",
+    "desc": "",
+    "price": "$7.99",
+    "upg": "false"
+   },
+   {
+    "name": "Lemon Rice",
+    "desc": "",
+    "price": "$7.99",
+    "upg": "false"
+   }
+  ]
+ },
+ {
+  "cat": "BREADS",
+  "items": [
+   {
+    "name": "Plain Naan",
+    "desc": "",
+    "price": "$1.99",
+    "upg": "false"
+   },
+   {
+    "name": "Butter Naan",
+    "desc": "",
+    "price": "$2.99",
+    "upg": "false"
+   },
+   {
+    "name": "Chilli Naan",
+    "desc": "",
+    "price": "$2.99",
+    "upg": "false"
+   },
+   {
+    "name": "Garlic Naan",
+    "desc": "",
+    "price": "$2.99",
+    "upg": "false"
+   },
+   {
+    "name": "Onion Kulcha",
+    "desc": "",
+    "price": "$3.00",
+    "upg": "false"
+   },
+   {
+    "name": "Bullet Naan (Garlic & Chilli)",
+    "desc": "",
+    "price": "$3.50",
+    "upg": "false"
+   }
+  ]
+ },
+ {
+  "cat": "Mango Lassi",
+  "items": [
+   {
+    "name": "Mango Lassi",
+    "desc": "",
+    "price": "$3.99",
+    "upg": "false"
+   },
+   {
+    "name": "Salt Lassi",
+    "desc": "",
+    "price": "$2.99",
+    "upg": "false"
+   },
+   {
+    "name": "Sweet Lassi",
+    "desc": "",
+    "price": "$2.99",
+    "upg": "false"
+   },
+   {
+    "name": "Coke",
+    "desc": "",
+    "price": "$1.99",
+    "upg": "false"
+   },
+   {
+    "name": "Diet Coke",
+    "desc": "",
+    "price": "$1.99",
+    "upg": "false"
+   },
+   {
+    "name": "Sprite",
+    "desc": "",
+    "price": "$1.99",
+    "upg": "false"
+   },
+   {
+    "name": "Chai Tea",
+    "desc": "",
+    "price": "$2.99",
+    "upg": "false"
+   },
+   {
+    "name": "Coffee",
+    "desc": "",
+    "price": "$2.99",
+    "upg": "false"
+   },
+   {
+    "name": "Sweet Tea",
+    "desc": "",
+    "price": "$1.99",
+    "upg": "false"
+   },
+   {
+    "name": "Unsweet Tea",
+    "desc": "",
+    "price": "$1.99",
+    "upg": "false"
+   },
+   {
+    "name": "Dr. Pepper",
+    "desc": "",
+    "price": "$1.99",
+    "upg": "false"
+   },
+   {
+    "name": "Lemonade",
+    "desc": "",
+    "price": "$1.99",
+    "upg": "false"
+   },
+   {
+    "name": "Fanta",
+    "desc": "",
+    "price": "$1.99",
+    "upg": "false"
+   },
+   {
+    "name": "Root Beer",
+    "desc": "",
+    "price": "$1.99",
+    "upg": "false"
+   }
+  ]
+ },
+ {
+  "cat": "DESSERTS",
+  "items": [
+   {
+    "name": "Gajar Halwa",
+    "desc": "",
+    "price": "$6.99",
+    "upg": "false"
+   },
+   {
+    "name": "Gulab Jamun",
+    "desc": "",
+    "price": "$6.99",
+    "upg": "false"
+   },
+   {
+    "name": "Rasmalai",
+    "desc": "",
+    "price": "$6.99",
+    "upg": "false"
+   }
+  ]
+ }
+]
