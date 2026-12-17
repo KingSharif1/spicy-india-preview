@@ -209,3 +209,112 @@ section{padding:64px 0}
   .visit-section{padding-top:24px}
   .visit-photo img{aspect-ratio:1140/520}
 }
+
+/* ===== Menu page: printed-menu look (green pages, orange ribbon headings, round photos) ===== */
+body[data-page="menu"]{
+  --pg:#426A2E; --pg-wave:#578A3C; --pg-deep:#345523;
+  --dish:#FFFFFF; --dish-desc:#E6F2DC; --price:#FFE39A;
+  background:var(--pg); color:var(--dish);
+}
+body[data-page="menu"] main{
+  background-color:var(--pg);
+  background-image:
+    radial-gradient(ellipse 70% 260px at 108% 40px, rgba(150,196,96,.28) 0 62%, transparent 63%),
+    radial-gradient(ellipse 46% 200px at -10% 520px, rgba(150,196,96,.22) 0 62%, transparent 63%),
+    radial-gradient(ellipse 60% 240px at 110% 1500px, rgba(150,196,96,.22) 0 62%, transparent 63%),
+    radial-gradient(ellipse 50% 220px at -8% 2400px, rgba(150,196,96,.22) 0 62%, transparent 63%),
+    radial-gradient(ellipse 60% 240px at 108% 3400px, rgba(150,196,96,.22) 0 62%, transparent 63%),
+    radial-gradient(ellipse 50% 220px at -8% 4400px, rgba(150,196,96,.22) 0 62%, transparent 63%);
+  background-repeat:no-repeat;
+}
+body[data-page="menu"] .page-hero{background:transparent;padding:34px 0 26px}
+body[data-page="menu"] .page-hero p{color:var(--dish-desc)}
+body[data-page="menu"] .btn.light{color:var(--pg-deep)}
+
+body[data-page="menu"] .catnav{background:var(--pg-deep);border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 6px 14px -10px rgba(0,0,0,.6)}
+body[data-page="menu"] .catnav a{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.38);color:#fff}
+body[data-page="menu"] .catnav a:hover,body[data-page="menu"] .catnav a:focus-visible{border-color:var(--orange);background:rgba(255,255,255,.18)}
+body[data-page="menu"] .catnav a[aria-current="true"]{background:var(--orange);border-color:var(--orange);color:#2A1A12}
+
+body[data-page="menu"] .menu-body{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;padding-bottom:24px}
+body[data-page="menu"] .mcat{padding:44px 0 0;min-width:0}
+body[data-page="menu"] #appetizers-vegetarian{grid-column:1 / -1}
+body[data-page="menu"] .mcat-head{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+body[data-page="menu"] .mcat-photo{flex:0 0 auto;width:104px;height:104px;border-radius:50%}
+body[data-page="menu"] .mcat-title{min-width:0}
+body[data-page="menu"] .mcat h2{
+  display:inline-block;max-width:100%;background:none;box-shadow:none;border-radius:0;padding:0;margin:0;
+  font-family:"Nunito Sans",system-ui,sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,30px);line-height:1.15;
+  color:#fff;
+}
+body[data-page="menu"] .mcat h2 span{
+  display:inline-block;background:var(--orange);color:#fff;padding:7px 8px;
+  text-shadow:0 1px 0 rgba(90,40,0,.35);
+}
+body[data-page="menu"] .mcat h2::before,body[data-page="menu"] .mcat h2::after{
+  content:"";display:inline-block;vertical-align:top;width:20px;height:100%;min-height:1.15em;padding:7px 0;box-sizing:content-box;
+  background:var(--orange);
+}
+body[data-page="menu"] .mcat h2::before{clip-path:polygon(100% 0,100% 100%,0 100%,45% 50%,0 0)}
+body[data-page="menu"] .mcat h2::after{clip-path:polygon(0 0,100% 0,55% 50%,100% 100%,0 100%)}
+body[data-page="menu"] .mcat-note{margin:6px 0 0;color:var(--dish-desc);font-size:15px;font-weight:700}
+
+body[data-page="menu"] .items{display:block}
+body[data-page="menu"] #appetizers-vegetarian .items{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+body[data-page="menu"] .item{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+body[data-page="menu"] .item .nm{color:var(--dish);font-size:18px}
+body[data-page="menu"] .item .pr{color:var(--price);font-size:18px}
+body[data-page="menu"] .item .ds{color:var(--dish-desc);font-size:15px}
+
+/* printed menu pages */
+.printed{margin-top:56px;padding:40px 0 8px;border-top:1px solid rgba(255,255,255,.22)}
+.printed-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.printed h2{display:inline-block;font-family:"Nunito Sans",system-ui,sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,30px);color:#fff}
+.printed h2 span{display:inline-block;background:var(--orange);padding:7px 8px;text-shadow:0 1px 0 rgba(90,40,0,.35)}
+.printed h2::before,.printed h2::after{content:"";display:inline-block;vertical-align:top;width:20px;align-self:stretch;background:var(--orange);height:1.15em;padding:7px 0;box-sizing:content-box}
+.printed h2::before{clip-path:polygon(100% 0,100% 100%,0 100%,45% 50%,0 0)}
+.printed h2::after{clip-path:polygon(0 0,100% 0,55% 50%,100% 100%,0 100%)}
+.printed-head p{margin:10px 0 0;color:#E6F2DC;max-width:70ch}
+.printed-pages{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.printed-pages a{display:block;border-radius:10px;overflow:hidden;border:3px solid rgba(255,255,255,.55);background:#fff}
+.printed-pages a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.printed-pages img{width:100%;height:auto}
+
+@media (max-width:980px){
+  body[data-page="menu"] .menu-body{column-gap:36px}
+  body[data-page="menu"] #appetizers-vegetarian .items{column-gap:36px}
+  .printed-pages{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  body[data-page="menu"] .page-hero{padding:18px 0 14px}
+  body[data-page="menu"] .menu-body{grid-template-columns:1fr;column-gap:0}
+  body[data-page="menu"] #appetizers-vegetarian .items{grid-template-columns:1fr}
+  body[data-page="menu"] .mcat{padding:28px 0 0}
+  body[data-page="menu"] .mcat-head{gap:12px;margin-bottom:8px}
+  body[data-page="menu"] .mcat-photo{width:72px;height:72px}
+  body[data-page="menu"] .mcat h2{font-size:21px;padding:0}
+  body[data-page="menu"] .mcat h2 span{padding:6px 4px}
+  body[data-page="menu"] .mcat h2::before,body[data-page="menu"] .mcat h2::after{width:14px;padding:6px 0}
+  body[data-page="menu"] .mcat-note{font-size:14px;margin-top:4px}
+  body[data-page="menu"] .item{padding:12px 0}
+  body[data-page="menu"] .item .nm,body[data-page="menu"] .item .pr{font-size:17px}
+  .printed{margin-top:36px;padding-top:28px}
+  .printed h2{font-size:21px}
+  .printed-pages{gap:12px}
+}
+
+/* ribbon fix: one clipped shape so wrapped headings keep clean ribbon ends; dark lettering like the printed menu */
+body[data-page="menu"] .mcat h2,body[data-page="menu"] .printed h2{
+  display:inline-block;background:var(--orange);color:#2A1A12;padding:7px 26px;
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);
+}
+body[data-page="menu"] .mcat h2 span,body[data-page="menu"] .printed h2 span{background:none;color:inherit;padding:0;text-shadow:none}
+body[data-page="menu"] .mcat h2::before,body[data-page="menu"] .mcat h2::after,
+body[data-page="menu"] .printed h2::before,body[data-page="menu"] .printed h2::after{display:none}
+@media (min-width:861px){
+  body[data-page="menu"] #appetizers-vegetarian .items{display:block;columns:2;column-gap:64px}
+  body[data-page="menu"] #appetizers-vegetarian .item{break-inside:avoid}
+}
+@media (max-width:860px){
+  body[data-page="menu"] .mcat h2,body[data-page="menu"] .printed h2{padding:6px 20px;font-size:21px}
+}
