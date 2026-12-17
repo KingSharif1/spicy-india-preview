@@ -1,0 +1,140 @@
+/* Spicy India preview — colors taken from the restaurant logo: orange badge, red outline */
+:root{
+  --orange:#F5821F; --orange-deep:#D9650C; --red:#C8202A; --ink:#2A1A12; --ink-2:#5B463A;
+  --cream:#FFF8EF; --paper:#FFFFFF; --line:#EEDFCB; --leaf:#2F6B3A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Yeseva One",Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(255,248,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:20px;height:76px}
+.brand img{height:54px;width:auto;border-radius:6px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:28px}
+.nav a{text-decoration:none;font-weight:700;font-size:16px;padding:6px 0;border-bottom:3px solid transparent}
+.nav a:hover{border-color:var(--orange)}
+.nav a[aria-current="page"]{border-color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:12px 22px;border-radius:999px;border:2px solid var(--red);transition:background .15s}
+.btn:hover{background:#A81821;border-color:#A81821}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.nav .btn{color:#fff;padding:10px 20px;border-bottom:2px solid var(--red)}
+.menu-toggle{display:none;margin-left:auto;background:none;border:2px solid var(--ink);border-radius:8px;padding:8px 10px;cursor:pointer}
+.menu-toggle span{display:block;width:22px;height:2.5px;background:var(--ink);margin:4px 0}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding:56px 0 40px}
+.hero h1{font-size:clamp(44px,6vw,76px)}
+.hero .tag{display:inline-block;margin:14px 0 22px;color:var(--red);font-weight:800;letter-spacing:.18em;font-size:15px}
+.hero p.lead{font-size:19px;color:var(--ink-2);max-width:34ch;margin:0 0 28px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-photo{position:relative}
+.hero-photo img{border-radius:22px;aspect-ratio:1140/568;object-fit:cover;box-shadow:0 24px 50px -24px rgba(80,40,10,.45)}
+.hero-photo::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border:3px solid var(--orange);border-radius:26px;z-index:-1}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;font-size:15px;color:var(--ink-2)}
+.hero-meta b{display:block;color:var(--ink);font-size:16px}
+
+/* sections */
+section{padding:56px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
+.sec-head h2{font-size:clamp(30px,3.6vw,42px)}
+.sec-head a{font-weight:800;color:var(--red);text-decoration:none;white-space:nowrap}
+.photos{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.photos figure{margin:0;border-radius:18px;overflow:hidden;background:#fff}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos .tall{grid-row:span 2}
+.photos .south{background:#fff;display:flex;align-items:center}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.about h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:8px}
+.about p{margin:0 0 16px;color:var(--ink-2);font-size:18px}
+.about .fresh{color:var(--ink);font-weight:800;border-left:4px solid var(--orange);padding-left:14px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-size:24px;margin-bottom:10px}
+.card p{margin:0 0 6px;color:var(--ink-2)}
+.card a{color:var(--red);font-weight:800;text-decoration:none}
+.hours{width:100%;border-collapse:collapse;font-size:16px}
+.hours td{padding:7px 0;}
+.hours td:first-child{padding-right:12px;white-space:nowrap;border-bottom:1px dashed var(--line);vertical-align:top}
+.hours td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.hours tr.closed td{color:var(--red)}
+.hours-label{font-size:13px;letter-spacing:.14em;font-weight:800;color:var(--orange-deep);text-transform:uppercase;margin:0 0 6px}
+
+/* order band */
+.band{background:var(--ink);color:#fff;border-radius:24px;padding:40px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.band h2{font-size:clamp(28px,3.4vw,40px)}
+.band p{margin:8px 0 0;color:#E9D8C6}
+.band .btn{background:var(--orange);border-color:var(--orange);color:#2A1A12;font-size:18px;padding:14px 28px}
+.band .btn:hover{background:#FFA04A;border-color:#FFA04A}
+
+/* menu page */
+.page-top{padding:44px 0 8px}
+.page-top h1{font-size:clamp(38px,5vw,60px)}
+.page-top p{color:var(--ink-2);margin:10px 0 0}
+.catnav{position:sticky;top:76px;z-index:40;background:var(--cream);border-bottom:1px solid var(--line);margin-top:20px}
+.catnav ul{list-style:none;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.catnav ul::-webkit-scrollbar{display:none}
+.catnav a{display:block;white-space:nowrap;text-decoration:none;font-weight:700;font-size:15px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff}
+.catnav a:hover,.catnav a:focus{border-color:var(--orange);background:#FFF1DE}
+.mcat{padding:40px 0 8px;scroll-margin-top:140px}
+.mcat h2{font-size:clamp(26px,3vw,34px);padding-bottom:10px;border-bottom:3px solid var(--orange);display:inline-block;margin-bottom:18px}
+.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.item{padding:12px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.item .row{display:flex;align-items:baseline;gap:10px}
+.item .nm{font-weight:800;font-size:17px}
+.item .dots{flex:1;border-bottom:2px dotted #D9C3A8;transform:translateY(-4px)}
+.item .pr{font-weight:800;color:var(--red);white-space:nowrap}
+.item .ds{margin:3px 0 0;color:var(--ink-2);font-size:15px;max-width:60ch}
+.menu-note{margin:36px 0 0;color:var(--ink-2);font-size:15px}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:28px}
+.visit-grid .card.wide{grid-column:span 2}
+.map{border:0;width:100%;height:340px;border-radius:14px;margin-top:12px;background:#eee}
+
+/* footer */
+.site-foot{margin-top:64px;background:var(--ink);color:#F4E6D6;padding:40px 0 28px}
+.foot-in{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center}
+.foot-in img{height:64px;border-radius:6px;background:#fff}
+.foot-in p{margin:0 0 4px}
+.foot-in div:nth-child(2){min-width:300px}
+.foot-in a{color:#fff}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a{text-decoration:none;font-weight:700}
+.foot-bottom{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#CDB8A4}
+
+/* mobile */
+@media (max-width:860px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .head-in{height:66px}
+  .brand img{height:46px}
+  .menu-toggle{display:block}
+  .nav{display:none;position:absolute;left:0;right:0;top:66px;background:var(--cream);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px}
+  .nav.open{display:flex}
+  .nav a{padding:12px 4px;border-bottom:1px solid var(--line)}
+  .nav .btn{margin-top:12px;border-bottom:2px solid var(--red)}
+  .hero{grid-template-columns:1fr;gap:30px;padding:28px 0 20px}
+  .hero-photo{order:-1}
+  .hero-photo::before{inset:-8px -8px 8px 8px}
+  .hero .actions .btn{flex:1}
+  .photos{grid-template-columns:1fr}
+  .photos .tall{grid-row:auto}
+  .about,.cards,.visit-grid,.items{grid-template-columns:1fr}
+  .visit-grid .card.wide{grid-column:auto}
+  .band{padding:28px 22px}
+  .band .btn{width:100%}
+  .foot-in{grid-template-columns:1fr;gap:18px}
+  .catnav{top:66px}
+  .mcat{scroll-margin-top:124px}
+  section{padding:40px 0}
+}
