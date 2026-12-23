@@ -128,7 +128,7 @@ setInterval(function(){if(rain){var a=rain.geometry.attributes.position;
 
 var ang=.62;var t0=0;
 (function loop(t){requestAnimationFrame(loop);
-ang=.62+Math.sin(t*.00025)*.16;
+ang=.62+Math.sin(t*.00012)*.05;
 ang=Math.max(-.15,Math.min(1.35,ang));
 cam.position.set(Math.sin(ang)*26,5.4,Math.cos(ang)*26);cam.lookAt(0,2.4,0);
 if(neonMat.opacity>.9)neonMat.opacity=.92+Math.random()*.08;
