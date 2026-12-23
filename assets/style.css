@@ -901,3 +901,8 @@ body{padding-bottom:76px}
 .menu-hero-in .eyebrow{color:#F2A541}
 
 .menu-cover{height:auto!important;max-height:520px;object-fit:contain!important;filter:none!important;background:#5C9440}
+
+.ribbon{position:relative}
+.ribbon-pic{position:absolute;top:50%;transform:translateY(-50%);width:64px;height:64px;object-fit:cover;border-radius:50%;border:3px solid #F7EFE0;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ribbon-pic--l{left:6px}.ribbon-pic--r{right:6px}
+@media(max-width:560px){.ribbon-pic{width:48px;height:48px}}
