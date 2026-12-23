@@ -130,7 +130,7 @@ var ang=.62;var t0=0;
 (function loop(t){requestAnimationFrame(loop);
 ang=.62+Math.sin(t*.00025)*.16;
 ang=Math.max(-.15,Math.min(1.35,ang));
-cam.position.set(Math.sin(ang)*21,4.6,Math.cos(ang)*21);cam.lookAt(0,2.4,0);
+cam.position.set(Math.sin(ang)*26,5.4,Math.cos(ang)*26);cam.lookAt(0,2.4,0);
 if(neonMat.opacity>.9)neonMat.opacity=.92+Math.random()*.08;
 ren.render(scene,cam);})(0);
 addEventListener("resize",function(){cam.aspect=el.clientWidth/el.clientHeight;cam.updateProjectionMatrix();ren.setSize(el.clientWidth,el.clientHeight);});
