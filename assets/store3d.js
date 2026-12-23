@@ -5,7 +5,7 @@ host.innerHTML='<div id="store3d" style="width:100%;height:min(62vw,520px);borde
 var el=document.getElementById("store3d");
 var scene=new THREE.Scene(); scene.background=new THREE.Color(0x9fc7e8);
 var cam=new THREE.PerspectiveCamera(42,el.clientWidth/el.clientHeight,.1,200);
-cam.position.set(13,7.5,17); cam.lookAt(0,2,0);
+cam.position.set(11,4.2,19); cam.lookAt(0,2,0);
 var ren=new THREE.WebGLRenderer({antialias:true}); ren.setSize(el.clientWidth,el.clientHeight);
 ren.setPixelRatio(Math.min(devicePixelRatio,2)); ren.shadowMap.enabled=true; el.appendChild(ren.domElement);
 var sun=new THREE.DirectionalLight(0xffffff,1.15); sun.position.set(12,18,10); sun.castShadow=true; scene.add(sun);
@@ -31,6 +31,10 @@ var roof=new THREE.Mesh(new THREE.BoxGeometry(18.4,.18,8.6),mat(0x9a938a,.6));
 roof.position.set(0,4.85,-.6);roof.rotation.x=.30;roof.castShadow=true;scene.add(roof);
 for(var s=-8;s<=8;s+=1.15){var seam=new THREE.Mesh(new THREE.BoxGeometry(.07,.1,8.6),mat(0x847d72,.6));
 seam.position.set(s,4.93,-.6);seam.rotation.x=.30;scene.add(seam);}
+// Real facade texture from Street View/storefront photo (exact replica)
+new THREE.TextureLoader().load((location.pathname.includes("/menu/")||location.pathname.includes("/visit/")?"../":"")+"assets/storefront.jpg",function(tx){
+ var f=new THREE.Mesh(new THREE.PlaneGeometry(16.8,3.55),new THREE.MeshStandardMaterial({map:tx,roughness:.85}));
+ f.position.set(0,1.78,2.04);scene.add(f);});
 // Sign band: white spicy india + orange ADD SPICE TO LIFE (exact signage)
 plane(8.6,1.25,tex("spicy  india","#f6f1e7","#c22f4e",1024,150,"italic 900 105px Georgia"),-1.6,4.15,2.06);
 plane(3.4,1.25,tex("ADD SPICE\nTO LIFE","#e8763a","#ffffff",512,190,"900 62px Arial"),4.5,4.15,2.06);
@@ -80,7 +84,7 @@ var t0=0;
 (function loop(t){requestAnimationFrame(loop);
 if(!drag){ang+=vel;vel*=.94;ang+=Math.sin(t*.00035)*.00045;}
 ang=Math.max(-.15,Math.min(1.35,ang));
-cam.position.set(Math.sin(ang)*21,7.5,Math.cos(ang)*21);cam.lookAt(0,2.1,0);
+cam.position.set(Math.sin(ang)*21,4.6,Math.cos(ang)*21);cam.lookAt(0,2.4,0);
 if(neonMat.opacity>.9)neonMat.opacity=.92+Math.random()*.08;
 ren.render(scene,cam);})(0);
 addEventListener("resize",function(){cam.aspect=el.clientWidth/el.clientHeight;cam.updateProjectionMatrix();ren.setSize(el.clientWidth,el.clientHeight);});
