@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+  <title id="title">Spicy India</title>
+  <desc id="desc">Spicy India — Add Spice to Life</desc>
+  <defs>
+    <linearGradient id="pill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7941e"/>
+      <stop offset=".55" stop-color="#f5821f"/>
+      <stop offset="1" stop-color="#ef6c1a"/>
+    </linearGradient>
+    <radialGradient id="flame" cx=".5" cy=".78" r=".75">
+      <stop offset="0" stop-color="#fff6c9"/>
+      <stop offset=".35" stop-color="#ffd23e"/>
+      <stop offset=".72" stop-color="#f7941e"/>
+      <stop offset="1" stop-color="#e85d04"/>
+    </radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9c3d12"/>
+      <stop offset=".5" stop-color="#6e2408"/>
+      <stop offset="1" stop-color="#431304"/>
+    </linearGradient>
+    <style>
+      .word{font-family:"Samarkan","Noto Serif Devanagari","DejaVu Serif",serif;font-size:104px;font-weight:700;fill:#fff;stroke:#3a1c05;stroke-width:2.2;paint-order:stroke;letter-spacing:1px}
+      .tag{font-family:Arial,Helvetica,sans-serif;font-size:43px;font-weight:700;fill:#b51e2e;letter-spacing:5px}
+      .line{fill:#fff;stroke:#3a1c05;stroke-width:1.6}
+    </style>
+  </defs>
+
+  <!-- orange pill with raised centre arch, red outline -->
+  <path d="M132 112 H300 C340 66 392 48 450 48 C508 48 560 66 600 112 H768
+           A102 88 0 0 1 768 288 H132
+           A102 88 0 0 1 132 112 Z"
+        fill="url(#pill)" stroke="#b51e2e" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- shirorekha headline strokes -->
+  <rect class="line" x="82" y="134" width="322" height="8" rx="3"/>
+  <rect class="line" x="508" y="134" width="310" height="8" rx="3"/>
+  <!-- small leaf ticks above the headline -->
+  <path d="M150 126 q-4-20 14-28 q4 18-14 28Z" fill="#fff" stroke="#3a1c05" stroke-width="1.6"/>
+  <path d="M300 126 q-4-20 14-28 q4 18-14 28Z" fill="#fff" stroke="#3a1c05" stroke-width="1.6"/>
+  <path d="M545 126 q-4-20 14-28 q4 18-14 28Z" fill="#fff" stroke="#3a1c05" stroke-width="1.6"/>
+
+  <!-- wordmark -->
+  <text class="word" font-family="DejaVu Serif, serif" x="243" y="228" text-anchor="middle">spicy</text>
+  <text class="word" font-family="DejaVu Serif, serif" x="663" y="228" text-anchor="middle">india</text>
+
+  <!-- diya lamp -->
+  <ellipse cx="450" cy="150" rx="72" ry="92" fill="url(#glow)"/>
+  <path d="M450 58 C478 104 490 138 482 172 C474 204 426 204 418 172 C410 138 424 104 450 58Z"
+        fill="url(#flame)" stroke="#fff3c4" stroke-width="2.5"/>
+  <path d="M450 108 C464 132 468 152 462 172 C456 190 444 190 438 172 C432 152 438 132 450 108Z"
+        fill="#fff8d6" opacity=".9"/>
+  <path d="M372 208 Q450 236 528 208 Q520 260 450 264 Q380 260 372 208Z"
+        fill="url(#bowl)" stroke="#2e0d02" stroke-width="2"/>
+  <ellipse cx="450" cy="208" rx="78" ry="15" fill="#7a2d12" stroke="#f4c542" stroke-width="2"/>
+  <g fill="#ffd23e">
+    <circle cx="388" cy="218" r="3.2"/><circle cx="408" cy="224" r="3.2"/>
+    <circle cx="429" cy="227" r="3.2"/><circle cx="450" cy="228" r="3.2"/>
+    <circle cx="471" cy="227" r="3.2"/><circle cx="492" cy="224" r="3.2"/>
+    <circle cx="512" cy="218" r="3.2"/>
+  </g>
+
+  <text class="tag" x="450" y="348" text-anchor="middle">ADD SPICE TO LIFE</text>
+</svg>
