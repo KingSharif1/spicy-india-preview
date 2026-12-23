@@ -36,9 +36,9 @@ new THREE.TextureLoader().load((location.pathname.includes("/menu/")||location.p
  var f=new THREE.Mesh(new THREE.PlaneGeometry(16.8,3.55),new THREE.MeshStandardMaterial({map:tx,roughness:.85}));
  f.position.set(0,1.78,2.04);scene.add(f);});
 // Sign band: white spicy india + orange ADD SPICE TO LIFE (exact signage)
-plane(8.6,1.25,tex("spicy  india","#f6f1e7","#c22f4e",1024,150,"italic 900 105px Georgia"),-1.6,4.15,2.06);
-plane(3.4,1.25,tex("ADD SPICE\nTO LIFE","#e8763a","#ffffff",512,190,"900 62px Arial"),4.5,4.15,2.06);
-plane(2.2,1.0,tex("ADD SPICE\nTO LIFE","#e8763a","#ffffff",512,230,"900 58px Arial"),-7.1,4.05,2.06);
+plane(8.6,1.25,tex("spicy  india","#f6f1e7","#c22f4e",1024,150,"italic 900 105px Georgia") ,-1.6,3.55,2.35);
+plane(3.4,1.25,tex("ADD SPICE\nTO LIFE","#e8763a","#ffffff",512,190,"900 62px Arial"),4.5,3.55,2.35);
+plane(2.2,1.0,tex("ADD SPICE\nTO LIFE","#e8763a","#ffffff",512,230,"900 58px Arial"),-7.1,3.5,2.35);
 // Awning over windows
 var awn=new THREE.Mesh(new THREE.BoxGeometry(15,.14,1.7),mat(0x8f887d,.65));
 awn.position.set(0,3.05,2.75);awn.rotation.x=.38;awn.castShadow=true;scene.add(awn);
@@ -70,7 +70,7 @@ function check(){var now=new Date(new Date().toLocaleString("en-US",{timeZone:"A
 var d=now.getDay(),m=now.getHours()*60+now.getMinutes();
 var open=d!==2&&((m>=660&&m<900)||(m>=1020&&m<1320));
 interior.intensity=open?2.2:0; neonMat.opacity=open?1:.22;
-scene.background=new THREE.Color(open?0x9fc7e8:0x2b3550); sun.intensity=open?1.15:.35;
+
 var st=host.querySelector("[data-store-status]");
 if(st)st.textContent=open?"● Open now — lights on":"● Closed — lights off, opens "+(d===2?"Wed 11 AM":m<660?"today 11 AM":m<1020?"today 5 PM":"tomorrow 11 AM");
 host.classList.toggle("is-open",open);host.classList.toggle("is-closed",!open);}
