@@ -247,6 +247,27 @@ var ORDER_CONFIG = {
     }
   }
 
+
+  // ===== Indian store accents: diya, spice bowl, chili, marigold =====
+  var ICONS = [
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="diya-flame" d="M24 4c3 4 4.5 7 4.5 10a4.5 4.5 0 1 1-9 0C19.5 11 21 8 24 4z" fill="#F5821F"/><path d="M24 10c1.4 1.8 2 3.2 2 4.6a2 2 0 1 1-4 0c0-1.4.6-2.8 2-4.6z" fill="#FFD27A"/><path d="M6 26h36c-1.6 7.5-8.6 13-18 13S7.6 33.5 6 26z" fill="currentColor"/><path d="M4 26c6-2.4 13-3.6 20-3.6S38 23.6 44 26c-6 2-13 3-20 3S10 28 4 26z" fill="#C8202A"/><rect x="17" y="41" width="14" height="3" rx="1.5" fill="currentColor"/></svg>',
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h32c-.8 8.6-7.4 15-16 15S8.8 32.6 8 24z" fill="currentColor"/><path d="M10 24c2.4-4.8 7.6-7.4 14-7.4S35.6 19.2 38 24c-4.4 1.7-9.2 2.6-14 2.6S14.4 25.7 10 24z" fill="#F5821F"/><circle cx="18" cy="20" r="1.8" fill="#C8202A"/><circle cx="25" cy="18.6" r="1.8" fill="#FFD27A"/><circle cx="31" cy="20.4" r="1.8" fill="#6E9F34"/><rect x="17" y="41" width="14" height="3" rx="1.5" fill="currentColor"/></svg>',
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M34 8c2-2.6 5-4 8-4-.6 3-2 5.6-4.4 7.4C39 14 39.6 17 39 20c-1.8-3.4-3.4-7.4-5-12z" fill="#2E7D32"/><path d="M35 11C28 13 16 24 12 34c-1.6 4-1 8 1.6 9.4C16 44.6 20 43 24 39c8-8 12-19 11-28z" fill="#C8202A"/><path d="M31 16c-5 2.4-12 10-15 17" fill="none" stroke="#FF8A7A" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#F5821F"><circle cx="24" cy="10" r="6"/><circle cx="36" cy="17" r="6"/><circle cx="36" cy="31" r="6"/><circle cx="24" cy="38" r="6"/><circle cx="12" cy="31" r="6"/><circle cx="12" cy="17" r="6"/></g><circle cx="24" cy="24" r="7" fill="#FFD27A"/><circle cx="24" cy="24" r="3" fill="#C8202A"/></svg>'
+  ];
+  function accentRow(i, cls) {
+    var d = document.createElement("div");
+    d.className = "accent-row" + (cls ? " " + cls : ""); d.setAttribute("aria-hidden", "true");
+    d.innerHTML = ICONS[i % ICONS.length]; return d;
+  }
+  each(".sec-head", function (el, i) { el.parentNode.insertBefore(accentRow(i), el); });
+  each(".about-band .about-copy", function (el) { el.insertBefore(accentRow(0, "on-green"), el.firstChild); });
+  each(".mcat-head", function (el, i) {
+    var s = document.createElement("span"); s.className = "mcat-accent"; s.setAttribute("aria-hidden", "true");
+    s.innerHTML = ICONS[i % ICONS.length]; el.appendChild(s);
+  });
+  each(".foot-bottom", function (el) { el.parentNode.insertBefore(accentRow(3, "foot-accent"), el); });
+
   // ===== Item detail widget: tap a menu item -> photo, details, qty, add =====
   function addToCart(n, pr, qty) {
     cart[n] = cart[n] || { qty: 0, price: pr }; cart[n].qty += qty; renderCart();
@@ -261,7 +282,7 @@ var ORDER_CONFIG = {
     var desc = li.getAttribute("data-desc"), note = li.getAttribute("data-note"), badges = li.getAttribute("data-badges").trim();
     modal.innerHTML = '<div class="modal-card"><button class="cart-x" type="button" aria-label="Close">✕</button>' +
       (li.getAttribute("data-img") ? '<img class="modal-img" src="' + esc(li.getAttribute("data-img")) + '" alt="' + esc(modalItem.name) + '">' : "") +
-      '<p class="modal-cat">' + esc(li.getAttribute("data-cat")) + (badges ? ' · ' + esc(badges) : "") + '</p>' +
+      '<div class="modal-accent" aria-hidden="true">' + ICONS[0] + '</div><p class="modal-cat">' + esc(li.getAttribute("data-cat")) + (badges ? ' · ' + esc(badges) : "") + '</p>' +
       '<h2>' + esc(modalItem.name) + '</h2>' +
       '<p class="modal-desc">' + esc(desc || "Prepared fresh daily on premises with freshly ground herbs and spices, exactly as in our own homes.") + '</p>' +
       (note ? '<p class="modal-note">' + esc(note) + '</p>' : "") +
