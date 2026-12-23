@@ -527,8 +527,8 @@ var ORDER_CONFIG = {
 
   // The ribbon: an orange banner with swallow-tail ends, drawn as SVG so the
   // shape is identical to the printed menu at any width.
-  var BANNER={appetizers:["chilli-paneer.jpg","samosa.jpg"],biryani:["spicy-india-chicken-dum-biryani.jpg","goat-dum-biryani.jpg"],kebabs:["chicken-tikka-kebab.jpg","sheek-kabab.jpg"],entrees:["butter-chicken.jpg","paneer-butter-masala.jpg"],curries:["butter-chicken.jpg","paneer-butter-masala.jpg"],chinese:["vegetable-fried-rice.jpg","vegetable-noodles.jpg"],breads:["butter-naan.jpg","garlic-naan.jpg"],drinks:["mango-lassi.jpg","coffee.jpg"],desserts:["gulab-jamun.jpg","rasmalai.jpg"]};
-  function bannerImgs(id){var k=Object.keys(BANNER).find(function(x){return id.indexOf(x)>-1;})||"entrees";var a=BANNER[k];
+  var BANNER={"appetizers-vegetarian":["samosa.jpg","paneer-pakora.jpg"],"appetizers-non-vegetarian":["chicken-tikka-kebab.jpg","sheek-kabab.jpg"],biryani:["spicy-india-chicken-dum-biryani.jpg","goat-dum-biryani.jpg"],"entrees-vegetarian-curries":["paneer-butter-masala.jpg","palak-paneer.jpg"],"entrees-non-vegetarian-curries":["butter-chicken.jpg","lamb-curry.jpg"],"indo-chinese-fried-rice":["vegetable-fried-rice.jpg","egg-fried-rice.jpg"],"indo-chinese-noodles":["vegetable-noodles.jpg","chicken-noodles.jpg"],breads:["butter-naan.jpg","garlic-naan.jpg"],drinks:["mango-lassi.jpg","coffee.jpg"],desserts:["gulab-jamun.jpg","rasmalai.jpg"],"south-indian-rice":["lemon-rice.jpg","tamarind-rice.jpg"],kebabs:["kebab-platter.jpg","hariyali-kebab.jpg"]};
+  function bannerImgs(id){var k=BANNER[id]?id:(Object.keys(BANNER).find(function(x){return id.indexOf(x)>-1;})||"entrees-non-vegetarian-curries");var a=BANNER[k];
     return '<img class="ribbon-pic ribbon-pic--l" src="../assets/dishes/'+a[0]+'" alt="" loading="lazy" onerror="this.remove()">'+
            '<img class="ribbon-pic ribbon-pic--r" src="../assets/dishes/'+a[1]+'" alt="" loading="lazy" onerror="this.remove()">';}
   function ribbon(id, label, gloss) {
