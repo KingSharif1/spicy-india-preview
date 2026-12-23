@@ -1,0 +1,12 @@
+<svg class="foot-waves" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<path class="foot-wave" d="M0 196 C248 108 430 292 712 226 C1000 158 1186 276 1440 192 L1440 620 L0 620Z" fill="#79AE4E" opacity=".55"/>
+<path class="foot-wave foot-wave--2" d="M0 292 C300 214 522 352 820 290 C1082 236 1246 322 1440 276 L1440 620 L0 620Z" fill="#8CBE5C" opacity=".4"/>
+<circle cx="-46" cy="-34" r="188" fill="#B7C94E" opacity=".9"/>
+<circle cx="1478" cy="318" r="104" fill="#B7C94E" opacity=".85"/>
+<circle cx="-28" cy="452" r="70" fill="#B7C94E" opacity=".8"/>
+<circle cx="1372" cy="42" r="44" fill="#B7C94E" opacity=".7"/>
+<g class="foot-leaf" transform="translate(1108 62)" fill="none" stroke="#3F6E22" stroke-width="2.6" stroke-linecap="round" opacity=".7">
+<path d="M8 46 Q72 8 154 2"/><path d="M18 40 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M34 36 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M50 32 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M66 28 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M82 24 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M98 20 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M114 16 q4 -16 18 -18 q-2 16 -18 18Z"/></g>
+<g class="foot-leaf" transform="translate(96 432) scale(1.05)" fill="none" stroke="#3F6E22" stroke-width="3.2" stroke-linecap="round" opacity=".62">
+<path d="M10 92 C-6 40 36 6 60 22 C78 34 63 59 45 51 C29 44 39 20 63 8"/></g>
+</svg>
