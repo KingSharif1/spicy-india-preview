@@ -1,5 +1,13 @@
 /* Spicy India preview — fills the pages from data/site.json and data/menu.json.
    Edit those two files to change hours, contact details, dishes, or prices. */
+/* ===== ORDER PLUG-IN CONFIG — swap these three links and every Order button updates ===== */
+var ORDER_CONFIG = {
+  direct:   "https://www.orderspicyindia.com/",                                  // DoorDash Direct / Uber Webshop link goes here (0% commission)
+  doordash: "https://www.doordash.com/store/spicy-india-27898248/",
+  ubereats: "https://www.ubereats.com/store/spicy-india/Wmg-VqeCQZupFC08K5V_Sw",
+  phone: "tel:+13252154770",
+  maps: "https://www.google.com/maps/search/?api=1&query=Spicy+India+243+W+Stamford+St+Abilene+TX+79601"
+};
 (function () {
   "use strict";
   var script = document.currentScript;
@@ -53,17 +61,17 @@
   /* Category photos and notes come from the restaurant's printed menu (spicyindia.us/Menu.html).
      Key = category name turned into its link id. A category not listed here shows no photo. */
   var PHOTOS = {
-    "appetizers-vegetarian": ["menu-appetizers.webp", "Fried appetizers, from the printed menu"],
-    "biriyani": ["menu-biryani.webp", "Biryani, from the printed menu"],
-    "kebabs": ["menu-kebabs.webp", "Kebabs, from the printed menu"],
-    "entrees-vegetarian-curries": ["menu-veg-curries.webp", "Vegetarian curry, from the printed menu"],
-    "entrees-non-vegetarian-curries": ["menu-nonveg-curries.webp", "Curry, from the printed menu"],
-    "indo-chinese-fried-rice": ["menu-fried-rice.webp", "Fried rice, from the printed menu"],
-    "indo-chinese-noodles": ["menu-noodles.webp", "Noodles, from the printed menu"],
-    "south-indian-rice": ["menu-south-indian-rice.webp", "South Indian rice, from the printed menu"],
-    "breads": ["menu-breads.webp", "Naan breads, from the printed menu"],
-    "mango-lassi": ["menu-drinks.webp", "Mango lassi, from the printed menu"],
-    "desserts": ["menu-desserts.webp", "Gulab jamun, from the printed menu"]
+    "appetizers-vegetarian": ["menu-appetizers.jpg", "Fried appetizers, from the printed menu"],
+    "biriyani": ["menu-biryani.jpg", "Biryani, from the printed menu"],
+    "kebabs": ["menu-kebabs.jpg", "Kebabs, from the printed menu"],
+    "entrees-vegetarian-curries": ["menu-veg-curries.jpg", "Vegetarian curry, from the printed menu"],
+    "entrees-non-vegetarian-curries": ["menu-nonveg-curries.jpg", "Curry, from the printed menu"],
+    "indo-chinese-fried-rice": ["menu-fried-rice.jpg", "Fried rice, from the printed menu"],
+    "indo-chinese-noodles": ["menu-noodles.jpg", "Noodles, from the printed menu"],
+    "south-indian-rice": ["menu-south-indian-rice.jpg", "South Indian rice, from the printed menu"],
+    "breads": ["menu-breads.jpg", "Naan breads, from the printed menu"],
+    "mango-lassi": ["menu-drinks.jpg", "Mango lassi, from the printed menu"],
+    "desserts": ["menu-desserts.jpg", "Gulab jamun, from the printed menu"]
   };
   var NOTES = {
     "biriyani": "Served with Raitha or Salan",
@@ -90,9 +98,16 @@
       }
       html += '<div class="mcat-title"><h2 id="' + id + '-h"><span>' + esc(name) + "</span></h2>" +
         (NOTES[id] ? '<p class="mcat-note">' + esc(NOTES[id]) + "</p>" : "") + '</div></div><ul class="items">';
-      c.items.forEach(function (it) {
-        html += '<li class="item"><div class="row"><span class="nm">' + esc(it.name) + '</span><span class="pr">' + esc(it.price) + "</span></div>" +
-          (it.desc ? '<p class="ds">' + esc(it.desc) + "</p>" : "") + "</li>";
+      c.items.forEach(function (it, ii) {
+        var veg = /vegetarian|breads|mango-lassi|desserts|south-indian/.test(id) || /^(Vegetable|Paneer|Palak|Dal|Aloo|Okra|Channa|Mutter|Malai|Mirch|Mushroom|Kadai Vegetable|Gutti|Gongura Dal)/.test(it.name);
+        var spicy = /chilli|vindaloo|bullet|chettinad|gongura|mirchi|65/i.test(it.name);
+        var thumb = photo ? '<img class="item-thumb" src="' + esc(new URL(src, root).href) + '" alt="' + esc(it.name) + '" width="160" height="160" loading="lazy" style="object-position:' + (20 + (ii % 4) * 20) + '% ' + (25 + (ii % 3) * 25) + '%">' : "";
+        html += '<li class="item" data-name="' + esc((it.name + " " + name).toLowerCase()) + '" data-veg="' + (veg ? "1" : "0") + '">' + thumb +
+          '<div class="item-main"><div class="row"><span class="nm">' + esc(it.name) +
+          (veg ? ' <span class="badge veg">Veg</span>' : "") + (spicy ? ' <span class="badge spicy">Spicy</span>' : "") +
+          '</span><span class="pr">' + esc(it.price) + "</span></div>" +
+          (it.desc ? '<p class="ds">' + esc(it.desc) + "</p>" : "") +
+          '<button class="add-btn" type="button" data-add="' + esc(it.name) + '" data-price="' + esc(it.price) + '">+ Add</button></div></li>';
       });
       html += "</ul></section>";
     });
@@ -145,5 +160,85 @@
   if (b && n) {
     b.addEventListener("click", function () { var o = n.classList.toggle("open"); b.setAttribute("aria-expanded", o); });
     n.addEventListener("click", function (e) { if (e.target.tagName === "A") { n.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
+  }
+
+  /* ===== Beautify + ordering plug-in + cart (Dec 23 2026) ===== */
+  function orderButtons(cls) {
+    return '<a class="btn orange" href="' + ORDER_CONFIG.direct + '" target="_blank" rel="noopener">Order Direct</a>' +
+      '<a class="btn light" href="' + ORDER_CONFIG.doordash + '" target="_blank" rel="noopener">DoorDash</a>' +
+      '<a class="btn light" href="' + ORDER_CONFIG.ubereats + '" target="_blank" rel="noopener">Uber Eats</a>';
+  }
+  each(".order-plugin", function (el) { el.innerHTML = orderButtons(); });
+  each("a.order-link", function (a) { a.href = ORDER_CONFIG.direct; });
+
+  // sticky mobile bar
+  var bar = document.createElement("nav");
+  bar.className = "sticky-bar"; bar.setAttribute("aria-label", "Quick actions");
+  bar.innerHTML = '<a href="' + ORDER_CONFIG.phone + '">Call</a><a class="sb-order" href="' + ORDER_CONFIG.direct + '" target="_blank" rel="noopener">Order</a><a href="' + ORDER_CONFIG.maps + '" target="_blank" rel="noopener">Directions</a>';
+  document.body.appendChild(bar);
+
+  // scroll reveal
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
+    each("section,.card,.photos figure", function (el) { el.classList.add("reveal"); io.observe(el); });
+  }
+
+  // cart demo
+  var cart = {};
+  var fab = document.createElement("button"); fab.className = "cart-fab"; fab.type = "button"; fab.hidden = true;
+  var drawer = document.createElement("div"); drawer.className = "cart-drawer"; drawer.hidden = true;
+  document.body.appendChild(fab); document.body.appendChild(drawer);
+  function money(n) { return "$" + n.toFixed(2); }
+  function renderCart() {
+    var names = Object.keys(cart), count = 0, total = 0;
+    names.forEach(function (n) { count += cart[n].qty; total += cart[n].qty * cart[n].price; });
+    fab.hidden = !count; fab.textContent = "Cart · " + count + " · " + money(total);
+    drawer.innerHTML = '<button class="cart-x" type="button" aria-label="Close cart">✕</button><h2>Your order</h2>' +
+      (names.length ? names.map(function (n) {
+        return '<div class="cart-row"><span>' + esc(n) + '</span><span><button data-dec="' + esc(n) + '">−</button> ' + cart[n].qty +
+          ' <button data-inc="' + esc(n) + '">+</button></span><b>' + money(cart[n].qty * cart[n].price) + "</b></div>";
+      }).join("") + '<p class="cart-total">Subtotal ' + money(total) + '</p><p class="cart-note">Checkout with:</p><div class="band-actions">' + orderButtons() + "</div>"
+      : "<p>Your cart is empty — tap + Add on any dish.</p>");
+  }
+  fab.addEventListener("click", function () { drawer.hidden = false; renderCart(); });
+  drawer.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.className === "cart-x") drawer.hidden = true;
+    var inc = t.getAttribute && t.getAttribute("data-inc"), dec = t.getAttribute && t.getAttribute("data-dec");
+    if (inc && cart[inc]) cart[inc].qty++;
+    if (dec && cart[dec]) { cart[dec].qty--; if (!cart[dec].qty) delete cart[dec]; }
+    if (inc || dec) renderCart();
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-add]") : null;
+    if (!b) return;
+    var n = b.getAttribute("data-add"), pr = parseFloat(String(b.getAttribute("data-price")).replace(/[^0-9.]/g, "")) || 0;
+    cart[n] = cart[n] || { qty: 0, price: pr }; cart[n].qty++;
+    b.textContent = "Added ✓"; setTimeout(function () { b.textContent = "+ Add"; }, 900);
+    renderCart();
+  });
+
+  // menu search + veg filter (injected above menu list)
+  if (page === "menu") {
+    var list = document.getElementById("menu-list");
+    if (list) {
+      var tools = document.createElement("div"); tools.className = "menu-tools wrap";
+      tools.innerHTML = '<input type="search" id="menu-search" placeholder="Search butter chicken, biryani, lassi…" aria-label="Search menu">' +
+        '<label class="veg-toggle"><input type="checkbox" id="veg-only"> Veg only</label>';
+      list.parentNode.insertBefore(tools, list);
+      function filter() {
+        var q = document.getElementById("menu-search").value.toLowerCase().trim();
+        var veg = document.getElementById("veg-only").checked;
+        each("#menu-list .item", function (li) {
+          var show = (!q || li.getAttribute("data-name").indexOf(q) !== -1) && (!veg || li.getAttribute("data-veg") === "1");
+          li.style.display = show ? "" : "none";
+        });
+        each("#menu-list .mcat", function (sec) {
+          var any = Array.prototype.some.call(sec.querySelectorAll(".item"), function (li) { return li.style.display !== "none"; });
+          sec.style.display = any ? "" : "none";
+        });
+      }
+      tools.addEventListener("input", filter);
+    }
   }
 })();
