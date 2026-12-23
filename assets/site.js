@@ -518,9 +518,13 @@ var ORDER_CONFIG = {
 
   // The ribbon: an orange banner with swallow-tail ends, drawn as SVG so the
   // shape is identical to the printed menu at any width.
+  var BANNER={appetizers:["chilli-paneer.jpg","chicken-65.jpg"],biryani:["chicken-dum-biryani.jpg","goat-dum-biryani.jpg"],kebabs:["chicken-tikka.jpg","sheek-kabab.jpg"],entrees:["butter-chicken.jpg","paneer-butter-masala.jpg"],curries:["butter-chicken.jpg","paneer-butter-masala.jpg"],chinese:["chicken-fried-rice.jpg","vegetable-noodles.jpg"],breads:["butter-naan.jpg","garlic-naan.jpg"],drinks:["mango-lassi.jpg","chai-tea.jpg"],desserts:["gulab-jamun.jpg","rasmalai.jpg"]};
+  function bannerImgs(id){var k=Object.keys(BANNER).find(function(x){return id.indexOf(x)>-1;})||"entrees";var a=BANNER[k];
+    return '<img class="ribbon-pic ribbon-pic--l" src="../assets/dishes/'+a[0]+'" alt="" loading="lazy" onerror="this.remove()">'+
+           '<img class="ribbon-pic ribbon-pic--r" src="../assets/dishes/'+a[1]+'" alt="" loading="lazy" onerror="this.remove()">';}
   function ribbon(id, label, gloss) {
     var h = 62;
-    return '<div class="ribbon">' +
+    return '<div class="ribbon">' + bannerImgs(id) +
       '<svg class="ribbon-shape" viewBox="0 0 600 ' + h + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
       '<path d="M0 0 H600 L578 ' + (h / 2) + ' L600 ' + h + ' H0 L22 ' + (h / 2) + ' Z" fill="#F4801C"/>' +
       '<path d="M0 3.4 H600" stroke="rgba(255,255,255,.45)" stroke-width="1.6" fill="none"/>' +
