@@ -922,3 +922,10 @@ body{padding-bottom:76px}
 .foot2-word{font-size:clamp(3.8rem,13vw,11rem)}
 .foot2-base{font-size:1rem}
 @media(prefers-reduced-motion:reduce){.foot2::before,.foot2::after{animation:none;opacity:0}}
+
+/* Ribbon banner bigger, pics clear of text */
+.ribbon{min-height:96px;display:flex;align-items:center;margin:26px 0 8px}
+.ribbon-shape{height:76px!important}
+.ribbon-label{padding:0 84px!important;font-size:clamp(1.05rem,4.6vw,1.7rem)!important;line-height:1.15;text-align:center;width:100%}
+.ribbon-pic{width:84px!important;height:84px!important;border-width:4px}
+@media(max-width:560px){.ribbon-pic{width:72px!important;height:72px!important}.ribbon-label{padding:0 72px!important}}
