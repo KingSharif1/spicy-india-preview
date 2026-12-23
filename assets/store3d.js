@@ -75,6 +75,32 @@ var st=host.querySelector("[data-store-status]");
 if(st)st.textContent=open?"● Open now — lights on":"● Closed — lights off, opens "+(d===2?"Wed 11 AM":m<660?"today 11 AM":m<1020?"today 5 PM":"tomorrow 11 AM");
 host.classList.toggle("is-open",open);host.classList.toggle("is-closed",!open);}
 check();setInterval(check,60000);
+// Weather + day/night animation (Abilene, Open-Meteo, no key)
+var rain=null,clouds=[];
+fetch("https://api.open-meteo.com/v1/forecast?latitude=32.45&longitude=-99.73&current=weather_code,is_day").then(function(r){return r.json();}).then(function(d){
+ var code=d.current.weather_code,day=d.current.is_day===1;
+ scene.background=new THREE.Color(day?(code>=51?0x7d8fa3:0x9fc7e8):0x1e2745);
+ sun.intensity=day?(code>=51?.6:1.15):.3;
+ if(code>=51){ // rain particles
+  var n=900,pos=new Float32Array(n*3);
+  for(var i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*34;pos[i*3+1]=Math.random()*14;pos[i*3+2]=(Math.random()-.5)*22+4;}
+  var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  rain=new THREE.Points(g,new THREE.PointsMaterial({color:0xbcd6ff,size:.09,transparent:true,opacity:.75}));
+  scene.add(rain);}
+ if(code>=2){for(var c=0;c<6;c++){var cl=new THREE.Mesh(new THREE.SphereGeometry(1.6+Math.random(),14,10),
+   new THREE.MeshStandardMaterial({color:day?0xffffff:0x44506e,transparent:true,opacity:.85}));
+   cl.scale.y=.45;cl.position.set(-14+c*5.5,10+Math.random()*2,-8);scene.add(cl);clouds.push(cl);}}
+ // sun or moon
+ var orb=new THREE.Mesh(new THREE.SphereGeometry(.9,20,16),
+  new THREE.MeshBasicMaterial({color:day?0xffd94d:0xf2f0e6}));
+ orb.position.set(-11,10,-10);scene.add(orb);
+ var st=host.querySelector("[data-store-status]");
+ if(st&&code>=51)st.textContent+=" · raining in Abilene";
+}).catch(function(){});
+setInterval(function(){if(rain){var a=rain.geometry.attributes.position;
+ for(var i=0;i<a.count;i++){var y=a.getY(i)-.55;if(y<0)y=14;a.setY(i,y);}a.needsUpdate=true;}
+ clouds.forEach(function(c){c.position.x+=.008;if(c.position.x>17)c.position.x=-17;});},50);
+
 var ang=.62;var t0=0;
 (function loop(t){requestAnimationFrame(loop);
 ang=.62+Math.sin(t*.00025)*.16;
