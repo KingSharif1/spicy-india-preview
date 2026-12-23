@@ -2,243 +2,446 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Spicy India · Indian Restaurant in Abilene, TX — Add Spice to Life</title>
-<meta name="description" content="Spicy India, Abilene's Indian restaurant at 243 W Stamford St. Butter chicken, dum biryani, dosa, vegetarian curries, catering. Order online, view the full menu with prices, hours and directions.">
+<meta name="description" content="Spicy India, Abilene&#39;s Indian kitchen at 243 W Stamford St. Butter chicken, dum biryani, fresh naan and a full vegetarian menu. See the menu with prices, hours and directions, or order online.">
+<meta name="theme-color" content="#16351E">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Caveat:wght@600;700&family=Yeseva+One&family=Nunito+Sans:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Archivo:wght@400;500;600;700;800&family=Yatra+One&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Archivo:wght@400;500;600;700;800&family=Yatra+One&family=Caveat:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
-<style>
-/* ===== Landing redesign Dec 23 2026 (scoped lp-) ===== */
-.lp-hero{position:relative;color:#fff;overflow:hidden;background:#173D22}
-.lp-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
-.lp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(16,42,22,.94) 0%,rgba(16,42,22,.82) 46%,rgba(16,42,22,.28) 78%,rgba(16,42,22,.12) 100%)}
-.lp-hero-in{position:relative;z-index:2;padding:56px 0 72px;max-width:640px}
-.lp-logo{width:min(400px,86vw);background:rgba(255,246,234,.97);border:3px solid var(--orange);border-radius:22px;padding:10px 16px;box-shadow:0 22px 44px -18px rgba(0,0,0,.65)}
-.lp-open{display:inline-flex;align-items:center;gap:8px;margin:22px 0 0;background:rgba(255,246,234,.96);color:#173D22;font-weight:900;font-size:15px;padding:8px 16px;border-radius:999px}
-.lp-open i{width:10px;height:10px;border-radius:50%;background:#2E9E4F;box-shadow:0 0 0 4px rgba(46,158,79,.25)}
-.lp-open.closed i{background:var(--red);box-shadow:0 0 0 4px rgba(200,32,42,.22)}
-.lp-hero h1{font-size:clamp(42px,7.4vw,76px);margin:18px 0 0;text-shadow:0 3px 18px rgba(0,0,0,.45)}
-.lp-hero h1 em{font-style:normal;color:var(--gold)}
-.lp-lead{font-size:20px;color:#FFF1DC;margin:16px 0 8px;max-width:34ch}
-.lp-proof{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
-.lp-proof span{background:rgba(23,61,34,.72);border:1.5px solid rgba(255,210,122,.75);color:#FFF6EA;font-weight:800;font-size:14.5px;padding:8px 14px;border-radius:999px;backdrop-filter:blur(3px)}
-.lp-proof b{color:var(--gold)}
-.lp-ctas{display:flex;flex-wrap:wrap;gap:12px}
-.lp-ctas .btn{font-size:18px;padding:14px 28px}
-.lp-ctas .btn.call{background:#FFF6EA;border-color:#FFF6EA;color:#173D22}
-.lp-addr{margin:20px 0 0;font-weight:800;color:#FFE9D6}
-.lp-addr a{color:#fff}
-.lp-sig{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:0;padding:0}
-.lp-card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 38px -20px rgba(90,30,0,.45);border:1.5px solid var(--line);cursor:pointer;transition:transform .18s,box-shadow .18s}
-.lp-card:hover{transform:translateY(-4px);box-shadow:0 26px 44px -20px rgba(90,30,0,.5)}
-.lp-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.lp-card-body{padding:16px 18px 18px}
-.lp-card h3{font-size:23px}
-.lp-card p{margin:6px 0 12px;color:var(--ink-2);font-size:15.5px}
-.lp-card-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.lp-price{font-size:22px;font-weight:900;color:var(--red)}
-.lp-badge{display:inline-block;background:#E4F2E4;color:#1E6B34;font-weight:900;font-size:12px;letter-spacing:.06em;padding:3px 10px;border-radius:999px;text-transform:uppercase}
-.lp-badge.hot{background:#FFE3D6;color:#B23A12}
-.lp-add{background:var(--orange);border:2px solid var(--orange);color:#2A1A12;font-weight:900;font-size:15.5px;padding:9px 18px;border-radius:999px;cursor:pointer}
-.lp-add:hover{background:#FFA04A}
-.lp-why{background:#173D22;color:#FFF6EA;position:relative}
-.lp-why h2{color:#fff}
-.lp-why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.lp-why-card{background:rgba(255,246,234,.07);border:1.5px solid rgba(255,210,122,.45);border-radius:20px;padding:22px}
-.lp-why-card .ic{font-size:30px;line-height:1}
-.lp-why-card h3{font-size:21px;margin:12px 0 8px;color:var(--gold)}
-.lp-why-card p{margin:0;color:#F3E6CF;font-size:15.5px}
-.lp-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.lp-review{background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--orange);border-radius:20px;padding:24px;box-shadow:0 14px 30px -22px rgba(90,30,0,.5)}
-.lp-stars{color:#F5821F;font-size:22px;letter-spacing:3px}
-.lp-review .big{font-family:"Yeseva One",Georgia,serif;font-size:44px;line-height:1;margin:8px 0 4px}
-.lp-review p{margin:0;color:var(--ink-2)}
-.lp-cater{background:linear-gradient(100deg,#9E1620,#C8202A 55%,#D9650C);color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;box-shadow:0 24px 48px -24px rgba(120,20,0,.6)}
-.lp-cater h2{font-size:clamp(30px,4vw,44px);color:#fff}
-.lp-cater p{color:#FFE9D6;font-size:18px;margin:12px 0 0;max-width:46ch}
-.lp-cater .btn{justify-self:end;font-size:18px;padding:14px 28px}
-@media(max-width:900px){.lp-sig{grid-template-columns:repeat(2,1fr)}.lp-why-grid{grid-template-columns:repeat(2,1fr)}.lp-reviews{grid-template-columns:1fr}.lp-cater{grid-template-columns:1fr;padding:32px 24px}.lp-cater .btn{justify-self:start}}
-@media(max-width:600px){
- .lp-hero-in{padding:34px 0 52px}
- .lp-hero::after{background:linear-gradient(180deg,rgba(16,42,22,.88),rgba(16,42,22,.72) 55%,rgba(16,42,22,.55))}
- .lp-sig{grid-template-columns:1fr 1fr;gap:12px}
- .lp-card h3{font-size:18px}.lp-card p{display:none}.lp-card-body{padding:12px}
- .lp-price{font-size:18px}.lp-add{padding:8px 13px;font-size:14px}
- .lp-why-grid{grid-template-columns:1fr}
- .lp-ctas .btn{flex:1 1 100%;justify-content:center}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Spicy India",
+  "servesCuisine": ["Indian", "South Indian", "Indo-Chinese"],
+  "telephone": "+13252154770",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "243 W Stamford St",
+    "addressLocality": "Abilene",
+    "addressRegion": "TX",
+    "postalCode": "79601",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "11:00", "closes": "15:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "17:00", "closes": "22:00"}
+  ],
+  "acceptsReservations": "False",
+  "hasMenu": "menu/",
+  "potentialAction": {
+    "@type": "OrderAction",
+    "target": {"@type": "EntryPoint", "urlTemplate": "https://www.orderspicyindia.com/", "actionPlatform": ["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]}
+  }
 }
-</style>
+</script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="brand" href="./" aria-label="Spicy India home"><img src="assets/logo.svg" onerror="this.onerror=null;this.src='assets/logo.jpg'" alt="Spicy India — Add Spice to Life" width="900" height="380"></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="" aria-label="Spicy India — home">
+      <img src="assets/logo-mark.svg" alt="Spicy India" width="820" height="276">
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="./" aria-current="page">Home</a>
+      <a href="" aria-current="page">Home</a>
       <a href="menu/">Menu</a>
-      <a href="visit/">Hours &amp; Visit</a>
-      <a class="call-link" data-call href="tel:+13252154770">Call <span data-phone>(325) 215-4770</span></a>
-      <a class="btn order-link" href="https://www.orderspicyindia.com/" target="_blank" rel="noopener">Order Online</a>
+      <a href="visit/">Visit</a>
+      <a class="nav-call" data-call href="tel:+13252154770">Call <span class="nav-tel" data-phone>(325) 215-4770</span></a>
+      <a class="btn btn--sm order-link" href="https://www.orderspicyindia.com/" target="_blank" rel="noopener">Order online</a>
     </nav>
   </div>
 </header>
 <main id="main">
 
-<section class="lp-hero">
-  <img class="lp-hero-bg" src="assets/Banner_palak-paneer.jpg" alt="Palak paneer with naan at Spicy India" fetchpriority="high">
-  <div class="wrap"><div class="lp-hero-in">
-    <img class="lp-logo" src="assets/logo.svg" onerror="this.onerror=null;this.src='assets/logo.jpg'" alt="Spicy India — Add Spice to Life" width="900" height="380">
-    <div><span class="lp-open" id="open-badge"><i></i><span id="open-text">Mon, Wed–Sun 11 AM–3 PM &amp; 5–10 PM · Closed Tuesdays</span></span></div>
-    <p class="lp-eyebrow">✦ Add Spice to Life ✦</p><h1>Spicy<br><em>India</em></h1>
-    <p class="lp-lead">Abilene's Indian kitchen — butter chicken, dum biryani, dosa and vegetarian curries, made fresh daily with hand-ground spices.</p>
-    <div class="lp-proof">
-      <span><b>★ 4.5</b> · 292 Yelp reviews</span>
-      <span><b>★ 4.6</b> · 1,500+ Uber Eats ratings</span>
-      <span>Only Indian restaurant in Abilene</span>
+  <section class="hero">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width:860px)" srcset="assets/dishes/butter-chicken.jpg">
+        <img src="assets/Banner_palak-paneer.jpg" alt="Butter chicken with fresh naan at Spicy India"
+             width="1024" height="514" fetchpriority="high" decoding="async">
+      </picture>
     </div>
-    <div class="lp-ctas">
-      <a class="btn orange order-link" href="https://www.orderspicyindia.com/" target="_blank" rel="noopener">Order Online</a>
-      <a class="btn outline" href="menu/">View Menu</a>
-      <a class="btn call" data-call href="tel:+13252154770">Call (325) 215-4770</a>
+    <div class="wrap">
+      <div class="hero-in">
+        <img class="hero-logo" src="assets/logo.svg" alt="Spicy India" width="900" height="400">
+        <p class="status" data-status><i></i><span data-status-text>Mon, Wed–Sun · 11 AM–3 PM &amp; 5–10 PM</span></p>
+        <p class="hero-tag">Add spice to life</p>
+        <h1>Spicy<span class="l2">India</span></h1>
+        <p class="hero-lede">Southern Indian cooking in Abilene. Herbs and spices ground in our own
+        kitchen, every dish made from scratch the day you eat it.</p>
+        <div class="hero-actions">
+          <a class="btn btn--orange order-link" href="https://www.orderspicyindia.com/" target="_blank" rel="noopener">Order online</a>
+          <a class="btn btn--ghost" href="menu/">View the menu</a>
+        </div>
+        <div class="hero-foot">
+          <a data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Spicy+India+243+W+Stamford+St+Abilene+TX+79601" target="_blank" rel="noopener">243 W Stamford St, Abilene, TX 79601</a>
+          <a data-phone data-call href="tel:+13252154770">(325) 215-4770</a>
+          <span data-closed-note>Closed Tuesdays</span>
+        </div>
+      </div>
     </div>
-    <p class="lp-addr"><a data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Spicy+India+243+W+Stamford+St+Abilene+TX+79601" target="_blank" rel="noopener">243 W Stamford St, Abilene, TX 79601 — Get directions →</a></p>
-  </div></div>
-</section>
+  </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Butter Chicken</span><i>✦</i><span>Biryani</span><i>✦</i><span>Garlic Naan</span><i>✦</i><span>Palak Paneer</span><i>✦</i><span>Dosa</span><i>✦</i><span>Mango Lassi</span><i>✦</i><span>Chicken Tikka Masala</span><i>✦</i><span>Gulab Jamun</span><i>✦</i><span>Butter Chicken</span><i>✦</i><span>Biryani</span><i>✦</i><span>Garlic Naan</span><i>✦</i><span>Palak Paneer</span><i>✦</i><span>Dosa</span><i>✦</i><span>Mango Lassi</span><i>✦</i><span>Chicken Tikka Masala</span><i>✦</i><span>Gulab Jamun</span><i>✦</i></div></div>
+<div class="strip" aria-hidden="true"><div class="strip-track"><span>Butter Chicken</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Dum Biryani</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Garlic Naan</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Palak Paneer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Chicken Korma</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Tikka Masala</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Mango Lassi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Gulab Jamun</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Goat Curry</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Gobi Manchurian</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Chilli Paneer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Rogan Josh</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Butter Chicken</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Dum Biryani</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Garlic Naan</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Palak Paneer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Chicken Korma</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Tikka Masala</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Mango Lassi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Gulab Jamun</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Goat Curry</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Gobi Manchurian</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Chilli Paneer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg><span>Rogan Josh</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.4c1.6 1.9 1.6 4.3 0 6.2-1.6-1.9-1.6-4.3 0-6.2ZM12 21.6c-1.6-1.9-1.6-4.3 0-6.2 1.6 1.9 1.6 4.3 0 6.2ZM2.4 12c1.9-1.6 4.3-1.6 6.2 0-1.9 1.6-4.3 1.6-6.2 0ZM21.6 12c-1.9 1.6-4.3 1.6-6.2 0 1.9-1.6 4.3-1.6 6.2 0Z"/></svg></div></div>
 
-<section class="wrap" aria-labelledby="sig-h">
-  <div class="sec-head"><h2 id="sig-h">Signature dishes</h2><a href="menu/">Full menu with prices →</a></div>
-  <ul class="lp-sig">
-    <li class="lp-card item" tabindex="0" data-item="Butter Chicken" data-price="$14.99" data-cat="Non-Vegetarian Curries" data-badges="Popular" data-desc="Boneless tandoori chicken cooked in a creamy butter sauce." data-img="assets/dishes/butter-chicken.jpg">
-      <img src="assets/dishes/butter-chicken.jpg" alt="Butter chicken with naan" loading="lazy">
-      <div class="lp-card-body"><span class="lp-badge hot">Most loved</span><h3>Butter Chicken</h3><p>Boneless tandoori chicken in a creamy butter sauce.</p>
-      <div class="lp-card-row"><span class="lp-price">$14.99</span><button class="lp-add" type="button" data-add="Butter Chicken" data-price="$14.99">+ Add</button></div></div></li>
-    <li class="lp-card item" tabindex="0" data-item="Spicy India Chicken Dum Biryani" data-price="$14.99" data-cat="Biryani" data-badges="Signature" data-desc="Layered basmati rice and chicken, sealed and slow-cooked dum style with saffron and whole spices." data-img="assets/dishes/spicy-india-chicken-dum-biryani.jpg">
-      <img src="assets/dishes/spicy-india-chicken-dum-biryani.jpg" alt="Chicken dum biryani" loading="lazy">
-      <div class="lp-card-body"><span class="lp-badge hot">Signature</span><h3>Chicken Dum Biryani</h3><p>Layered saffron basmati, sealed and slow-cooked.</p>
-      <div class="lp-card-row"><span class="lp-price">$14.99</span><button class="lp-add" type="button" data-add="Spicy India Chicken Dum Biryani" data-price="$14.99">+ Add</button></div></div></li>
-    <li class="lp-card item" tabindex="0" data-item="Paneer Butter Masala" data-price="$14.99" data-cat="Vegetarian Curries" data-badges="Vegetarian" data-desc="Fried cottage cheese cooked in butter sauce." data-img="assets/dishes/paneer-butter-masala.jpg">
-      <img src="assets/dishes/paneer-butter-masala.jpg" alt="Paneer butter masala" loading="lazy">
-      <div class="lp-card-body"><span class="lp-badge">Vegetarian</span><h3>Paneer Butter Masala</h3><p>Golden paneer folded into rich butter sauce.</p>
-      <div class="lp-card-row"><span class="lp-price">$14.99</span><button class="lp-add" type="button" data-add="Paneer Butter Masala" data-price="$14.99">+ Add</button></div></div></li>
-    <li class="lp-card item" tabindex="0" data-item="Goat Dum Biryani" data-price="$17.99" data-cat="Biryani" data-badges="Spicy" data-desc="Tender goat layered with fragrant basmati and whole spices, dum-cooked." data-img="assets/dishes/goat-dum-biryani.jpg">
-      <img src="assets/dishes/goat-dum-biryani.jpg" alt="Goat dum biryani" loading="lazy">
-      <div class="lp-card-body"><span class="lp-badge hot">Spicy</span><h3>Goat Dum Biryani</h3><p>Tender goat, fragrant basmati, whole spices.</p>
-      <div class="lp-card-row"><span class="lp-price">$17.99</span><button class="lp-add" type="button" data-add="Goat Dum Biryani" data-price="$17.99">+ Add</button></div></div></li>
-    <li class="lp-card item" tabindex="0" data-item="Samosa" data-price="$4.99" data-cat="Appetizers — Vegetarian" data-badges="Vegetarian" data-desc="Crisp pastry filled with spiced potatoes and peas." data-img="assets/dishes/samosa.jpg">
-      <img src="assets/dishes/samosa.jpg" alt="Samosas with chutney" loading="lazy">
-      <div class="lp-card-body"><span class="lp-badge">Vegetarian</span><h3>Samosa</h3><p>Crisp pastry, spiced potato and peas.</p>
-      <div class="lp-card-row"><span class="lp-price">$4.99</span><button class="lp-add" type="button" data-add="Samosa" data-price="$4.99">+ Add</button></div></div></li>
-    <li class="lp-card item" tabindex="0" data-item="Mango Lassi" data-price="$3.99" data-cat="Drinks" data-badges="Vegetarian" data-desc="Sweet mango blended with creamy yogurt." data-img="assets/dishes/mango-lassi.jpg">
-      <img src="assets/dishes/mango-lassi.jpg" alt="Mango lassi" loading="lazy">
-      <div class="lp-card-body"><span class="lp-badge">Cooling</span><h3>Mango Lassi</h3><p>Sweet mango blended with creamy yogurt.</p>
-      <div class="lp-card-row"><span class="lp-price">$3.99</span><button class="lp-add" type="button" data-add="Mango Lassi" data-price="$3.99">+ Add</button></div></div></li>
-  </ul>
-  <p style="text-align:center;margin:26px 0 0;font-weight:800;color:var(--ink-2)">Tap any dish for photo &amp; details · + Add starts your order right here</p>
-</section>
-
-<section class="lp-why" aria-labelledby="why-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="why-h">Why Spicy India</h2></div>
-    <div class="lp-why-grid">
-      <div class="lp-why-card"><div class="ic">🌶️</div><h3>Fresh-ground spices</h3><p>Herbs and spices ground fresh in-house, blended in meticulous proportions — never from a jar.</p></div>
-      <div class="lp-why-card"><div class="ic">🪔</div><h3>Southern India roots</h3><p>Dishes rooted in the soil of southern India, prepared exactly as in our own homes.</p></div>
-      <div class="lp-why-card"><div class="ic">🥬</div><h3>Vegetarian favorites</h3><p>Paneer, palak, dal, dosa and a full vegetarian menu — natural, fresh daily, no additives.</p></div>
-      <div class="lp-why-card"><div class="ic">🍛</div><h3>Catering &amp; family meals</h3><p>Thalis, biryani trays and curries for gatherings. Call us and we'll build your spread.</p></div>
+  <section class="sec" aria-labelledby="sig-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-copy">
+          <p class="eyebrow">Ordered again and again</p>
+          <h2 id="sig-h">Signature dishes</h2>
+        </div>
+        <div class="slider-nav">
+          <button class="slider-btn" type="button" data-slide-prev aria-label="Previous dishes"><i data-icon="arrowL"></i></button>
+          <button class="slider-btn" type="button" data-slide-next aria-label="More dishes"><i data-icon="arrowR"></i></button>
+        </div>
+      </div>
+      <div class="slider reveal" data-slider>
+        <div class="slider-viewport">
+          <ul class="slider-track">
+<li class="dish" data-item="Butter Chicken" data-price="$14.99"
+            data-desc="Boneless tandoori chicken folded into a creamy butter sauce." data-cat="Signature dishes" data-veg="0" data-spicy="0">
+          <div class="dish-media">
+            <img src="assets/dishes/butter-chicken.jpg" alt="Butter Chicken at Spicy India" width="1200" height="960" loading="lazy" decoding="async">
+            <span class="dish-flag">Most ordered</span>
+          </div>
+          <div class="dish-body">
+            <h3>Butter Chicken</h3>
+            <p>Boneless tandoori chicken folded into a creamy butter sauce.</p>
+            <div class="dish-row">
+              <span class="dish-price">$14.99</span>
+              <button class="add-btn" type="button" data-add="Butter Chicken" data-price="$14.99">Add</button>
+            </div>
+          </div>
+        </li>
+<li class="dish" data-item="Garlic Naan" data-price="$2.99"
+            data-desc="Baked against the tandoor wall and brushed with garlic. Order two." data-cat="Signature dishes" data-veg="1" data-spicy="0">
+          <div class="dish-media">
+            <img src="assets/dishes/garlic-naan.jpg" alt="Garlic Naan at Spicy India" width="1200" height="960" loading="lazy" decoding="async">
+            <span class="dish-flag dish-flag--veg">Goes with everything</span>
+          </div>
+          <div class="dish-body">
+            <h3>Garlic Naan</h3>
+            <p>Baked against the tandoor wall and brushed with garlic. Order two.</p>
+            <div class="dish-row">
+              <span class="dish-price">$2.99</span>
+              <button class="add-btn" type="button" data-add="Garlic Naan" data-price="$2.99">Add</button>
+            </div>
+          </div>
+        </li>
+<li class="dish" data-item="Spicy India Chicken Dum Biryani" data-price="$14.99"
+            data-desc="Basmati and chicken sealed in the pot and slow-cooked, so every grain takes the spice." data-cat="Signature dishes" data-veg="0" data-spicy="0">
+          <div class="dish-media">
+            <img src="assets/dishes/spicy-india-chicken-dum-biryani.jpg" alt="Spicy India Chicken Dum Biryani at Spicy India" width="1200" height="960" loading="lazy" decoding="async">
+            <span class="dish-flag">Signature</span>
+          </div>
+          <div class="dish-body">
+            <h3>Spicy India Chicken Dum Biryani</h3>
+            <p>Basmati and chicken sealed in the pot and slow-cooked, so every grain takes the spice.</p>
+            <div class="dish-row">
+              <span class="dish-price">$14.99</span>
+              <button class="add-btn" type="button" data-add="Spicy India Chicken Dum Biryani" data-price="$14.99">Add</button>
+            </div>
+          </div>
+        </li>
+<li class="dish" data-item="Chicken Korma" data-price="$14.99"
+            data-desc="A mild, rich sauce thickened with nuts and cream — the one to order if heat is not your thing." data-cat="Signature dishes" data-veg="0" data-spicy="0">
+          <div class="dish-media">
+            <img src="assets/dishes/chicken-korma.jpg" alt="Chicken Korma at Spicy India" width="1200" height="960" loading="lazy" decoding="async">
+            <span class="dish-flag">Mild</span>
+          </div>
+          <div class="dish-body">
+            <h3>Chicken Korma</h3>
+            <p>A mild, rich sauce thickened with nuts and cream — the one to order if heat is not your thing.</p>
+            <div class="dish-row">
+              <span class="dish-price">$14.99</span>
+              <button class="add-btn" type="button" data-add="Chicken Korma" data-price="$14.99">Add</button>
+            </div>
+          </div>
+        </li>
+<li class="dish" data-item="Paneer Butter Masala" data-price="$14.99"
+            data-desc="Fried cottage cheese cooked in butter sauce." data-cat="Signature dishes" data-veg="1" data-spicy="0">
+          <div class="dish-media">
+            <img src="assets/dishes/paneer-butter-masala.jpg" alt="Paneer Butter Masala at Spicy India" width="1200" height="960" loading="lazy" decoding="async">
+            <span class="dish-flag dish-flag--veg">Vegetarian</span>
+          </div>
+          <div class="dish-body">
+            <h3>Paneer Butter Masala</h3>
+            <p>Fried cottage cheese cooked in butter sauce.</p>
+            <div class="dish-row">
+              <span class="dish-price">$14.99</span>
+              <button class="add-btn" type="button" data-add="Paneer Butter Masala" data-price="$14.99">Add</button>
+            </div>
+          </div>
+        </li>
+<li class="dish" data-item="Samosa" data-price="$4.99"
+            data-desc="Crisp pastry, spiced potato and peas." data-cat="Signature dishes" data-veg="1" data-spicy="0">
+          <div class="dish-media">
+            <img src="assets/dishes/samosa.jpg" alt="Samosa at Spicy India" width="1200" height="960" loading="lazy" decoding="async">
+            <span class="dish-flag dish-flag--veg">Vegetarian</span>
+          </div>
+          <div class="dish-body">
+            <h3>Samosa</h3>
+            <p>Crisp pastry, spiced potato and peas.</p>
+            <div class="dish-row">
+              <span class="dish-price">$4.99</span>
+              <button class="add-btn" type="button" data-add="Samosa" data-price="$4.99">Add</button>
+            </div>
+          </div>
+        </li>
+<li class="dish" data-item="Mango Lassi" data-price="$3.99"
+            data-desc="Sweet mango blended through yogurt — the cure for anything too hot." data-cat="Signature dishes" data-veg="1" data-spicy="0">
+          <div class="dish-media">
+            <img src="assets/dishes/mango-lassi.jpg" alt="Mango Lassi at Spicy India" width="1200" height="960" loading="lazy" decoding="async">
+            <span class="dish-flag dish-flag--veg">Vegetarian</span>
+          </div>
+          <div class="dish-body">
+            <h3>Mango Lassi</h3>
+            <p>Sweet mango blended through yogurt — the cure for anything too hot.</p>
+            <div class="dish-row">
+              <span class="dish-price">$3.99</span>
+              <button class="add-btn" type="button" data-add="Mango Lassi" data-price="$3.99">Add</button>
+            </div>
+          </div>
+        </li>
+          </ul>
+        </div>
+        <div class="slider-dots" aria-hidden="true"></div>
+      </div>
+      <p style="margin-top:18px"><a class="textlink" href="menu/">All 101 dishes, every price <i data-icon="arrowR"></i></a></p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="about-band" aria-labelledby="about-h">
- <div class="wrap about">
-  <figure class="owner-photo"><img src="assets/owner-reddy.jpg" alt="Reddy welcomes you at Spicy India" width="355" height="480" loading="lazy"><figcaption>Reddy welcomes you</figcaption></figure>
-  <div class="about-copy"><h2 id="about-h">Meet Reddy</h2>
-  <div>
-    <p>Indian cuisine is a combination of subtle tastes. Fragrant spices, pungent and warm spices, from the four corners of the country are delicately blended in meticulous proportions to create the dishes we present to you.</p>
-    <p>Our presentations — as we prefer to call our dishes — are rooted in the soil of southern India and are prepared in our restaurant exactly as in our own homes. We prepare each dish with freshly ground herbs and spices to suit your taste. If you have any special request please ask! If we have the ingredients we can prepare it for you!</p>
-    <p class="fresh">All of our food is natural and freshly prepared daily on premises with no additives or preservatives.</p>
-  </div>
-  </div>
- </div>
-</section>
+  <section class="sec sec--green" aria-labelledby="story-h">
+    <div class="wrap">
+      <div class="story reveal">
+        <figure class="story-fig">
+          <img src="assets/owner-reddy.jpg" alt="Reddy, the owner of Spicy India" width="710" height="960" loading="lazy" decoding="async">
+          <figcaption>Reddy welcomes you</figcaption>
+        </figure>
+        <div class="story-copy">
+          <p class="eyebrow">Our kitchen</p>
+          <h2 id="story-h">Cooked the way we cook at home</h2>
+          <div class="story-body">
+            <p>Indian cooking is a combination of subtle tastes. Fragrant spices, pungent and warm spices,
+            from the four corners of the country, blended in careful proportion.</p>
+            <p>Our presentations — as we prefer to call our dishes — are rooted in the soil of southern
+            India, and we prepare them here exactly as we do in our own homes. Every dish starts with
+            herbs and spices we grind ourselves, to suit your taste. If you want something a particular
+            way, ask. If we have the ingredients, we will make it for you.</p>
+            <p class="story-pull">Everything is natural and freshly prepared daily on the premises —
+            no additives, no preservatives.</p>
+          </div>
+          <div class="story-actions">
+            <a class="btn btn--light" href="menu/">See the menu</a>
+            <a class="btn btn--ghost" href="visit/">Hours &amp; directions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="wrap" aria-labelledby="rev-h">
-  <div class="sec-head"><h2 id="rev-h">What Abilene says</h2></div>
-  <div class="lp-reviews">
-    <div class="lp-review"><div class="lp-stars">★★★★★</div><div class="big">4.5</div><p>Average on Yelp across 292 reviews from Abilene diners.</p></div>
-    <div class="lp-review"><div class="lp-stars">★★★★★</div><div class="big">4.6</div><p>Average on Uber Eats across 1,500+ ratings — delivery customers keep coming back.</p></div>
-    <div class="lp-review"><div class="lp-stars">★★★★★</div><div class="big">#1</div><p>First result when Abilene searches for Indian food — the city's only Indian restaurant.</p></div>
-  </div>
-</section>
+  <section class="sec sec--tight sec--paper2" aria-labelledby="why-h">
+    <div class="wrap">
+      <h2 id="why-h" class="sr-only">Why Spicy India</h2>
+      <ul class="values reveal-stagger">
+        <li class="value"><i data-icon="mortar"></i><h3>Ground in-house</h3>
+          <p>Whole spices, roasted and ground in our kitchen. Nothing out of a jar.</p></li>
+        <li class="value"><i data-icon="diya"></i><h3>Southern roots</h3>
+          <p>Andhra and south Indian dishes you will not find elsewhere in Abilene.</p></li>
+        <li class="value"><i data-icon="leaf"></i><h3>Half the menu is meat-free</h3>
+          <p>Paneer, dal, okra, gobi, chaat — vegetarian cooking treated as the main event.</p></li>
+        <li class="value"><i data-icon="naan"></i><h3>Baked to order</h3>
+          <p>Naan goes on the tandoor wall when your order comes in, not before.</p></li>
+      </ul>
+    </div>
+  </section>
 
-<section class="wrap" aria-label="Catering">
-  <div class="lp-cater">
-    <div><h2>Feeding a crowd?</h2><p>Biryani trays, curry spreads, naan baskets and mango lassi for office lunches, birthdays and family gatherings across Abilene.</p></div>
-    <a class="btn light" data-call href="tel:+13252154770">Call for catering</a>
-  </div>
-</section>
+  <section class="sec" aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-copy">
+          <p class="eyebrow">What Abilene says</p>
+          <h2 id="rev-h">Four-plus stars, eleven hundred times over</h2>
+        </div>
+      </div>
+      <div class="quotes reveal-stagger">
+        <div class="quote">
+          <div class="quote-stars" aria-hidden="true"><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i></div>
+          <p class="quote-score">4.2</p>
+          <p>Across roughly 1,155 Google reviews — people keep coming back for the butter chicken
+          and the garlic naan.</p>
+          <cite>Google</cite>
+        </div>
+        <div class="quote">
+          <div class="quote-stars" aria-hidden="true"><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i></div>
+          <p class="quote-score">4.5</p>
+          <p>On Yelp, where the dishes named most often are the tikka masala, the korma and the biryani.</p>
+          <cite>Yelp</cite>
+        </div>
+        <div class="quote">
+          <div class="quote-stars" aria-hidden="true"><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i></div>
+          <p class="quote-score">Only</p>
+          <p>The only Indian restaurant in Abilene — and the reason people drive in from out of town.</p>
+          <cite>Abilene, Texas</cite>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="wrap" aria-labelledby="visit-h">
-  <div class="sec-head"><h2 id="visit-h">Hours &amp; visit</h2><a href="visit/">Details →</a></div>
-  <div class="cards">
-    <div class="card"><p class="hours-label">Business hours</p><div data-hours="business"><table class="hours"><tr><td>Monday</td><td>11:00 AM – 3:00 PM<br>5:00 PM – 10:00 PM</td></tr><tr class="closed"><td>Tuesday</td><td>Closed</td></tr><tr><td>Wednesday – Sunday</td><td>11:00 AM – 3:00 PM<br>5:00 PM – 10:00 PM</td></tr></table></div></div>
-    <div class="card"><p class="hours-label">Carryout hours</p><div data-hours="carryout"><table class="hours"><tr><td>Monday</td><td>11:00 AM – 2:30 PM<br>5:00 PM – 9:30 PM</td></tr><tr class="closed"><td>Tuesday</td><td>Closed</td></tr><tr><td>Wednesday – Sunday</td><td>11:00 AM – 2:30 PM<br>5:00 PM – 9:30 PM</td></tr></table></div></div>
-    <div class="card"><h3>Find us</h3><p><span data-address>243 W Stamford St</span><br><span data-city>Abilene, TX 79601</span></p><p><a data-phone href="tel:+13252154770">(325) 215-4770</a></p><p><a data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Spicy+India+243+W+Stamford+St+Abilene+TX+79601" target="_blank" rel="noopener">Get directions →</a></p></div>
-  </div>
-</section>
+  <section class="sec sec--green" aria-labelledby="cater-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-copy">
+          <p class="eyebrow">Catering</p>
+          <h2 id="cater-h">Feeding a crowd</h2>
+          <p class="lede">Tell us the occasion and roughly how many people. We will put the spread
+          together and tell you what it costs.</p>
+        </div>
+      </div>
+      <div class="occasions reveal-stagger">
+        <a class="occasion" data-call href="tel:+13252154770">
+          <img src="assets/banner_mutli_tali.jpg" alt="A thali spread of curries and rice" width="760" height="294" loading="lazy" decoding="async">
+          <h3>Office lunch</h3>
+          <p>Biryani trays, two curries, naan baskets. Ready for pickup at 11.</p>
+        </a>
+        <a class="occasion" data-call href="tel:+13252154770">
+          <img src="assets/banner_southtali.png" alt="A south Indian thali" width="1400" height="534" loading="lazy" decoding="async">
+          <h3>Birthdays &amp; family</h3>
+          <p>A vegetarian half and a meat half, so nobody is left out.</p>
+        </a>
+        <a class="occasion" data-call href="tel:+13252154770">
+          <img src="assets/south_Indian_tiffins.jpg" alt="South Indian tiffins" width="956" height="350" loading="lazy" decoding="async">
+          <h3>Weekend gatherings</h3>
+          <p>Dosa, tiffins and sweets for a morning, or a full dinner spread.</p>
+        </a>
+      </div>
+      <p style="margin-top:28px"><a class="btn btn--orange" data-call href="tel:+13252154770">Call (325) 215-4770</a></p>
+    </div>
+  </section>
 
-<section class="wrap" id="order"><div class="band">
-  <h2>Hungry? Order in minutes.</h2>
-  <p style="color:#FFE9D6;margin:10px auto 20px;max-width:52ch">Add signature dishes above and check out direct — or browse the full menu with every price.</p>
-  <div class="band-actions order-plugin"></div>
-</div></section>
+  <section class="sec" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-copy">
+          <p class="eyebrow">Come in</p>
+          <h2 id="visit-h">The orange building on Stamford Street</h2>
+        </div>
+        <a class="textlink" href="visit/">More about visiting <i data-icon="arrowR"></i></a>
+      </div>
+      <div class="storefront reveal">
+        <div class="scene" data-tilt>
+          <div class="scene-card">
+            <span class="scene-frame" aria-hidden="true"></span>
+            <img src="assets/storefront.jpg" alt="The Spicy India storefront on W Stamford St in Abilene"
+                 width="1600" height="1200" loading="lazy" decoding="async"
+                 onerror="this.onerror=null;this.src='assets/Banner_palak-paneer.jpg'">
+            <span class="scene-pin scene-pin--1">Add spice to life</span>
+            <span class="scene-pin scene-pin--2">Free parking out front</span>
+          </div>
+          <p class="scene-hint"><i data-icon="cursor"></i>Move your cursor across the building</p>
+        </div>
+        <div class="visit" style="grid-template-columns:1fr;gap:34px">
+<div class="panel">
+        <h3><i data-icon="clock"></i>Hours</h3>
+        <div data-hours>
+          <table class="hours"><tbody>
+            <tr><td>Monday</td><td>11:00 AM – 3:00 PM<br>5:00 PM – 10:00 PM</td></tr>
+            <tr class="is-closed"><td>Tuesday</td><td>Closed</td></tr>
+            <tr><td>Wednesday – Sunday</td><td>11:00 AM – 3:00 PM<br>5:00 PM – 10:00 PM</td></tr>
+          </tbody></table>
+        </div>
+        <p class="hours-note">Carryout runs the same hours — the kitchen takes its last
+        carryout order at 2:30 PM and 9:30 PM.</p>
+      </div>
+<div class="panel">
+        <h3><i data-icon="pin"></i>Find us</h3>
+        <p><span data-address>243 W Stamford St</span><br><span data-city>Abilene, TX 79601</span></p>
+        <p><a class="big-tel" data-phone href="tel:+13252154770">(325) 215-4770</a></p>
+        <p><a class="textlink" data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Spicy+India+243+W+Stamford+St+Abilene+TX+79601" target="_blank" rel="noopener">Get directions <i data-icon="arrowR"></i></a></p>
+      </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight" id="order">
+    <div class="wrap">
+<div class="order-band reveal">
+      <div class="order-grid">
+        <div>
+          <p class="eyebrow">Order direct</p>
+          <h2>Order straight from the kitchen</h2>
+          <p class="lede">Build your order here, then check out on our own storefront.
+          No marketplace in the middle taking a cut of every plate.</p>
+          <div class="order-actions">
+            <a class="btn btn--orange order-link" href="https://www.orderspicyindia.com/" target="_blank" rel="noopener">Order online</a>
+            <a class="btn btn--ghost" data-call href="tel:+13252154770">Call (325) 215-4770</a>
+          </div>
+          <p class="order-alt">Prefer an app? We are also on
+            <a href="https://www.doordash.com/store/spicy-india-27898248/" target="_blank" rel="noopener">DoorDash</a> and
+            <a href="https://www.ubereats.com/store/spicy-india/Wmg-VqeCQZupFC08K5V_Sw" target="_blank" rel="noopener">Uber&nbsp;Eats</a>.</p>
+        </div>
+        <div class="savings" data-savings></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
 </main>
-<footer class="site-foot cover-foot">
-  <svg class="cover-decor" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 210 C260 120 430 300 720 235 C1010 170 1180 285 1440 205 L1440 640 L0 640Z" fill="#6FA34A" opacity=".55"/>
-    <path d="M0 300 C300 225 520 360 820 300 C1080 248 1240 330 1440 285 L1440 640 L0 640Z" fill="#7FB254" opacity=".38"/>
-    <circle cx="-40" cy="-30" r="190" fill="#B7C94E"/><circle cx="1470" cy="330" r="105" fill="#B7C94E"/>
-    <circle cx="-25" cy="470" r="72" fill="#B7C94E"/><circle cx="1380" cy="40" r="46" fill="#B7C94E" opacity=".8"/>
-    <g transform="translate(1160 26)"><g fill="none" stroke="#A9C46B" stroke-width="2.4" stroke-linecap="round"><path d="M8 44 Q70 8 150 2"/><path d="M18 40 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M34 36 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M50 32 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M66 28 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M82 24 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M98 20 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M114 16 q4 -16 18 -18 q-2 16 -18 18Z"/></g></g>
-    <g transform="translate(36 520) scale(.8)"><path d="M10 90 C-6 40 34 6 58 22 C76 34 62 58 44 50 C28 43 38 20 62 8" fill="none" stroke="#B7C94E" stroke-width="3" stroke-linecap="round"/></g>
-  </svg>
-  <div class="wrap cover-in">
-    <img class="cover-logo" src="assets/logo.svg" onerror="this.onerror=null;this.src='assets/logo.jpg'" alt="Spicy India — Add Spice to Life" width="900" height="380">
-    <div class="thanks-wreath" aria-label="Thank you">
-      <svg viewBox="0 0 340 300" aria-hidden="true"><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(288 150) rotate(55.0) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(285 173) rotate(67.85714285714286) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(276 195) rotate(80.71428571428572) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(262 215) rotate(93.57142857142857) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(244 231) rotate(106.42857142857143) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(221 244) rotate(119.28571428571429) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(196 251) rotate(132.14285714285714) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(170 254) rotate(145.0) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(144 251) rotate(157.85714285714286) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(119 244) rotate(170.71428571428572) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(96 231) rotate(183.57142857142858) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(78 215) rotate(196.42857142857142) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(64 195) rotate(209.28571428571428) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(55 173) rotate(222.14285714285714) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(52 150) rotate(235.0) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(55 127) rotate(247.85714285714286) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(64 105) rotate(260.7142857142857) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(78 85) rotate(273.57142857142856) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(96 69) rotate(286.42857142857144) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(119 56) rotate(299.2857142857143) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(144 49) rotate(312.14285714285717) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(170 46) rotate(325.0) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(196 49) rotate(337.85714285714283) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(221 56) rotate(350.7142857142857) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(244 69) rotate(363.57142857142856) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(262 85) rotate(376.42857142857144) scale(0.95)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(276 105) rotate(389.2857142857143) scale(0.75)" fill="#7FA653"/><path d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" transform="translate(285 127) rotate(402.14285714285717) scale(0.95)" fill="#7FA653"/><g transform="translate(58 104) rotate(205) scale(1.15)" fill="#F6B8C6"><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/><circle r="4.2" fill="#F2C230"/></g><g transform="translate(118 51) rotate(245) scale(0.8)" fill="#F6B8C6"><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/><circle r="4.2" fill="#F2C230"/></g><g transform="translate(202 45) rotate(285) scale(0.8)" fill="#F6B8C6"><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/><circle r="4.2" fill="#F2C230"/></g><g transform="translate(272 87) rotate(325) scale(1.15)" fill="#F6B8C6"><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/><circle r="4.2" fill="#F2C230"/></g><g transform="translate(290 178) rotate(15) scale(0.8)" fill="#F6B8C6"><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/><circle r="4.2" fill="#F2C230"/></g><g transform="translate(241 239) rotate(55) scale(0.8)" fill="#F6B8C6"><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/><circle r="4.2" fill="#F2C230"/></g><g transform="translate(159 259) rotate(95) scale(1.15)" fill="#F6B8C6"><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/><circle r="4.2" fill="#F2C230"/></g><g transform="translate(82 227) rotate(135) scale(0.8)" fill="#F6B8C6"><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/><circle r="4.2" fill="#F2C230"/></g><g transform="translate(48 169) rotate(170) scale(0.8)" fill="#F6B8C6"><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/><circle r="4.2" fill="#F2C230"/></g><path d="M0 6 C-12 -4 -6 -16 0 -8 C6 -16 12 -4 0 6Z" transform="translate(96 85)" fill="#F6B8C6"/><circle cx="96" cy="76" r="3.4" fill="#5B463A"/><path d="M0 6 C-12 -4 -6 -16 0 -8 C6 -16 12 -4 0 6Z" transform="translate(230 75)" fill="#F6B8C6"/><circle cx="230" cy="66" r="3.4" fill="#5B463A"/><path d="M0 6 C-12 -4 -6 -16 0 -8 C6 -16 12 -4 0 6Z" transform="translate(255 202)" fill="#F6B8C6"/><circle cx="255" cy="193" r="3.4" fill="#5B463A"/><path d="M0 6 C-12 -4 -6 -16 0 -8 C6 -16 12 -4 0 6Z" transform="translate(126 233)" fill="#F6B8C6"/><circle cx="126" cy="224" r="3.4" fill="#5B463A"/><path d="M0 6 C-12 -4 -6 -16 0 -8 C6 -16 12 -4 0 6Z" transform="translate(66 142)" fill="#F6B8C6"/><circle cx="66" cy="133" r="3.4" fill="#5B463A"/></svg>
-      <p class="thanks-script">thank<br>you!</p>
+<footer class="foot">
+<svg class="foot-waves" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<path class="foot-wave" d="M0 196 C248 108 430 292 712 226 C1000 158 1186 276 1440 192 L1440 620 L0 620Z" fill="#79AE4E" opacity=".55"/>
+<path class="foot-wave foot-wave--2" d="M0 292 C300 214 522 352 820 290 C1082 236 1246 322 1440 276 L1440 620 L0 620Z" fill="#8CBE5C" opacity=".4"/>
+<circle cx="-46" cy="-34" r="188" fill="#B7C94E" opacity=".9"/>
+<circle cx="1478" cy="318" r="104" fill="#B7C94E" opacity=".85"/>
+<circle cx="-28" cy="452" r="70" fill="#B7C94E" opacity=".8"/>
+<circle cx="1372" cy="42" r="44" fill="#B7C94E" opacity=".7"/>
+<g class="foot-leaf" transform="translate(1142 22)" fill="none" stroke="#A9C46B" stroke-width="2.4" stroke-linecap="round">
+<path d="M8 46 Q72 8 154 2"/><path d="M18 40 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M34 36 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M50 32 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M66 28 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M82 24 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M98 20 q4 -16 18 -18 q-2 16 -18 18Z"/><path d="M114 16 q4 -16 18 -18 q-2 16 -18 18Z"/></g>
+<g class="foot-leaf" transform="translate(34 500) scale(.85)" fill="none" stroke="#B7C94E" stroke-width="3" stroke-linecap="round">
+<path d="M10 92 C-6 40 36 6 60 22 C78 34 63 59 45 51 C29 44 39 20 63 8"/></g>
+</svg>
+  <div class="wrap foot-in">
+    <img class="foot-logo" src="assets/logo.svg" alt="Spicy India — Add Spice to Life" width="900" height="400">
+    <div class="wreath">
+<svg viewBox="0 0 340 300" aria-hidden="true" focusable="false">
+<defs>
+<path id="wl" d="M0 0 Q14 -10 30 -4 Q16 8 0 0Z" fill="#7FA653"/>
+<g id="wf" fill="#F6B8C6"><ellipse cx="0" cy="-9" rx="6.4" ry="9"/><ellipse cx="0" cy="-9" rx="6.4" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.4" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.4" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.4" ry="9" transform="rotate(288)"/><circle r="4.1" fill="#F2C230"/></g>
+<g id="wb"><path d="M0 6 C-12 -4 -6 -16 0 -8 C6 -16 12 -4 0 6Z" fill="#F6B8C6"/><circle cy="-9" r="3.2" fill="#6B5242"/></g>
+</defs>
+<g class="wreath-spin" style="transform-origin:170px 150px"><use href="#wl" transform="translate(274.0 150.0) rotate(96.0) scale(0.98)"/><use href="#wl" transform="translate(271.7 171.6) rotate(108.0) scale(0.78)"/><use href="#wl" transform="translate(265.0 192.3) rotate(120.0) scale(0.98)"/><use href="#wl" transform="translate(254.1 211.1) rotate(132.0) scale(0.78)"/><use href="#wl" transform="translate(239.6 227.3) rotate(144.0) scale(0.98)"/><use href="#wl" transform="translate(222.0 240.1) rotate(156.0) scale(0.78)"/><use href="#wl" transform="translate(202.1 248.9) rotate(168.0) scale(0.98)"/><use href="#wl" transform="translate(180.9 253.4) rotate(180.0) scale(0.78)"/><use href="#wl" transform="translate(159.1 253.4) rotate(192.0) scale(0.98)"/><use href="#wl" transform="translate(137.9 248.9) rotate(204.0) scale(0.78)"/><use href="#wl" transform="translate(118.0 240.1) rotate(216.0) scale(0.98)"/><use href="#wl" transform="translate(100.4 227.3) rotate(228.0) scale(0.78)"/><use href="#wl" transform="translate(85.9 211.1) rotate(240.0) scale(0.98)"/><use href="#wl" transform="translate(75.0 192.3) rotate(252.0) scale(0.78)"/><use href="#wl" transform="translate(68.3 171.6) rotate(264.0) scale(0.98)"/><use href="#wl" transform="translate(66.0 150.0) rotate(276.0) scale(0.78)"/><use href="#wl" transform="translate(68.3 128.4) rotate(288.0) scale(0.98)"/><use href="#wl" transform="translate(75.0 107.7) rotate(300.0) scale(0.78)"/><use href="#wl" transform="translate(85.9 88.9) rotate(312.0) scale(0.98)"/><use href="#wl" transform="translate(100.4 72.7) rotate(324.0) scale(0.78)"/><use href="#wl" transform="translate(118.0 59.9) rotate(336.0) scale(0.98)"/><use href="#wl" transform="translate(137.9 51.1) rotate(348.0) scale(0.78)"/><use href="#wl" transform="translate(159.1 46.6) rotate(360.0) scale(0.98)"/><use href="#wl" transform="translate(180.9 46.6) rotate(372.0) scale(0.78)"/><use href="#wl" transform="translate(202.1 51.1) rotate(384.0) scale(0.98)"/><use href="#wl" transform="translate(222.0 59.9) rotate(396.0) scale(0.78)"/><use href="#wl" transform="translate(239.6 72.7) rotate(408.0) scale(0.98)"/><use href="#wl" transform="translate(254.1 88.9) rotate(420.0) scale(0.78)"/><use href="#wl" transform="translate(265.0 107.7) rotate(432.0) scale(0.98)"/><use href="#wl" transform="translate(271.7 128.4) rotate(444.0) scale(0.78)"/><use href="#wb" transform="translate(267.1 220.5) rotate(126)"/><use href="#wb" transform="translate(132.9 264.1) rotate(198)"/><use href="#wb" transform="translate(50.0 150.0) rotate(270)"/><use href="#wb" transform="translate(132.9 35.9) rotate(342)"/><use href="#wb" transform="translate(267.1 79.5) rotate(414)"/></g>
+<use class="wreath-bloom" href="#wf" style="animation-delay:0.00s" transform="translate(267.8 170.8) rotate(102) scale(1.12)"/><use class="wreath-bloom" href="#wf" style="animation-delay:0.62s" transform="translate(231.6 228.8) rotate(142) scale(0.82)"/><use class="wreath-bloom" href="#wf" style="animation-delay:1.24s" transform="translate(166.5 249.9) rotate(182) scale(0.82)"/><use class="wreath-bloom" href="#wf" style="animation-delay:1.86s" transform="translate(103.1 224.3) rotate(222) scale(1.12)"/><use class="wreath-bloom" href="#wf" style="animation-delay:2.48s" transform="translate(71.0 163.9) rotate(262) scale(0.82)"/><use class="wreath-bloom" href="#wf" style="animation-delay:3.10s" transform="translate(85.2 97.0) rotate(302) scale(0.82)"/><use class="wreath-bloom" href="#wf" style="animation-delay:3.72s" transform="translate(139.1 54.9) rotate(342) scale(1.12)"/><use class="wreath-bloom" href="#wf" style="animation-delay:4.34s" transform="translate(207.5 57.3) rotate(382) scale(0.82)"/><use class="wreath-bloom" href="#wf" style="animation-delay:4.96s" transform="translate(258.3 103.1) rotate(422) scale(0.82)"/>
+</svg>
+      <p class="wreath-script">thank<br>you!</p>
     </div>
-    <div class="cover-info">
+    <div class="foot-info">
       <p><a data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Spicy+India+243+W+Stamford+St+Abilene+TX+79601" target="_blank" rel="noopener"><span data-address-full>243 W Stamford St, Abilene, TX 79601</span></a></p>
-      <p><a data-phone href="tel:+13252154770">(325) 215-4770</a> · Mon, Wed–Sun 11 AM–3 PM &amp; 5–10 PM · <span data-closed-note>Closed Tuesdays</span></p>
-      <nav class="foot-links cover-links" aria-label="Footer">
-        <a href="./">Home</a><a href="./menu/">Menu</a><a href="./visit/">Hours &amp; Visit</a><a class="order-link cover-order" href="https://www.orderspicyindia.com/" target="_blank" rel="noopener">Order Online</a>
-      </nav>
+      <p><a data-phone href="tel:+13252154770">(325) 215-4770</a></p>
+      <p class="foot-hours">Mon, Wed–Sun · 11 AM–3 PM &amp; 5–10 PM · <span data-closed-note>Closed Tuesdays</span></p>
     </div>
-    <div class="foot-bottom cover-bottom">Spicy India · Add Spice to Life</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="">Home</a>
+      <a href="menu/">Menu</a>
+      <a href="visit/">Visit</a>
+      <a class="is-order order-link" href="https://www.orderspicyindia.com/" target="_blank" rel="noopener">Order online</a>
+    </nav>
+    <div class="foot-base">
+      <span>Spicy India · Add Spice to Life</span>
+      <span>Preview site</span>
+    </div>
   </div>
 </footer>
-<script>
-(function(){try{
-  var now=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Chicago"}));
-  var day=now.getDay(), mins=now.getHours()*60+now.getMinutes();
-  var open = day!==2 && ((mins>=660&&mins<900)||(mins>=1020&&mins<1320));
-  var badge=document.getElementById("open-badge"), txt=document.getElementById("open-text");
-  if(open){ txt.textContent="Open now · "+(mins<900?"lunch until 3 PM":"dinner until 10 PM")+" · Closed Tuesdays"; }
-  else{ badge.classList.add("closed");
-    txt.textContent = day===2 ? "Closed today (Tuesday) · Open Wed 11 AM"
-      : mins<660 ? "Opens today 11 AM · Closed Tuesdays"
-      : mins<1020 ? "Reopens today 5 PM for dinner"
-      : "Opens tomorrow 11 AM · Closed Tuesdays"; }
-}catch(e){}})();
-</script>
 <script src="assets/site.js"></script>
 </body>
 </html>
