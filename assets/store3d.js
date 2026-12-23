@@ -24,10 +24,10 @@ box(30,.22,9,0x2e2e33,0,0,6.5);
 for(var i=-4;i<=4;i++){var l=box(.14,.24,6.5,0xf2c230,i*3.1,.02,6.8);l.rotation.y=.32;}
 box(30,.24,.16,0xf2c230,0,.02,3.4);
 // Building: long orange-brick block, exact proportions from photo
-box(17,3.6,6,0xe8763a,0,1.8,-1);                 // orange brick walls
+box(17,3.6,6,0xf08a5c,0,1.8,-1);                 // orange brick walls
 box(17.4,.35,6.4,0xd96a30,0,3.75,-1);            // parapet trim
 // Sloped standing-seam metal roof (grey-tan, big overhang like photo)
-var roof=new THREE.Mesh(new THREE.BoxGeometry(18.4,.18,8.6),mat(0x9a938a,.6));
+var roof=new THREE.Mesh(new THREE.BoxGeometry(18.4,.18,8.6),mat(0xc9a87c,.65));
 roof.position.set(0,4.85,-.6);roof.rotation.x=.30;roof.castShadow=true;scene.add(roof);
 for(var s=-8;s<=8;s+=1.15){var seam=new THREE.Mesh(new THREE.BoxGeometry(.07,.1,8.6),mat(0x847d72,.6));
 seam.position.set(s,4.93,-.6);seam.rotation.x=.30;scene.add(seam);}
@@ -62,6 +62,31 @@ plane(2.0,.6,tex("SPICY INDIA RESTAURANT","#222831","#f2c230",1024,120,"900 52px
 [[-11,-2],[11.5,-1],[13,3]].forEach(function(p){
   box(.3,1.6,.3,0x6b4a2a,p[0],.8,p[1]);
   var t=new THREE.Mesh(new THREE.SphereGeometry(1.35,18,14),mat(0x4e7d3a));t.position.set(p[0],2.5,p[1]);t.castShadow=true;scene.add(t);});
+
+// Exact details from Street View photos
+box(3.2,2.2,1.2,0xf08a5c,-.6,1.1,2.5); // centre bump-out
+var bumpRoof=new THREE.Mesh(new THREE.BoxGeometry(3.8,.14,1.9),mat(0xc9a87c,.65));
+bumpRoof.position.set(-.6,2.45,2.6);bumpRoof.rotation.x=.35;scene.add(bumpRoof);
+plane(2.4,.45,tex("• OPEN • FRESH •","#111111","#ffd94d",512,96,"900 52px monospace"),-.6,1.55,3.12); // LED ticker
+// Tall pole sign right (exact)
+box(.22,9,.22,0x222222,11.5,4.5,5);
+box(4.6,2.4,.5,0x333333,11.5,8.6,5);
+plane(4.4,2.2,tex("spicy india\nADD SPICE TO LIFE","#fdf6ee","#c22f4e",1024,512,"italic 900 120px Georgia"),11.5,8.6,5.27);
+// Sleep Inn behind left + tower
+box(10,4.5,4,0xd9c39a,-13,2.25,-9);box(2,2,2,0xd9c39a,-10,5.5,-9);
+plane(1.6,1.2,tex("Sleep","#4b2a6b","#ffffff",256,190,"italic 900 80px Georgia"),-10,5.5,-7.95);
+// Mailbox 243 + fire hydrant + dumpster + trailer
+box(.12,1,.12,0xdddddd,9.5,.5,7.5);box(.7,.4,.45,0xffffff,9.5,1.15,7.5);
+plane(.65,.35,tex("243","#ffffff","#c22f2f",200,110,"900 64px Arial"),9.5,1.15,7.74);
+var hyd=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,.65,12),mat(0xb5452f));hyd.position.set(10.6,.33,7);scene.add(hyd);
+box(1.8,1.2,1.1,0x3a3f35,-11,.6,1); // dumpster left
+box(3.4,1.9,1.6,0xf2f2f2,12.5,.95,-.5); // white trailer right
+// Handicapped bay yellow hatch + blue symbol
+for(var hI=0;hI<5;hI++){var hb=box(.14,.26,3.4,0xf2c230,3.4+hI*.55,.03,5.2);hb.rotation.y=.6;}
+plane(1,1,tex("♿","#2a5faa","#ffffff",200,200,"140px Arial"),6.2,.16,6.2).rotation.x=-Math.PI/2;
+// Drive-thru window right wall + yellow bollards
+box(1.1,1.1,.1,0x222831,7.6,1.8,2.04);
+[-9.5,-8.8].forEach(function(x){var b=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,1,10),mat(0xf2c230));b.position.set(x,.5,2.6);scene.add(b);});
 // Neon OPEN sign on door — lights on when open
 var neonMat=new THREE.MeshBasicMaterial({map:tex("OPEN","#1a0505","#ff4b3e",512,160,"900 105px Arial"),transparent:true,opacity:.25});
 var neon=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.36),neonMat);neon.position.set(.4,2.35,2.16);scene.add(neon);
