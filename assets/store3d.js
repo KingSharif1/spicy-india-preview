@@ -75,14 +75,9 @@ var st=host.querySelector("[data-store-status]");
 if(st)st.textContent=open?"● Open now — lights on":"● Closed — lights off, opens "+(d===2?"Wed 11 AM":m<660?"today 11 AM":m<1020?"today 5 PM":"tomorrow 11 AM");
 host.classList.toggle("is-open",open);host.classList.toggle("is-closed",!open);}
 check();setInterval(check,60000);
-// Drag rotate + gentle idle sway
-var ang=.62,vel=0,drag=false,lx=0;
-el.addEventListener("pointerdown",function(e){drag=true;lx=e.clientX;});
-addEventListener("pointerup",function(){drag=false;});
-addEventListener("pointermove",function(e){if(!drag)return;vel=(e.clientX-lx)*.00012;ang+=(e.clientX-lx)*.005;lx=e.clientX;});
-var t0=0;
+var ang=.62;var t0=0;
 (function loop(t){requestAnimationFrame(loop);
-if(!drag){ang+=vel;vel*=.94;ang+=Math.sin(t*.00035)*.00045;}
+ang=.62+Math.sin(t*.00025)*.16;
 ang=Math.max(-.15,Math.min(1.35,ang));
 cam.position.set(Math.sin(ang)*21,4.6,Math.cos(ang)*21);cam.lookAt(0,2.4,0);
 if(neonMat.opacity>.9)neonMat.opacity=.92+Math.random()*.08;
