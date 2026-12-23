@@ -345,6 +345,9 @@ var ORDER_CONFIG = {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+  var _sy=null;
+  sheet.addEventListener("touchstart",function(e){_sy=e.touches[0].clientY;},{passive:true});
+  sheet.addEventListener("touchend",function(e){if(_sy!==null&&e.changedTouches[0].clientY-_sy>90)closeSheet();_sy=null;},{passive:true});
   sheet.addEventListener("click", function (e) {
     if (e.target === sheet) closeSheet();
     if (e.target.closest(".sheet-x")) closeSheet();
@@ -407,6 +410,9 @@ var ORDER_CONFIG = {
   fab.addEventListener("click", openCart);
   paintFab();
 
+  var _sy=null;
+  sheet.addEventListener("touchstart",function(e){_sy=e.touches[0].clientY;},{passive:true});
+  sheet.addEventListener("touchend",function(e){if(_sy!==null&&e.changedTouches[0].clientY-_sy>90)closeSheet();_sy=null;},{passive:true});
   sheet.addEventListener("click", function (e) {
     var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
     if (inc) { cart[inc.getAttribute("data-inc")].qty++; refreshCart(); }
@@ -463,6 +469,9 @@ var ORDER_CONFIG = {
     detailState = { item: d, qty: 1 };
     openSheet(detailHTML(d), d.name);
   }
+  var _sy=null;
+  sheet.addEventListener("touchstart",function(e){_sy=e.touches[0].clientY;},{passive:true});
+  sheet.addEventListener("touchend",function(e){if(_sy!==null&&e.changedTouches[0].clientY-_sy>90)closeSheet();_sy=null;},{passive:true});
   sheet.addEventListener("click", function (e) {
     if (!detailState) return;
     var q = e.target.closest("[data-q]");
