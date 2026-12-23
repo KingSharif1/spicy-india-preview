@@ -941,3 +941,4 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
 @media(prefers-reduced-motion:reduce){.diorama img{animation:none}}
 .hero-logo,.brand img{background:transparent!important}
 .brand img,.site-head img[src*=logo]{background:#f4801c!important;border-radius:999px;padding:6px 14px}
+.hero-logo{margin-top:36px!important}
