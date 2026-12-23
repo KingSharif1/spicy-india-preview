@@ -946,3 +946,5 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
 .hero-logo{filter:brightness(1.25) saturate(1.1)}
 .site-head,header{background:#fffaf2!important}
 .brand img{background:#f4801c!important;border-radius:999px;padding:6px 14px}
+.store-status{display:none!important}
+.scene-card iframe{height:420px!important}
