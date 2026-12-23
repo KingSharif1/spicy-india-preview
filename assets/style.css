@@ -410,3 +410,47 @@ body[data-page="menu"] .item:hover,body[data-page="menu"] .item:focus-visible{ba
 .qty button{width:42px;height:42px;border-radius:50%;border:2px solid var(--menu-green-deep);background:#fff;font-size:22px;font-weight:800;cursor:pointer}
 .modal-add{width:100%;font-size:19px;padding:15px}
 @media(max-width:860px){.about{grid-template-columns:1fr}.owner-photo{max-width:320px;margin-inline:auto}.hero-logo{margin-top:18px}}
+
+/* ===== Indian store detail layer Dec 23: paisley, Mughal arches, henna trim, gold foil ===== */
+:root{
+ --gold-foil:linear-gradient(90deg,#B8860B,#FFD27A 30%,#FFF0B8 50%,#FFD27A 70%,#B8860B);
+ --mandala:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.4'%3E%3Ccircle cx='36' cy='36' r='10'/%3E%3Ccircle cx='36' cy='36' r='20' stroke-dasharray='2 5'/%3E%3Cpath d='M36 6c5 7 5 13 0 20-5-7-5-13 0-20zM36 66c-5-7-5-13 0-20 5 7 5 13 0 20zM6 36c7-5 13-5 20 0-7 5-13 5-20 0zM66 36c-7 5-13 5-20 0 7-5 13-5 20 0z'/%3E%3Ccircle cx='36' cy='36' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+ --henna:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12' viewBox='0 0 28 12'%3E%3Cg fill='%23FFD27A'%3E%3Ccircle cx='4' cy='6' r='2'/%3E%3Cpath d='M14 1l3 5-3 5-3-5z'/%3E%3Ccircle cx='24' cy='6' r='2'/%3E%3C/g%3E%3C/svg%3E");
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.2 0 0 0 0 0.05 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body{background-image:var(--grain)}
+.hero,.page-hero,.about-band,.band{background-image:var(--mandala),var(--paisley)}
+body[data-page="menu"] main{background-image:var(--mandala),radial-gradient(ellipse 70% 260px at 108% 40px,rgba(150,196,96,.28) 0 62%,transparent 63%),radial-gradient(ellipse 50% 220px at -8% 2400px,rgba(150,196,96,.22) 0 62%,transparent 63%)}
+/* Mughal arch: pointed-top frame */
+.hero-photo img{border-radius:999px 999px 26px 26px/340px 340px 26px 26px;border:5px solid #FFD27A;outline:2px dotted rgba(255,210,122,.85);outline-offset:7px}
+.hero-photo::before{border-radius:999px 999px 34px 34px/360px 360px 34px 34px;border-color:rgba(255,210,122,.55)}
+.photos figure{border-radius:999px 999px 22px 22px/240px 240px 22px 22px;outline:2px dotted rgba(217,101,12,.45);outline-offset:5px}
+.owner-photo img{border-radius:999px 999px 22px 22px/300px 300px 22px 22px;border-color:#FFD27A;outline:2px dotted rgba(255,210,122,.9);outline-offset:7px}
+.modal-img{border-radius:999px 999px 18px 18px/220px 220px 18px 18px;border-color:#FFD27A}
+.mcat-photo{border:4px solid #FFD27A;outline:2px dotted rgba(255,210,122,.9);outline-offset:4px;object-fit:cover}
+.visit-photo{border-radius:999px 999px 22px 22px/260px 260px 22px 22px}
+/* henna trim + gold foil */
+.site-head{border-bottom:0;box-shadow:0 2px 14px rgba(80,30,0,.08)}
+.site-head::after{content:"";display:block;height:10px;background:var(--henna) repeat-x center/28px 12px,var(--gold-foil)}
+.marquee{border-block:0;box-shadow:inset 0 3px 0 #FFD27A,inset 0 -3px 0 #FFD27A}
+.sec-head h2::after,.about h2::after{height:10px;width:92px;border-radius:0;background:var(--henna) repeat-x left center/28px 12px}
+.card{border-image:var(--gold-foil) 1;border-top:6px solid #FFD27A;outline:1px dotted rgba(217,101,12,.35);outline-offset:-7px}
+.band,.modal-card,.cart-drawer{outline:2px dotted rgba(255,210,122,.65);outline-offset:-9px}
+body[data-page="menu"] .mcat h2{box-shadow:inset 0 3px 0 rgba(255,210,122,.95),inset 0 -3px 0 rgba(255,210,122,.95)}
+body[data-page="menu"] .item{border-bottom:1px dotted rgba(255,227,154,.45)}
+.site-foot{border-top:0;position:relative}
+.site-foot::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:var(--henna) repeat-x center/28px 12px,var(--gold-foil)}
+/* injected accents */
+.accent-row{display:flex;align-items:center;gap:14px;justify-content:center;padding:10px 0 2px;color:#D9650C}
+.accent-row::before,.accent-row::after{content:"";height:2px;flex:0 1 120px;background:var(--gold-foil);border-radius:2px}
+.accent-row svg{width:34px;height:34px;flex:0 0 auto}
+.accent-row.on-green{color:#FFE39A}
+.foot-accent{justify-content:flex-start;padding-top:14px}
+.foot-accent::after{flex:1}
+.mcat-accent{width:30px;height:30px;color:#FFE39A;flex:0 0 auto;align-self:center}
+.modal-accent{display:flex;justify-content:center;color:#D9650C;margin:10px 0 -4px}
+.modal-accent svg{width:36px;height:36px}
+.diya-flame{transform-origin:50% 90%;animation:flicker 2.4s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1)}50%{transform:scale(1.08) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.diya-flame{animation:none}}
+@media(max-width:860px){.hero-photo img{border-radius:0;border:0;outline:none}.accent-row svg{width:28px;height:28px}}
