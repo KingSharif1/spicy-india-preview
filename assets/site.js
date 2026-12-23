@@ -99,7 +99,7 @@ var ORDER_CONFIG = {
       html += '<div class="mcat-title"><h2 id="' + id + '-h"><span>' + esc(name) + "</span></h2>" +
         (NOTES[id] ? '<p class="mcat-note">' + esc(NOTES[id]) + "</p>" : "") + '</div></div><ul class="items">';
       c.items.forEach(function (it, ii) {
-        var veg = /vegetarian|breads|mango-lassi|desserts|south-indian/.test(id) || /^(Vegetable|Paneer|Palak|Dal|Aloo|Okra|Channa|Mutter|Malai|Mirch|Mushroom|Kadai Vegetable|Gutti|Gongura Dal)/.test(it.name);
+        var veg = !/non-vegetarian/.test(id) && (/vegetarian|breads|mango-lassi|desserts|south-indian/.test(id) || /^(Vegetable|Paneer|Palak|Dal|Aloo|Okra|Channa|Mutter|Malai|Mirch|Mushroom|Kadai Vegetable|Gutti|Gongura Dal)/.test(it.name));
         var spicy = /chilli|vindaloo|bullet|chettinad|gongura|mirchi|65/i.test(it.name);
         var img = photo ? new URL(src, root).href : "";
         html += '<li class="item" tabindex="0" role="button" aria-label="View ' + esc(it.name) + '" data-name="' + esc((it.name + " " + name).toLowerCase()) + '" data-veg="' + (veg ? "1" : "0") +
