@@ -101,13 +101,16 @@ var ORDER_CONFIG = {
       c.items.forEach(function (it, ii) {
         var veg = /vegetarian|breads|mango-lassi|desserts|south-indian/.test(id) || /^(Vegetable|Paneer|Palak|Dal|Aloo|Okra|Channa|Mutter|Malai|Mirch|Mushroom|Kadai Vegetable|Gutti|Gongura Dal)/.test(it.name);
         var spicy = /chilli|vindaloo|bullet|chettinad|gongura|mirchi|65/i.test(it.name);
-        var thumb = photo ? '<img class="item-thumb" src="' + esc(new URL(src, root).href) + '" alt="' + esc(it.name) + '" width="160" height="160" loading="lazy" style="object-position:' + (20 + (ii % 4) * 20) + '% ' + (25 + (ii % 3) * 25) + '%">' : "";
-        html += '<li class="item" data-name="' + esc((it.name + " " + name).toLowerCase()) + '" data-veg="' + (veg ? "1" : "0") + '">' + thumb +
+        var img = photo ? new URL(src, root).href : "";
+        html += '<li class="item" tabindex="0" role="button" aria-label="View ' + esc(it.name) + '" data-name="' + esc((it.name + " " + name).toLowerCase()) + '" data-veg="' + (veg ? "1" : "0") +
+          '" data-item="' + esc(it.name) + '" data-price="' + esc(it.price) + '" data-desc="' + esc(it.desc || "") +
+          '" data-cat="' + esc(name) + '" data-note="' + esc(NOTES[id] || "") + '" data-img="' + esc(img) +
+          '" data-badges="' + esc((veg ? "Veg " : "") + (spicy ? "Spicy" : "")) + '">' +
           '<div class="item-main"><div class="row"><span class="nm">' + esc(it.name) +
           (veg ? ' <span class="badge veg">Veg</span>' : "") + (spicy ? ' <span class="badge spicy">Spicy</span>' : "") +
           '</span><span class="pr">' + esc(it.price) + "</span></div>" +
           (it.desc ? '<p class="ds">' + esc(it.desc) + "</p>" : "") +
-          '<button class="add-btn" type="button" data-add="' + esc(it.name) + '" data-price="' + esc(it.price) + '">+ Add</button></div></li>';
+          '<span class="tap-hint">Tap for photo &amp; details</span><button class="add-btn" type="button" data-add="' + esc(it.name) + '" data-price="' + esc(it.price) + '">+ Add</button></div></li>';
       });
       html += "</ul></section>";
     });
@@ -164,9 +167,10 @@ var ORDER_CONFIG = {
 
   /* ===== Beautify + ordering plug-in + cart (Dec 23 2026) ===== */
   function orderButtons(cls) {
-    return '<a class="btn orange" href="' + ORDER_CONFIG.direct + '" target="_blank" rel="noopener">Order Direct</a>' +
-      '<a class="btn light" href="' + ORDER_CONFIG.doordash + '" target="_blank" rel="noopener">DoorDash</a>' +
-      '<a class="btn light" href="' + ORDER_CONFIG.ubereats + '" target="_blank" rel="noopener">Uber Eats</a>';
+    var menuHref = new URL("menu/", root).href;
+    return '<a class="btn orange" href="' + menuHref + '">Order from the menu</a>' +
+      '<a class="btn light" href="' + ORDER_CONFIG.direct + '" target="_blank" rel="noopener">Checkout online</a>' +
+      '<span class="order-alt">Also on <a href="' + ORDER_CONFIG.doordash + '" target="_blank" rel="noopener">DoorDash</a> · <a href="' + ORDER_CONFIG.ubereats + '" target="_blank" rel="noopener">Uber Eats</a></span>';
   }
   each(".order-plugin", function (el) { el.innerHTML = orderButtons(); });
   each("a.order-link", function (a) { a.href = ORDER_CONFIG.direct; });
@@ -197,7 +201,8 @@ var ORDER_CONFIG = {
       (names.length ? names.map(function (n) {
         return '<div class="cart-row"><span>' + esc(n) + '</span><span><button data-dec="' + esc(n) + '">−</button> ' + cart[n].qty +
           ' <button data-inc="' + esc(n) + '">+</button></span><b>' + money(cart[n].qty * cart[n].price) + "</b></div>";
-      }).join("") + '<p class="cart-total">Subtotal ' + money(total) + '</p><p class="cart-note">Checkout with:</p><div class="band-actions">' + orderButtons() + "</div>"
+      }).join("") + '<p class="cart-total">Subtotal ' + money(total) + '</p><a class="btn orange cart-checkout" href="' + ORDER_CONFIG.direct + '" target="_blank" rel="noopener">Checkout — ' + money(total) + '</a>' +
+      '<p class="order-alt dark">Prefer delivery apps? <a href="' + ORDER_CONFIG.doordash + '" target="_blank" rel="noopener">DoorDash</a> · <a href="' + ORDER_CONFIG.ubereats + '" target="_blank" rel="noopener">Uber Eats</a></p>'
       : "<p>Your cart is empty — tap + Add on any dish.</p>");
   }
   fab.addEventListener("click", function () { drawer.hidden = false; renderCart(); });
@@ -241,4 +246,47 @@ var ORDER_CONFIG = {
       tools.addEventListener("input", filter);
     }
   }
+
+  // ===== Item detail widget: tap a menu item -> photo, details, qty, add =====
+  function addToCart(n, pr, qty) {
+    cart[n] = cart[n] || { qty: 0, price: pr }; cart[n].qty += qty; renderCart();
+  }
+  var modal = document.createElement("div"); modal.className = "item-modal"; modal.hidden = true;
+  modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true");
+  document.body.appendChild(modal);
+  var modalQty = 1, modalItem = null;
+  function openModal(li) {
+    modalItem = { name: li.getAttribute("data-item"), price: parseFloat(String(li.getAttribute("data-price")).replace(/[^0-9.]/g, "")) || 0 };
+    modalQty = 1;
+    var desc = li.getAttribute("data-desc"), note = li.getAttribute("data-note"), badges = li.getAttribute("data-badges").trim();
+    modal.innerHTML = '<div class="modal-card"><button class="cart-x" type="button" aria-label="Close">✕</button>' +
+      (li.getAttribute("data-img") ? '<img class="modal-img" src="' + esc(li.getAttribute("data-img")) + '" alt="' + esc(modalItem.name) + '">' : "") +
+      '<p class="modal-cat">' + esc(li.getAttribute("data-cat")) + (badges ? ' · ' + esc(badges) : "") + '</p>' +
+      '<h2>' + esc(modalItem.name) + '</h2>' +
+      '<p class="modal-desc">' + esc(desc || "Prepared fresh daily on premises with freshly ground herbs and spices, exactly as in our own homes.") + '</p>' +
+      (note ? '<p class="modal-note">' + esc(note) + '</p>' : "") +
+      '<div class="modal-row"><span class="modal-price">' + money(modalItem.price) + '</span>' +
+      '<span class="qty"><button type="button" data-q="-1" aria-label="Less">−</button><b id="modal-qty">1</b><button type="button" data-q="1" aria-label="More">+</button></span></div>' +
+      '<button class="btn orange modal-add" type="button">Add to order · <span id="modal-total">' + money(modalItem.price) + '</span></button></div>';
+    modal.hidden = false; document.body.style.overflow = "hidden";
+  }
+  function closeModal() { modal.hidden = true; document.body.style.overflow = ""; }
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal || e.target.className === "cart-x") closeModal();
+    var q = e.target.getAttribute && e.target.getAttribute("data-q");
+    if (q) { modalQty = Math.max(1, modalQty + parseInt(q, 10));
+      document.getElementById("modal-qty").textContent = modalQty;
+      document.getElementById("modal-total").textContent = money(modalItem.price * modalQty); }
+    if (e.target.closest && e.target.closest(".modal-add")) {
+      addToCart(modalItem.name, modalItem.price, modalQty); closeModal(); drawer.hidden = false; renderCart(); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeModal(); drawer.hidden = true; } });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-add]")) return;
+    var li = e.target.closest ? e.target.closest(".item[data-item]") : null;
+    if (li) openModal(li);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.classList && e.target.classList.contains("item")) openModal(e.target);
+  });
 })();
