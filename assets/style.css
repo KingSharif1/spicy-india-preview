@@ -931,3 +931,6 @@ body{padding-bottom:76px}
 @media(max-width:560px){.ribbon-pic{width:72px!important;height:72px!important}.ribbon-label{padding:0 72px!important}}
 .menu-cover{width:100%!important;height:auto!important;max-height:none!important;object-fit:cover!important;display:block}
 .menu-hero{border-radius:0!important}
+.actionbar{bottom:0!important;transform:translateZ(0);min-height:64px}
+.actionbar a{padding:10px 4px calc(10px + env(safe-area-inset-bottom))!important}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
