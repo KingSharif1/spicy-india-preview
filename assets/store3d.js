@@ -69,9 +69,9 @@ var bumpRoof=new THREE.Mesh(new THREE.BoxGeometry(3.8,.14,1.9),mat(0xc9a87c,.65)
 bumpRoof.position.set(-.6,2.45,2.6);bumpRoof.rotation.x=.35;scene.add(bumpRoof);
 plane(2.4,.45,tex("• OPEN • FRESH •","#111111","#ffd94d",512,96,"900 52px monospace"),-.6,1.55,3.12); // LED ticker
 // Tall pole sign right (exact)
-box(.22,9,.22,0x222222,11.5,4.5,5);
-box(4.6,2.4,.5,0x333333,11.5,8.6,5);
-plane(4.4,2.2,tex("spicy india\nADD SPICE TO LIFE","#fdf6ee","#c22f4e",1024,512,"italic 900 120px Georgia"),11.5,8.6,5.27);
+box(.22,7,.22,0x222222,10.2,3.5,5);
+box(3.8,2,.5,0x333333,10.2,6.8,5);
+plane(3.6,1.8,tex("spicy india\nADD SPICE TO LIFE","#fdf6ee","#c22f4e",1024,512,"italic 900 120px Georgia"),10.2,6.8,5.27);
 // Sleep Inn behind left + tower
 box(10,4.5,4,0xd9c39a,-13,2.25,-9);box(2,2,2,0xd9c39a,-10,5.5,-9);
 plane(1.6,1.2,tex("Sleep","#4b2a6b","#ffffff",256,190,"italic 900 80px Georgia"),-10,5.5,-7.95);
