@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spicy India — True 3D Isometric Diorama</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      background-color: #1c212b;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    .pill-btn {
+      transition: all 0.18s ease;
+    }
+    .pill-btn:hover {
+      background: rgba(242, 141, 99, 0.25);
+      color: #fff;
+    }
+    .pill-btn.active {
+      background: linear-gradient(135deg, #f28d63, #d96432);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 100, 50, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Top-left minimal title badge -->
+  <div class="fixed top-3 left-3 sm:top-4 sm:left-4 z-10 glass-panel rounded-2xl px-4 py-2.5 text-slate-100 pointer-events-none">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-orange-400 shadow-[0_0_8px_#fb923c]"></span>
+      <h1 class="text-sm font-bold tracking-tight text-white">Spicy India — 3D Isometric Diorama</h1>
+    </div>
+    <p class="text-[11px] text-slate-300 pl-4.5 mt-0.5">243 W Stamford St • Abilene, Texas</p>
+  </div>
+
+  <!-- Bottom compact floating pill bar -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 glass-panel rounded-2xl p-1.5 flex flex-wrap items-center justify-center gap-1 max-w-[95vw]">
+    <button data-cam="iso" class="pill-btn active text-[11px] font-medium px-2.5 py-1.5 rounded-xl text-slate-200">Isometric</button>
+    <button data-cam="front" class="pill-btn text-[11px] font-medium px-2.5 py-1.5 rounded-xl text-slate-200">Front</button>
+    <button data-cam="drivethru" class="pill-btn text-[11px] font-medium px-2.5 py-1.5 rounded-xl text-slate-200">Drive-Thru</button>
+    <button data-cam="sign" class="pill-btn text-[11px] font-medium px-2.5 py-1.5 rounded-xl text-slate-200">Sign</button>
+    <button data-cam="top" class="pill-btn text-[11px] font-medium px-2.5 py-1.5 rounded-xl text-slate-200">Top</button>
+
+    <div class="w-px h-5 bg-white/15 mx-1 hidden sm:block"></div>
+
+    <button data-light="studio" class="pill-btn active text-[11px] font-medium px-2.5 py-1.5 rounded-xl text-slate-200">Studio</button>
+    <button data-light="golden" class="pill-btn text-[11px] font-medium px-2.5 py-1.5 rounded-xl text-slate-200">Golden</button>
+    <button data-light="night" class="pill-btn text-[11px] font-medium px-2.5 py-1.5 rounded-xl text-slate-200">Night</button>
+
+    <div class="w-px h-5 bg-white/15 mx-1 hidden sm:block"></div>
+
+    <button id="spin-btn" class="pill-btn text-[11px] font-medium px-2.5 py-1.5 rounded-xl text-slate-200">Spin</button>
+  </div>
+
+  <script>
+    /**
+     * Spicy India — True 3D Isometric Diorama
+     * Built with Three.js OrthographicCamera for crisp parallel isometric projection.
+     */
+    let scene, camera, renderer, controls, dioramaGroup;
+    let hemiLight, keyLight, fillLight, signLight, marqueeLight, poleLight;
+    let mainSignMat, poleSignMat, marqueeMat, marqueeCanvas, marqueeCtx, marqueeTex;
+    let windowMats = [];
+    let skyCanvas, skyCtx, skyTex;
+    let marqueeScrollX = 0;
+    let currentLighting = 'studio';
+    let autoSpin = false;
+    let manualLight = false;
+    let steamPuffs = [];
+    let flameMesh = null;
+
+    const FRUSTUM_SIZE = 26;
+
+    const CAM_PRESETS = {
+      iso:       { pos: [28, 22, 28],   target: [0, 2.0, 0],     zoom: 1.0 },
+      front:     { pos: [0.5, 4.8, 32], target: [0.5, 2.2, 0.5], zoom: 1.25 },
+      drivethru: { pos: [32, 9.0, 9.0], target: [2.0, 2.0, 0.0], zoom: 1.25 },
+      sign:      { pos: [24, 10, 22],   target: [9.5, 5.0, 7.8], zoom: 1.85 },
+      top:       { pos: [0.2, 36, 0.2], target: [0.5, 0.5, 0.5], zoom: 0.92 }
+    };
+
+    const camTransition = {
+      active: false,
+      startPos: new THREE.Vector3(),
+      endPos: new THREE.Vector3(),
+      startTarget: new THREE.Vector3(),
+      endTarget: new THREE.Vector3(),
+      startZoom: 1,
+      endZoom: 1,
+      progress: 0,
+      duration: 0.85
+    };
+
+    // --- PROCEDURAL TEXTURES ---
+    function createBrickTex(rx = 4, ry = 2) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#c86c43';
+      ctx.fillRect(0, 0, 512, 512);
+      const rows = 14, cols = 7;
+      const bh = 512 / rows, bw = 512 / cols, m = 4;
+      for (let r = 0; r < rows; r++) {
+        const ox = (r % 2) * (bw / 2);
+        for (let col = -1; col <= cols; col++) {
+          const j = Math.floor((Math.random() - 0.5) * 18);
+          ctx.fillStyle = `rgb(${232 + j}, ${134 + Math.floor(j * 0.7)}, ${92 + Math.floor(j * 0.6)})`;
+          ctx.fillRect(col * bw + ox + m / 2, r * bh + m / 2, bw - m, bh - m);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(rx, ry);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createMetalTex(rx = 8, ry = 1) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      const ribs = 16, rw = 512 / ribs;
+      for (let i = 0; i < ribs; i++) {
+        const x = i * rw;
+        const g = ctx.createLinearGradient(x, 0, x + rw, 0);
+        g.addColorStop(0.0, '#7c6a52');
+        g.addColorStop(0.18, '#cbb390');
+        g.addColorStop(0.5, '#b89e7b');
+        g.addColorStop(0.85, '#8f7b60');
+        g.addColorStop(1.0, '#6e5d47');
+        ctx.fillStyle = g;
+        ctx.fillRect(x, 0, rw, 512);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(rx, ry);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function drawDiya(ctx, cx, cy, s = 1) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(s, s);
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.moveTo(0, -52);
+      ctx.bezierCurveTo(16, -28, 14, -6, 0, -2);
+      ctx.bezierCurveTo(-14, -6, -16, -28, 0, -52);
+      ctx.fill();
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.moveTo(0, -34);
+      ctx.bezierCurveTo(8, -20, 7, -8, 0, -5);
+      ctx.bezierCurveTo(-7, -8, -8, -20, 0, -34);
+      ctx.fill();
+      ctx.fillStyle = '#6d3115';
+      ctx.beginPath();
+      ctx.moveTo(-34, -2);
+      ctx.quadraticCurveTo(0, 8, 34, -2);
+      ctx.quadraticCurveTo(26, 20, 0, 20);
+      ctx.quadraticCurveTo(-26, 20, -34, -2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function createMainSignTex() {
+      const c = document.createElement('canvas');
+      c.width = 1600; c.height = 240;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f6f3ee';
+      ctx.fillRect(0, 0, 1600, 240);
+
+      // Left & right orange blocks
+      ctx.fillStyle = '#ea6a2c';
+      ctx.fillRect(0, 0, 280, 240);
+      ctx.fillRect(1320, 0, 280, 240);
+
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 42px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('ADD SPICE', 140, 90);
+      ctx.fillText('TO LIFE', 140, 160);
+      ctx.fillText('ADD SPICE', 1460, 90);
+      ctx.fillText('TO LIFE', 1460, 160);
+
+      ctx.fillStyle = '#a81926';
+      ctx.font = '700 138px Georgia, serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('spicy', 725, 132);
+      ctx.textAlign = 'left';
+      ctx.fillText('india', 875, 132);
+      drawDiya(ctx, 800, 168, 1.3);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createPoleSignTex() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f2efe9';
+      ctx.fillRect(0, 0, 1024, 512);
+      ctx.strokeStyle = '#27272a';
+      ctx.lineWidth = 18;
+      ctx.strokeRect(9, 9, 1006, 494);
+
+      ctx.fillStyle = '#d96556';
+      ctx.beginPath();
+      ctx.arc(512, 220, 120, Math.PI, 0);
+      ctx.fill();
+      ctx.fillRect(90, 120, 844, 190);
+
+      ctx.font = '700 110px Georgia, serif';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#f8f4f0';
+      ctx.fillStyle = '#a81926';
+      ctx.textAlign = 'right';
+      ctx.strokeText('spicy', 460, 215);
+      ctx.fillText('spicy', 460, 215);
+      ctx.textAlign = 'left';
+      ctx.strokeText('india', 564, 215);
+      ctx.fillText('india', 564, 215);
+      drawDiya(ctx, 512, 225, 1.0);
+
+      ctx.fillStyle = '#a81926';
+      ctx.font = '800 50px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ADD SPICE TO LIFE', 512, 410);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createWindowTex(variant = 0) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 384;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = variant % 2 === 0 ? '#991b1b' : '#b91c1c';
+      ctx.fillRect(0, 0, 512, 384);
+
+      // Ornate gold border
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(10, 10, 492, 364);
+
+      // Decorative dots
+      for (let x = 48; x < 512; x += 72) {
+        for (let y = 48; y < 384; y += 72) {
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.28)';
+          ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Stylized food plates
+      const colors = [['#ea580c', '#fde047'], ['#f59e0b', '#84cc16'], ['#991b1b', '#fef3c7']];
+      const [c1, c2] = colors[variant % colors.length];
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.arc(170, 200, 92, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = c1;
+      ctx.beginPath(); ctx.arc(170, 200, 78, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.arc(365, 165, 68, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = c2;
+      ctx.beginPath(); ctx.arc(365, 165, 56, 0, Math.PI * 2); ctx.fill();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createDoorTex(side) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 512;
+      const ctx = c.getContext('2d');
+      if (side === 'left') {
+        ctx.fillStyle = '#991b1b';
+        ctx.fillRect(0, 0, 256, 512);
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(16, 48, 224, 64);
+        ctx.fillStyle = '#fef08a';
+        ctx.font = '800 34px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('WELCOME', 128, 92);
+        ctx.font = '700 22px Georgia, serif';
+        ctx.fillText('spicy india', 128, 260);
+      } else {
+        ctx.fillStyle = '#f1f5f9';
+        ctx.fillRect(0, 0, 256, 512);
+        ctx.strokeStyle = '#ea6a2c';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(5, 5, 246, 502);
+        ctx.fillStyle = '#d6a485';
+        ctx.beginPath(); ctx.arc(128, 175, 36, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(72, 225, 112, 287);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function createAsphaltTopTex() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 1024;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#383a3e';
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      for (let i = 0; i < 18000; i++) {
+        const v = 42 + Math.floor(Math.random() * 38);
+        ctx.fillStyle = `rgb(${v},${v},${v + 3})`;
+        ctx.fillRect(Math.random() * 1024, Math.random() * 1024, 2, 2);
+      }
+
+      // Yellow stall lines
+      ctx.strokeStyle = '#eab308';
+      ctx.lineWidth = 8;
+      const y0 = 620, y1 = 920;
+      [180, 310, 440, 570, 700, 830].forEach(x => {
+        ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+      });
+
+      // Crosswalk in front of entrance door
+      ctx.strokeRect(570, y0, 130, y1 - y0);
+      for (let y = y0 + 20; y < y1; y += 36) {
+        ctx.beginPath(); ctx.moveTo(570, y); ctx.lineTo(700, y + 20); ctx.stroke();
+      }
+
+      // Blue handicap stall
+      ctx.fillStyle = '#2563eb';
+      ctx.fillRect(725, y0 + 90, 80, 86);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(725, y0 + 90, 80, 86);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 56px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('♿', 765, y0 + 135);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function updateMarquee() {
+      if (!marqueeCtx) return;
+      const w = marqueeCanvas.width, h = marqueeCanvas.height;
+      marqueeCtx.fillStyle = '#09090b';
+      marqueeCtx.fillRect(0, 0, w, h);
+      const txt = '   WELCOME TO SPICY INDIA  •  OPEN DAILY  •  DRIVE THRU   ';
+      marqueeCtx.font = '700 52px "Courier New", monospace';
+      marqueeCtx.textBaseline = 'middle';
+      const tw = marqueeCtx.measureText(txt).width;
+      marqueeScrollX -= 2.0;
+      if (marqueeScrollX < -tw) marqueeScrollX = w;
+      marqueeCtx.fillStyle = '#fde047';
+      marqueeCtx.fillText(txt, marqueeScrollX, h / 2 + 2);
+      marqueeTex.needsUpdate = true;
+    }
+
+    function updateSky(mode) {
+      if (!skyCtx) {
+        skyCanvas = document.createElement('canvas');
+        skyCanvas.width = 16; skyCanvas.height = 512;
+        skyCtx = skyCanvas.getContext('2d');
+        skyTex = new THREE.CanvasTexture(skyCanvas);
+        skyTex.encoding = THREE.sRGBEncoding;
+      }
+      const g = skyCtx.createLinearGradient(0, 0, 0, 512);
+      if (mode === 'studio') {
+        g.addColorStop(0.0, '#1c212b');
+        g.addColorStop(0.55, '#212733');
+        g.addColorStop(1.0, '#262d3b');
+      } else if (mode === 'golden') {
+        g.addColorStop(0.0, '#2d2438');
+        g.addColorStop(0.5, '#7c4539');
+        g.addColorStop(1.0, '#d98a54');
+      } else {
+        g.addColorStop(0.0, '#070a14');
+        g.addColorStop(1.0, '#111827');
+      }
+      skyCtx.fillStyle = g;
+      skyCtx.fillRect(0, 0, 16, 512);
+      skyTex.needsUpdate = true;
+      scene.background = skyTex;
+    }
+
+    // --- INIT ---
+    function init() {
+      const container = document.getElementById('canvas-container');
+      scene = new THREE.Scene();
+      updateSky('studio');
+
+      const aspect = window.innerWidth / window.innerHeight;
+      camera = new THREE.OrthographicCamera(
+        (-FRUSTUM_SIZE * aspect) / 2,
+        (FRUSTUM_SIZE * aspect) / 2,
+        FRUSTUM_SIZE / 2,
+        -FRUSTUM_SIZE / 2,
+        -100,
+        220
+      );
+      camera.position.set(...CAM_PRESETS.iso.pos);
+      camera.zoom = CAM_PRESETS.iso.zoom;
+      camera.updateProjectionMatrix();
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.94;
+      container.appendChild(renderer.domElement);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.target.set(...CAM_PRESETS.iso.target);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.maxPolarAngle = Math.PI / 2 - 0.04;
+      controls.minZoom = 0.5;
+      controls.maxZoom = 3.5;
+      controls.addEventListener('start', () => { camTransition.active = false; });
+
+      dioramaGroup = new THREE.Group();
+      scene.add(dioramaGroup);
+
+      setupLights();
+      buildBaseSlab();
+      buildStorefront();
+      buildPoleSign();
+      buildMiniProps();
+      bindUI();
+      autoLighting();
+      setInterval(autoLighting, 60000);
+
+      window.addEventListener('resize', onResize);
+      animate();
+    }
+
+    // Auto lighting by America/Chicago open hours: studio when open, night when closed.
+    // Open Mon, Wed-Sun 11 AM-3 PM & 5-10 PM; closed Tuesdays. Manual button press overrides.
+    function autoLighting() {
+      if (manualLight) return;
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago', weekday: 'short',
+        hour: 'numeric', minute: 'numeric', hour12: false
+      }).formatToParts(new Date());
+      const get = t => parts.find(p => p.type === t).value;
+      const mins = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
+      const open = get('weekday') !== 'Tue' &&
+        ((mins >= 660 && mins < 900) || (mins >= 1020 && mins < 1320));
+      setLighting(open ? 'studio' : 'night');
+    }
+
+    function setupLights() {
+      hemiLight = new THREE.HemisphereLight(0xc9d6f0, 0x3a322c, 0.55);
+      scene.add(hemiLight);
+
+      keyLight = new THREE.DirectionalLight(0xfff1dc, 1.05);
+      keyLight.position.set(18, 28, 22);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(2048, 2048);
+      const d = 22;
+      keyLight.shadow.camera.left = -d;
+      keyLight.shadow.camera.right = d;
+      keyLight.shadow.camera.top = d;
+      keyLight.shadow.camera.bottom = -d;
+      keyLight.shadow.bias = -0.0005;
+      keyLight.shadow.normalBias = 0.03;
+      scene.add(keyLight);
+
+      fillLight = new THREE.DirectionalLight(0x8fa8e8, 0.28);
+      fillLight.position.set(-18, 12, -16);
+      scene.add(fillLight);
+
+      signLight = new THREE.PointLight(0xffedd5, 0.25, 18);
+      signLight.position.set(0, 4.8, 7.6);
+      dioramaGroup.add(signLight);
+
+      marqueeLight = new THREE.PointLight(0xfde047, 0.3, 10);
+      marqueeLight.position.set(-0.4, 2.1, 6.9);
+      dioramaGroup.add(marqueeLight);
+
+      poleLight = new THREE.PointLight(0xffe8cc, 0.25, 14);
+      poleLight.position.set(9.8, 7.6, 8.8);
+      dioramaGroup.add(poleLight);
+    }
+
+    function buildBaseSlab() {
+      // Floating cutaway diorama base slab
+      const sideMat = new THREE.MeshStandardMaterial({ color: 0x1e2229, roughness: 0.9 });
+      const topMat = new THREE.MeshStandardMaterial({ map: createAsphaltTopTex(), roughness: 0.9 });
+      const slab = new THREE.Mesh(
+        new THREE.BoxGeometry(24, 1.5, 20),
+        [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+      );
+      slab.position.set(0, -0.75, 0);
+      slab.receiveShadow = true;
+      slab.castShadow = true;
+      dioramaGroup.add(slab);
+
+      // Front sidewalk curb
+      const sidewalk = new THREE.Mesh(
+        new THREE.BoxGeometry(17.8, 0.16, 1.8),
+        new THREE.MeshStandardMaterial({ color: 0xa8a29e, roughness: 0.88 })
+      );
+      sidewalk.position.set(-1.0, 0.08, 4.2);
+      sidewalk.receiveShadow = true;
+      dioramaGroup.add(sidewalk);
+
+      const curbEdge = new THREE.Mesh(
+        new THREE.BoxGeometry(17.84, 0.17, 0.16),
+        new THREE.MeshStandardMaterial({ color: 0xdcb320, roughness: 0.65 })
+      );
+      curbEdge.position.set(-1.0, 0.085, 5.06);
+      dioramaGroup.add(curbEdge);
+    }
+
+    function buildStorefront() {
+      const g = new THREE.Group();
+      const bx = -1.0, bz = -1.2;
+      const W = 15.6, D = 9.0, H = 3.6;
+
+      const brickMat = new THREE.MeshStandardMaterial({ map: createBrickTex(5, 2), roughness: 0.88 });
+      const metalFront = new THREE.MeshStandardMaterial({ map: createMetalTex(8, 1), roughness: 0.55, metalness: 0.25 });
+      const metalSide = new THREE.MeshStandardMaterial({ map: createMetalTex(5, 1), roughness: 0.55, metalness: 0.25 });
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0x4b4036, roughness: 0.6, metalness: 0.3 });
+
+      // Main brick body
+      const body = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), brickMat);
+      body.position.set(bx, H / 2, bz);
+      body.castShadow = true;
+      body.receiveShadow = true;
+      g.add(body);
+
+      // Corrugated parapet
+      const parapet = new THREE.Mesh(
+        new THREE.BoxGeometry(W + 0.2, 0.72, D + 0.2),
+        [metalSide, metalSide, new THREE.MeshStandardMaterial({ color: 0x3f3c38, roughness: 0.95 }), trimMat, metalFront, metalFront]
+      );
+      parapet.position.set(bx, H + 0.36, bz);
+      parapet.castShadow = true;
+      g.add(parapet);
+
+      // Wrap-around sloped mansard metal awning
+      const aH = 1.25, aOut = 1.15;
+      const len = Math.hypot(aH, aOut);
+      const ang = Math.atan2(aOut, aH);
+      const topY = 3.72, botY = 2.47;
+
+      const frontAwning = new THREE.Mesh(new THREE.BoxGeometry(W + aOut * 2 - 0.1, len, 0.14), metalFront);
+      frontAwning.position.set(bx, (topY + botY) / 2, bz + D / 2 + aOut / 2);
+      frontAwning.rotation.x = -ang;
+      frontAwning.castShadow = true;
+      g.add(frontAwning);
+
+      const leftAwning = new THREE.Mesh(new THREE.BoxGeometry(0.14, len, D + aOut), metalSide);
+      leftAwning.position.set(bx - W / 2 - aOut / 2, (topY + botY) / 2, bz + aOut / 2);
+      leftAwning.rotation.z = -ang;
+      leftAwning.castShadow = true;
+      g.add(leftAwning);
+
+      const rightAwning = new THREE.Mesh(new THREE.BoxGeometry(0.14, len, D + aOut), metalSide);
+      rightAwning.position.set(bx + W / 2 + aOut / 2, (topY + botY) / 2, bz + aOut / 2);
+      rightAwning.rotation.z = ang;
+      rightAwning.castShadow = true;
+      g.add(rightAwning);
+
+      // Front vestibule bump-out
+      const bump = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2.2, 0.9), brickMat);
+      bump.position.set(bx - 0.4, 1.1, bz + D / 2 + 0.45);
+      bump.castShadow = true;
+      g.add(bump);
+
+      const bumpAwning = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.8, 0.12), metalFront);
+      bumpAwning.position.set(bx - 0.4, 2.38, bz + D / 2 + 1.05);
+      bumpAwning.rotation.x = -0.78;
+      g.add(bumpAwning);
+
+      // Animated LED Marquee
+      marqueeCanvas = document.createElement('canvas');
+      marqueeCanvas.width = 512; marqueeCanvas.height = 96;
+      marqueeCtx = marqueeCanvas.getContext('2d');
+      marqueeTex = new THREE.CanvasTexture(marqueeCanvas);
+      marqueeTex.encoding = THREE.sRGBEncoding;
+      updateMarquee();
+
+      const mHousing = new THREE.Mesh(
+        new THREE.BoxGeometry(2.05, 0.42, 0.16),
+        new THREE.MeshStandardMaterial({ color: 0x111113, roughness: 0.4 })
+      );
+      mHousing.position.set(bx - 0.4, 1.56, bz + D / 2 + 0.95);
+      g.add(mHousing);
+
+      marqueeMat = new THREE.MeshStandardMaterial({
+        map: marqueeTex, emissiveMap: marqueeTex,
+        emissive: new THREE.Color(0xfde047), emissiveIntensity: 0.8,
+        polygonOffset: true, polygonOffsetFactor: -1
+      });
+      const mFace = new THREE.Mesh(new THREE.PlaneGeometry(1.94, 0.34), marqueeMat);
+      mFace.position.set(bx - 0.4, 1.56, bz + D / 2 + 1.05);
+      g.add(mFace);
+
+      // Main "spicy india" Fascia Sign
+      const signTex = createMainSignTex();
+      mainSignMat = new THREE.MeshStandardMaterial({
+        map: signTex, emissiveMap: signTex,
+        emissive: new THREE.Color(0xffffff), emissiveIntensity: 0.12,
+        roughness: 0.35
+      });
+      const signMesh = new THREE.Mesh(new THREE.BoxGeometry(9.2, 1.08, 0.14), [
+        trimMat, trimMat, trimMat, trimMat, mainSignMat, trimMat
+      ]);
+      signMesh.position.set(bx, 3.12, bz + D / 2 + aOut / 2 + 0.16);
+      signMesh.rotation.x = -ang;
+      signMesh.castShadow = true;
+      g.add(signMesh);
+
+      // Tiny 3D flickering flame on fascia sign
+      flameMesh = new THREE.Mesh(
+        new THREE.ConeGeometry(0.09, 0.28, 8),
+        new THREE.MeshBasicMaterial({ color: 0xfde047 })
+      );
+      flameMesh.position.set(bx, 3.2, bz + D / 2 + aOut / 2 + 0.26);
+      g.add(flameMesh);
+
+      // Window poster wraps
+      const addWin = (x, y, z, w, h, ry, v) => {
+        const tex = createWindowTex(v);
+        const mat = new THREE.MeshStandardMaterial({
+          map: tex, emissiveMap: tex,
+          emissive: new THREE.Color(0xffcfa3), emissiveIntensity: 0.08,
+          polygonOffset: true, polygonOffsetFactor: -1
+        });
+        windowMats.push(mat);
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+        mesh.position.set(x, y, z);
+        mesh.rotation.y = ry;
+        g.add(mesh);
+      };
+      const fz = bz + D / 2 + 0.06;
+      addWin(bx - 6.0, 1.55, fz, 1.75, 1.48, 0, 0);
+      addWin(bx - 3.9, 1.55, fz, 1.75, 1.48, 0, 1);
+      addWin(bx - 2.1, 1.55, fz, 1.35, 1.48, 0, 2);
+      addWin(bx + 2.0, 1.55, fz, 1.65, 1.48, 0, 3);
+      addWin(bx + 6.1, 1.55, fz, 1.80, 1.48, 0, 4);
+      addWin(bx + W / 2 + 0.06, 1.55, bz + 2.6, 1.75, 1.48, Math.PI / 2, 1);
+      addWin(bx + W / 2 + 0.06, 1.55, bz + 0.4, 1.75, 1.48, Math.PI / 2, 5);
+
+      // Entrance double doors
+      const dx = bx + 4.1;
+      const doorFrame = new THREE.Mesh(
+        new THREE.BoxGeometry(2.05, 2.35, 0.14),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35 })
+      );
+      doorFrame.position.set(dx, 1.175, bz + D / 2 + 0.04);
+      g.add(doorFrame);
+
+      const dLeft = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.84, 1.78),
+        new THREE.MeshStandardMaterial({ map: createDoorTex('left'), polygonOffset: true, polygonOffsetFactor: -1 })
+      );
+      dLeft.position.set(dx - 0.44, 0.92, bz + D / 2 + 0.13);
+      g.add(dLeft);
+
+      const dRight = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.84, 1.78),
+        new THREE.MeshStandardMaterial({ map: createDoorTex('right'), polygonOffset: true, polygonOffsetFactor: -1 })
+      );
+      dRight.position.set(dx + 0.44, 0.92, bz + D / 2 + 0.13);
+      g.add(dRight);
+
+      // Rooftop AC + kitchen steam puffs
+      const ventMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.5, metalness: 0.5 });
+      const ac = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.78, 1.4), ventMat);
+      ac.position.set(bx - 3.2, H + 0.39, bz - 1.2);
+      g.add(ac);
+
+      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.75, 10), ventMat);
+      pipe.position.set(bx + 1.4, H + 0.38, bz - 1.6);
+      g.add(pipe);
+
+      for (let i = 0; i < 4; i++) {
+        const puff = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.22 + i * 0.04, 0),
+          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.55 })
+        );
+        puff.position.set(bx + 1.4, H + 0.8 + i * 0.45, bz - 1.6);
+        puff.userData = { baseX: bx + 1.4, baseZ: bz - 1.6, baseY: H + 0.8, phase: i * 0.25 };
+        steamPuffs.push(puff);
+        g.add(puff);
+      }
+
+      dioramaGroup.add(g);
+    }
+
+    function buildPoleSign() {
+      const pg = new THREE.Group();
+      const steel = new THREE.MeshStandardMaterial({ color: 0x1e2022, roughness: 0.5, metalness: 0.6 });
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 6.4, 12), steel);
+      pole.position.y = 3.2;
+      pole.castShadow = true;
+      pg.add(pole);
+
+      const tex = createPoleSignTex();
+      poleSignMat = new THREE.MeshStandardMaterial({
+        map: tex, emissiveMap: tex,
+        emissive: new THREE.Color(0xffffff), emissiveIntensity: 0.12
+      });
+      const cab = new THREE.Mesh(new THREE.BoxGeometry(4.4, 2.2, 0.55), [
+        steel, steel, steel, steel, poleSignMat, poleSignMat
+      ]);
+      cab.position.y = 7.1;
+      cab.castShadow = true;
+      pg.add(cab);
+
+      pg.position.set(9.2, 0, 6.6);
+      pg.rotation.y = -0.3;
+      dioramaGroup.add(pg);
+    }
+
+    function buildMiniCar(color, x, z, ry) {
+      const cg = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color, roughness: 0.4, metalness: 0.2 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+
+      const base = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.62, 3.2), bodyMat);
+      base.position.y = 0.52;
+      base.castShadow = true;
+      cg.add(base);
+
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.52, 1.7), bodyMat);
+      cabin.position.set(0, 1.05, -0.15);
+      cabin.castShadow = true;
+      cg.add(cabin);
+
+      const glass = new THREE.Mesh(new THREE.BoxGeometry(1.54, 0.36, 1.4), darkMat);
+      glass.position.set(0, 1.05, -0.15);
+      cg.add(glass);
+
+      [[-0.86, 0.95], [0.86, 0.95], [-0.86, -0.95], [0.86, -0.95]].forEach(([wx, wz]) => {
+        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.2, 10), darkMat);
+        w.rotation.z = Math.PI / 2;
+        w.position.set(wx, 0.28, wz);
+        cg.add(w);
+      });
+
+      cg.position.set(x, 0, z);
+      cg.rotation.y = ry;
+      dioramaGroup.add(cg);
+    }
+
+    function buildMiniProps() {
+      // Two low-poly parked cars
+      buildMiniCar(0x38bdf8, -5.8, 7.2, 0.02);
+      buildMiniCar(0xf87171, -2.5, 7.2, -0.02);
+
+      // Dumpster on left rear
+      const dump = new THREE.Mesh(
+        new THREE.BoxGeometry(2.0, 1.25, 1.35),
+        new THREE.MeshStandardMaterial({ color: 0x22382b, roughness: 0.8 })
+      );
+      dump.position.set(-10.2, 0.625, -2.2);
+      dump.castShadow = true;
+      dioramaGroup.add(dump);
+
+      // Red fire hydrant near pole sign
+      const hyd = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.16, 0.2, 0.72, 10),
+        new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 })
+      );
+      hyd.position.set(7.6, 0.36, 7.5);
+      hyd.castShadow = true;
+      dioramaGroup.add(hyd);
+    }
+
+    function setLighting(mode) {
+      currentLighting = mode;
+      updateSky(mode);
+      if (mode === 'studio') {
+        hemiLight.intensity = 0.55;
+        keyLight.intensity = 1.05;
+        keyLight.color.setHex(0xfff1dc);
+        fillLight.intensity = 0.28;
+        mainSignMat.emissiveIntensity = 0.12;
+        poleSignMat.emissiveIntensity = 0.12;
+        signLight.intensity = 0.25;
+        marqueeLight.intensity = 0.3;
+        poleLight.intensity = 0.25;
+        windowMats.forEach(m => m.emissiveIntensity = 0.08);
+        renderer.toneMappingExposure = 0.94;
+      } else if (mode === 'golden') {
+        hemiLight.intensity = 0.45;
+        keyLight.intensity = 1.25;
+        keyLight.color.setHex(0xff9f5a);
+        fillLight.intensity = 0.22;
+        mainSignMat.emissiveIntensity = 0.35;
+        poleSignMat.emissiveIntensity = 0.35;
+        signLight.intensity = 0.8;
+        marqueeLight.intensity = 0.9;
+        poleLight.intensity = 0.7;
+        windowMats.forEach(m => m.emissiveIntensity = 0.28);
+        renderer.toneMappingExposure = 0.96;
+      } else {
+        hemiLight.intensity = 0.25;
+        keyLight.intensity = 0.35;
+        keyLight.color.setHex(0x7c9ad8);
+        fillLight.intensity = 0.15;
+        mainSignMat.emissiveIntensity = 0.9;
+        poleSignMat.emissiveIntensity = 0.95;
+        signLight.intensity = 1.9;
+        marqueeLight.intensity = 2.0;
+        poleLight.intensity = 1.8;
+        windowMats.forEach(m => m.emissiveIntensity = 0.65);
+        renderer.toneMappingExposure = 1.05;
+      }
+      document.querySelectorAll('[data-light]').forEach(b => {
+        b.classList.toggle('active', b.dataset.light === mode);
+      });
+    }
+
+    function goToPreset(key) {
+      const p = CAM_PRESETS[key] || CAM_PRESETS.iso;
+      camTransition.active = true;
+      camTransition.startPos.copy(camera.position);
+      camTransition.endPos.set(...p.pos);
+      camTransition.startTarget.copy(controls.target);
+      camTransition.endTarget.set(...p.target);
+      camTransition.startZoom = camera.zoom;
+      camTransition.endZoom = p.zoom;
+      camTransition.progress = 0;
+      document.querySelectorAll('[data-cam]').forEach(b => {
+        b.classList.toggle('active', b.dataset.cam === key);
+      });
+    }
+
+    function bindUI() {
+      document.querySelectorAll('[data-cam]').forEach(b => {
+        b.addEventListener('click', () => goToPreset(b.dataset.cam));
+      });
+      document.querySelectorAll('[data-light]').forEach(b => {
+        b.addEventListener('click', () => { manualLight = true; setLighting(b.dataset.light); });
+      });
+      const spinBtn = document.getElementById('spin-btn');
+      spinBtn.addEventListener('click', () => {
+        autoSpin = !autoSpin;
+        spinBtn.classList.toggle('active', autoSpin);
+      });
+    }
+
+    function onResize() {
+      const aspect = window.innerWidth / window.innerHeight;
+      camera.left = (-FRUSTUM_SIZE * aspect) / 2;
+      camera.right = (FRUSTUM_SIZE * aspect) / 2;
+      camera.top = FRUSTUM_SIZE / 2;
+      camera.bottom = -FRUSTUM_SIZE / 2;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    let lastTime = performance.now();
+    function animate(now = performance.now()) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      updateMarquee();
+
+      if (autoSpin) {
+        dioramaGroup.rotation.y += dt * 0.25;
+      }
+
+      if (flameMesh) {
+        const s = 0.9 + Math.sin(now * 0.015) * 0.15;
+        flameMesh.scale.set(1, s, 1);
+      }
+
+      steamPuffs.forEach(p => {
+        p.userData.phase = (p.userData.phase + dt * 0.35) % 1;
+        const t = p.userData.phase;
+        p.position.y = p.userData.baseY + t * 2.2;
+        p.position.x = p.userData.baseX + Math.sin(now * 0.002 + t * 5) * 0.2;
+        p.scale.setScalar(0.6 + t * 1.1);
+        p.material.opacity = (1 - t) * 0.5;
+      });
+
+      if (camTransition.active) {
+        camTransition.progress += dt / camTransition.duration;
+        const t = Math.min(camTransition.progress, 1);
+        const ease = 1 - Math.pow(1 - t, 3);
+        camera.position.lerpVectors(camTransition.startPos, camTransition.endPos, ease);
+        controls.target.lerpVectors(camTransition.startTarget, camTransition.endTarget, ease);
+        camera.zoom = camTransition.startZoom + (camTransition.endZoom - camTransition.startZoom) * ease;
+        camera.updateProjectionMatrix();
+        if (t >= 1) camTransition.active = false;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>
