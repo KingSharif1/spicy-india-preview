@@ -918,3 +918,13 @@ var ORDER_CONFIG = {
       return getJSON("data/menu.json").then(renderMenu).catch(function () {});
     });
 })();
+
+// Store lights by real open hours (America/Chicago)
+(function(){var cards=document.querySelectorAll("[data-store-replica]");if(!cards.length)return;
+function check(){var now=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Chicago"}));
+var d=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+var open=d!==2&&((mins>=660&&mins<900)||(mins>=1020&&mins<1320));
+cards.forEach(function(c){c.classList.toggle("is-open",open);c.classList.toggle("is-closed",!open);
+var n=c.querySelector("[data-neon]");if(n)n.textContent=open?"OPEN":"CLOSED";
+var s=c.querySelector("[data-store-status]");if(s)s.textContent=open?"● Open now — lights on":"● Closed — opens "+(d===2?"Wednesday 11 AM":(mins<660?"today 11 AM":mins<1020?"today 5 PM":"tomorrow 11 AM"));});}
+check();setInterval(check,60000);})();
