@@ -899,3 +899,5 @@ body{padding-bottom:76px}
 .menu-hero-in{position:absolute;inset:auto 0 0 0;padding:20px 0;color:#fff}
 .menu-hero-in h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .menu-hero-in .eyebrow{color:#F2A541}
+
+.menu-cover{height:auto!important;max-height:520px;object-fit:contain!important;filter:none!important;background:#5C9440}
