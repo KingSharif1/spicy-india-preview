@@ -63,6 +63,8 @@ plane(2.0,.6,tex("SPICY INDIA RESTAURANT","#222831","#f2c230",1024,120,"900 52px
   box(.3,1.6,.3,0x6b4a2a,p[0],.8,p[1]);
   var t=new THREE.Mesh(new THREE.SphereGeometry(1.35,18,14),mat(0x4e7d3a));t.position.set(p[0],2.5,p[1]);t.castShadow=true;scene.add(t);});
 
+// Blender-style glTF model
+if(window.THREE&&THREE.GLTFLoader){new THREE.GLTFLoader().load((location.pathname.includes("/visit/")?"../":"")+"assets/store.glb",function(g){scene.add(g.scene);});}
 // Exact details from Street View photos
 box(3.2,2.2,1.2,0xf08a5c,-.6,1.1,2.5); // centre bump-out
 var bumpRoof=new THREE.Mesh(new THREE.BoxGeometry(3.8,.14,1.9),mat(0xc9a87c,.65));
