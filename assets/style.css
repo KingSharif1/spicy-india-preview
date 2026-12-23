@@ -867,3 +867,21 @@ img,.hero-media,.signature-card,.catering-card{border-radius:18px}
 .foot2-word{font-size:clamp(3.2rem,11.5vw,10rem);font-weight:900;letter-spacing:.02em;line-height:.95;text-align:center;color:#F7EFE0;opacity:.96;white-space:nowrap;padding:10px 0 4px}
 .foot2-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(247,239,224,.2);padding:18px 0 96px;font-size:.85rem;opacity:.8}
 @media(max-width:760px){.foot2-top{grid-template-columns:1fr 1fr}.foot2-brand{grid-column:1/-1}}
+
+/* Exact store replica: real photo, lights by open hours */
+.scene-card{position:relative;border-radius:18px;overflow:hidden}
+.scene-photo{width:100%;height:auto;display:block;transition:filter 1.2s ease}
+.store-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 62% 55%,rgba(255,190,80,.45),transparent 55%);opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.store-neon{position:absolute;top:46%;left:60%;transform:translate(-50%,-50%) rotate(-2deg);font-weight:900;letter-spacing:.18em;font-size:clamp(.8rem,2.4vw,1.3rem);color:#ff5a4e;border:2px solid #ff5a4e;border-radius:10px;padding:4px 12px;background:rgba(20,0,0,.35);opacity:.25;transition:all 1s ease}
+.store-status{position:absolute;left:14px;bottom:14px;background:#173D22;color:#F7EFE0;border-radius:999px;padding:8px 14px;font-size:.85rem;font-weight:700}
+.scene-card.is-open .store-glow{opacity:1}
+.scene-card.is-open .store-neon{opacity:1;color:#ff7a6e;box-shadow:0 0 18px #ff3b30,0 0 42px rgba(255,59,48,.7),inset 0 0 12px rgba(255,59,48,.6);animation:neonFlicker 4s infinite}
+.scene-card.is-closed .scene-photo{filter:brightness(.55) saturate(.8)}
+.scene-card.is-closed .store-status{background:#3a3a3a}
+@keyframes neonFlicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
+/* Footer animation: content only, background still */
+.foot2-word{animation:footRise 1.1s ease both}
+.foot2-col a{transition:transform .25s ease,color .25s ease}
+.foot2-col a:hover{transform:translateX(4px)}
+@keyframes footRise{from{opacity:0;transform:translateY(26px)}to{opacity:.96;transform:none}}
+@media(prefers-reduced-motion:reduce){.foot2-word,.scene-card.is-open .store-neon{animation:none}}
