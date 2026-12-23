@@ -473,3 +473,37 @@ body[data-page="menu"] .item{border-bottom:1px dotted rgba(255,227,154,.45)}
 .cover-links a.cover-order{background:var(--orange);border-color:var(--orange);color:#2A1A12}
 .cover-bottom{border-top:1px dotted rgba(255,255,255,.55);color:#EAF4DC;width:min(720px,100%);margin-top:24px;padding:16px 0 4px}
 @media(max-width:860px){.cover-foot{padding-top:42px}.cover-info{font-size:15px}.cover-links a{padding:8px 14px}}
+
+/* ===== Artifact alignment Dec 23: marigold nav, editorial hero, signature swipe ===== */
+h1,h2{font-family:"Yatra One","Yeseva One",Georgia,serif}
+.site-head{background:var(--marigold)}
+.site-head::after{background:var(--henna) repeat-x center/28px 12px,var(--green)}
+.nav a{color:#173D22}
+.nav a:hover{border-color:#173D22}
+.nav a[aria-current="page"]{border-color:var(--chili)}
+.nav .btn{background:var(--chili);border-color:var(--chili);color:#fff}
+.brand img{background:rgba(255,246,234,.95);border-radius:12px;padding:3px 8px}
+.lp-hero{background:#173D22}
+.lp-hero-bg{object-position:center 45%}
+.lp-hero::after{background:linear-gradient(100deg,rgba(16,42,22,.95) 0%,rgba(16,42,22,.85) 44%,rgba(16,42,22,.30) 78%,rgba(16,42,22,.14) 100%)}
+.lp-eyebrow{font-family:"Caveat",cursive;font-size:clamp(28px,4vw,40px);color:var(--gold);margin:20px 0 0;letter-spacing:.04em}
+.lp-hero h1{font-size:clamp(72px,11vw,148px);line-height:.95;text-transform:uppercase;letter-spacing:.01em;margin-top:2px}
+.lp-hero h1 em{color:var(--marigold)}
+.lp-logo{width:min(340px,78vw)}
+.about-band{background:var(--cream) var(--grain);color:var(--ink)}
+.about h2{color:#173D22;font-size:clamp(40px,5vw,64px)}
+.about p{color:var(--ink-2);font-size:19px}
+.about .fresh{border-left-color:var(--marigold);background:#fff}
+.owner-photo figcaption{color:var(--chili);font-family:"Caveat",cursive;font-size:32px}
+.sec-head h2{font-size:clamp(38px,4.6vw,58px);color:#173D22}
+.lp-why{background:#173D22 var(--mandala),#173D22}
+.lp-cater{background:linear-gradient(100deg,#173D22,#1F5230 55%,#9E1620)}
+@media(max-width:700px){
+ .lp-sig{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 2px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .lp-sig::-webkit-scrollbar{display:none}
+ .lp-sig .lp-card{flex:0 0 78vw;scroll-snap-align:start}
+ .lp-card p{display:block}
+ .lp-hero h1{font-size:clamp(64px,19vw,92px)}
+ .lp-hero::after{background:linear-gradient(180deg,rgba(16,42,22,.92),rgba(16,42,22,.78) 55%,rgba(16,42,22,.62))}
+ .nav{background:var(--marigold)}
+}
