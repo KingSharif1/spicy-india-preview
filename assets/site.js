@@ -6,29 +6,34 @@
 
 /* ===========================================================================
    ORDER PLUG-IN CONFIG
-   Swap these links and every Order button, the cart checkout and the sticky
-   mobile bar follow. Direct ordering is the 0%-commission lane; the
-   marketplaces stay as a fallback.
+   One place to point every Order button, the cart checkout and the sticky
+   mobile bar. Change a link here and the whole site follows.
 
-   `direct` is the one to repoint when the 0-commission storefront goes live:
-     DoorDash Direct (Storefront) ...... ~3.3% + $0.30 card processing, 0% commission
-     Uber Eats Webshop ................. ~2.5% + $0.29 card processing, 0% commission
-   Marketplace listings below charge 15–30% commission per order.
+   `direct` is Spicy India's own ordering site, orderspicyindia.com, which runs
+   on Menufy (restaurant.menufy.com). Menufy bills a flat rate rather than a
+   share of each ticket, so an order placed there keeps its value with the
+   restaurant and the customer stays on the restaurant's own guest list. The
+   marketplaces below take roughly 20–30% of every order they carry.
 
-   LATER (API lane, not wired today): our own checkout posting to DoorDash
-   Drive or Uber Direct for dispatch-only delivery. That needs a server to hold
-   the API credentials and a webhook endpoint for driver status, so it is a
-   follow-up to this preview, not part of it. The cart below is already
-   structured as line items so it can POST to that endpoint unchanged.
+   Nothing about Menufy needs replacing — this site's job is to send more
+   orders into it instead of into the apps. If the ordering provider ever
+   changes, repoint `direct` and every button on the site moves with it.
+
+   LATER (API lane, not wired today): our own in-page checkout posting to
+   DoorDash Drive or Uber Direct for dispatch-only delivery. That needs a
+   server to hold the API credentials and a webhook for driver status, so it is
+   a follow-up, not part of this preview. The cart below already keeps plain
+   line items so it can POST to that endpoint, or to Menufy, unchanged.
    =========================================================================== */
 var ORDER_CONFIG = {
-  direct:   "https://www.orderspicyindia.com/",
+  direct:   "https://www.orderspicyindia.com/",     // Menufy-powered, flat rate
+  directName: "Menufy",
   doordash: "https://www.doordash.com/store/spicy-india-27898248/",
   ubereats: "https://www.ubereats.com/store/spicy-india/Wmg-VqeCQZupFC08K5V_Sw",
   phone:    "tel:+13252154770",
   maps:     "https://www.google.com/maps/search/?api=1&query=Spicy+India+243+W+Stamford+St+Abilene+TX+79601",
   // Shown in the ordering section so the owner can see the economics.
-  fees: { directPct: 3.3, directFlat: 0.30, marketplacePct: 25, sampleOrder: 40 }
+  fees: { marketplacePct: 25, sampleOrder: 40 }
 };
 
 (function () {
@@ -379,7 +384,7 @@ var ORDER_CONFIG = {
       '<div class="is-total"><span>Total so far</span><b>' + money(sub) + "</b></div></div>" +
       '<div class="cart-cta"><a class="btn btn--orange" href="' + ORDER_CONFIG.direct + '" target="_blank" rel="noopener">Check out direct</a>' +
       '<a class="btn btn--ghost" data-call href="' + ORDER_CONFIG.phone + '">Call the order in</a></div>' +
-      '<p class="cart-fine">Ordering direct keeps 100% of this with the restaurant. ' +
+      '<p class="cart-fine">Checkout goes to orderspicyindia.com, the restaurant&rsquo;s own ordering site. ' +
       'Also on <a href="' + ORDER_CONFIG.doordash + '" target="_blank" rel="noopener">DoorDash</a> and ' +
       '<a href="' + ORDER_CONFIG.ubereats + '" target="_blank" rel="noopener">Uber Eats</a>.</p>';
   }
@@ -731,6 +736,35 @@ var ORDER_CONFIG = {
   }
   $$("[data-slider]").forEach(initSlider);
 
+  /* ------------------------------------------------- 3D storefront model
+     The photograph is what ships in the HTML. The model is loaded after the
+     page is interactive and only swapped in once it has drawn a frame, so a
+     phone that cannot run it keeps the photo and nobody waits on a download. */
+  (function storefront3d() {
+    var host = $("[data-store3d]");
+    if (!host || !("IntersectionObserver" in window)) return;
+    var started = false;
+    var watch = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting || started) return;
+      started = true;
+      watch.disconnect();
+      import(new URL("assets/storefront3d.js", ROOT).href)
+        .then(function (mod) { return mod.default(host); })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error((res && res.reason) || "unavailable");
+          var photo = $(".scene-photo", host);
+          host.insertBefore(res.canvas, host.firstChild);
+          if (photo) photo.hidden = true;
+          host.classList.add("is-3d");
+          var hint = $("[data-scene-hint]", host.parentNode) || $("[data-scene-hint]");
+          if (hint) hint.innerHTML = icon("cursor") + "<span>Drag the building to look around</span>";
+          paintIcons(hint || host);
+        })
+        .catch(function () { /* the photograph is already on screen */ });
+    }, { rootMargin: "300px" });
+    watch.observe(host);
+  })();
+
   /* ----------------------------------------------------- storefront tilt */
   (function tilt() {
     $$("[data-tilt]").forEach(function (scene) {
@@ -819,18 +853,18 @@ var ORDER_CONFIG = {
     var host = $("[data-savings]");
     if (!host) return;
     var f = ORDER_CONFIG.fees, o = f.sampleOrder;
-    var direct = o * f.directPct / 100 + f.directFlat;
     var market = o * f.marketplacePct / 100;
     host.innerHTML =
-      '<h3>What a ' + money(o) + " order costs the restaurant</h3>" +
-      '<div class="savings-row is-good"><span>Ordering direct, here</span><b>&minus;' + money(direct) + "</b></div>" +
-      '<div class="savings-row"><span>Card processing only, ' + f.directPct + "% + " + money(f.directFlat) + "</span><b>0% commission</b></div>" +
-      '<div class="savings-row is-bad"><span>Through a delivery marketplace</span><b>&minus;' + money(market) + "</b></div>" +
-      '<div class="savings-row"><span>Their commission</span><b>' + f.marketplacePct + "%</b></div>" +
-      '<p class="savings-total">' + money(market - direct) + " stays in the till</p>" +
-      '<p class="savings-note">Marketplaces charge 15–30% per order. DoorDash Direct bills about ' +
-      "3.3% + $0.30 and Uber Eats Webshop about 2.5% + $0.29 — card processing, no commission. " +
-      "The Order buttons on this site point at whichever storefront you choose.</p>";
+      "<h3>Where a " + money(o) + " order ends up</h3>" +
+      '<div class="savings-row is-good"><span>Ordered on orderspicyindia.com</span><b>' + money(o) + " yours</b></div>" +
+      '<div class="savings-row"><span>' + esc(ORDER_CONFIG.directName) +
+        " charges a flat rate, not a cut</span><b>no commission</b></div>" +
+      '<div class="savings-row is-bad"><span>Ordered through a delivery app</span><b>&minus;' + money(market) + "</b></div>" +
+      '<div class="savings-row"><span>Their commission on every ticket</span><b>' + f.marketplacePct + "%</b></div>" +
+      '<p class="savings-total">' + money(market) + " a ticket, and the guest stays yours</p>" +
+      '<p class="savings-note">Spicy India already takes orders on its own ' + esc(ORDER_CONFIG.directName) +
+      " site. The apps charge roughly 20–30% of every order they carry and keep the customer. " +
+      "What this website does is send people to the direct one first.</p>";
   })();
 
   /* ------------------------------------------------------- photo credits

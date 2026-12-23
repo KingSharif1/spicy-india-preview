@@ -187,6 +187,16 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "verified": "representative"
     },
+    "Malai Kebab": {
+      "file": "assets/dishes/malai-kebab.jpg",
+      "w": 1024,
+      "h": 683,
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_Malai_Tikka.JPG",
+      "credit": "Renupradhul / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
     "Chicken Tandoori Kebab": {
       "file": "assets/dishes/chicken-tandoori-kebab.jpg",
       "w": 1600,
@@ -255,6 +265,16 @@
       "credit": "AugustineKajur / Wikimedia Commons (CC BY-SA 4.0)",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Dal-Tomato Indian Style": {
+      "file": "assets/dishes/dal-tomato-indian-style.jpg",
+      "w": 1600,
+      "h": 653,
+      "source": "https://commons.wikimedia.org/wiki/File:Food_at_Indic_Wikimedia_Hackathon_2023_06_Tomato_Pappu.jpg",
+      "credit": "Jnanaranjan sahu / Wikimedia Commons (CC BY 4.0)",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
       "verified": "representative"
     },
     "Dal-Spinach Indian Style": {
@@ -367,6 +387,16 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "verified": "representative"
     },
+    "Chicken Kadai": {
+      "file": "assets/dishes/chicken-kadai.jpg",
+      "w": 1600,
+      "h": 1067,
+      "source": "https://commons.wikimedia.org/wiki/File:Kadai_Chicken-NCR.jpg",
+      "credit": "AugustineKajur / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
     "Chicken Tikka Masala": {
       "file": "assets/dishes/chicken-tikka-masala.jpg",
       "w": 1600,
@@ -413,6 +443,16 @@
       "h": 1204,
       "source": "https://commons.wikimedia.org/wiki/File:Chicken_khorma_Hyderabad_India.jpg",
       "credit": "Abhinaba Basu / Wikimedia Commons (CC BY 2.0)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "verified": "representative"
+    },
+    "Chicken Vindaloo": {
+      "file": "assets/dishes/chicken-vindaloo.jpg",
+      "w": 1322,
+      "h": 1600,
+      "source": "https://commons.wikimedia.org/wiki/File:Home_Indian_Cooking-_Chicken_Vindaloo,_Spinach_Saag.jpg",
+      "credit": "Jeffrey_Allen / Wikimedia Commons (CC BY 2.0)",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "verified": "representative"
@@ -491,6 +531,16 @@
       "h": 1067,
       "source": "https://commons.wikimedia.org/wiki/File:Malabari_Fish_Curry_(Rawas).JPG",
       "credit": "Kajori.p / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Spicy India Shrimp Curry": {
+      "file": "assets/dishes/spicy-india-shrimp-curry.jpg",
+      "w": 1600,
+      "h": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:Andhra_prawns_curry.jpg",
+      "credit": "Keerthi93 / Wikimedia Commons (CC BY-SA 4.0)",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "verified": "representative"
@@ -706,21 +756,16 @@
     "Spicy India Boneless Chicken Biryani",
     "Fish Biryani",
     "Lamb Biryani",
-    "Malai Kebab",
     "Mushroom Mutter Masala",
     "Kadai Vegetable",
     "Vegetable Chettinad",
-    "Dal-Tomato Indian Style",
     "Gongura Dal",
     "Aloo Gobi Dry",
     "Chicken Saag",
-    "Chicken Kadai",
     "Gongura Chicken Curry",
     "Methi Chicken Curry",
-    "Chicken Vindaloo",
     "Gongura Mutton",
     "Malabar Shrimp",
-    "Spicy India Shrimp Curry",
     "Extra Meat",
     "Chilli Naan",
     "Onion Kulcha",

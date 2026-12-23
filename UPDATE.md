@@ -1,43 +1,112 @@
-# How to update the Spicy India preview
+# Updating the Spicy India site
 
-There are two files to edit. Each change is one line in one file.
+Day-to-day edits are two files. Neither needs any HTML.
 
 | To change | Edit this file |
 |---|---|
 | A price | `data/menu.json` |
-| A dish (name, description, add, or remove) | `data/menu.json` |
+| A dish — name, description, add or remove | `data/menu.json` |
 | Hours | `data/site.json` |
-| Phone, address, or the Order Online link | `data/site.json` |
+| Phone, address, or the ordering link | `data/site.json` |
+| A dish photograph | `data/photos.json` + the image in `assets/dishes/` |
+
+The pages read these files in the browser, so a saved edit shows up on reload.
+Use plain quotes `"` and keep the commas between entries. If a file has a typo
+the page falls back to what is built into the HTML.
 
 ## Price
-Open `data/menu.json`, find the dish, and change its `"price"` value. Keep the quotes and the `$`.
-Example: `"price": "$4.99"` becomes `"price": "$5.49"`.
+Find the dish in `data/menu.json` and change its `"price"`. Keep the quotes and
+the `$`: `"price": "$4.99"` becomes `"price": "$5.49"`.
 
 ## Dish
-- Rename: change the dish's `"name"`.
-- Description: change its `"desc"`. Leave it as `""` for no description.
-- Add: copy a whole dish block `{ "name": ..., "desc": ..., "price": ... }`, paste it in the right category, and fix the commas between blocks.
-- Remove: delete that dish's block.
-- Category: change its `"cat"`, or add a new category block with its own `"items"` list.
+- **Rename** — change `"name"`.
+- **Description** — change `"desc"`. Leave `""` for none.
+- **Add** — copy a whole `{ "name": …, "desc": …, "price": … }` block, paste it
+  into the right category and fix the commas.
+- **Remove** — delete that block.
+- **New category** — add a block with its own `"cat"` and `"items"` list. It
+  appears on the menu page and in the section nav automatically.
 
 ## Hours
-Open `data/site.json` and change the time text in `"businessHours"` or `"carryoutHours"`.
-To close a day, use `{ "days": "Tuesday", "closed": true }`.
-`"closedNote"` and `"heroHours"` are the short lines on the home page; update them to match.
+Change the time text in `"businessHours"` in `data/site.json`. To close a day,
+use `{ "days": "Tuesday", "closed": true }`. Keep `"heroHours"` and
+`"closedNote"` in step — they are the short lines used elsewhere.
 
-## After editing
-Save the file. The pages read these two files in the browser, so the site updates without editing any HTML.
-Use plain quotes `"` and keep the commas between items. If a file has a typo, the pages fall back to the menu and details that were built into the HTML.
+Business hours and carryout hours are the same times, so the site shows **one**
+hours card. The only difference, that carryout stops a little before close, is
+a note under the table.
 
-The pages need JavaScript to show edits. Without JavaScript they still show the menu and details built into the HTML.
+The "Open now" badge works the clock out from `businessHours` in Central time,
+so it needs no separate editing.
 
-## Category photos on the menu
-Each menu category heading can show a round photo, cropped from the restaurant's printed menu.
-The photos are set in `assets/site.js`, in the list named `PHOTOS`. Each line pairs a category with a photo file in `assets/printed/`.
-- Change a photo: put the new image in `assets/printed/` and change the file name on that category's line.
-- Remove a photo: delete that category's line.
-- A category with no line shows no photo.
+## Dish photographs
+`data/photos.json` maps a dish name — spelled exactly as in `data/menu.json` —
+to an image:
 
-To give one category a photo from `data/menu.json` instead, add `"image": "file-name.webp"` to that category, next to its `"cat"`.
+```json
+"Butter Chicken": {
+  "file": "assets/dishes/butter-chicken.jpg",
+  "w": 1344, "h": 1011,
+  "source": "https://…",
+  "credit": "Who took it",
+  "verified": "own-photo"
+}
+```
 
-The "Printed Menu" section at the bottom of the menu page shows the printed menu pages and a Download Menu link to the printed PDF.
+- `verified: "own-photo"` — a photograph of Spicy India's own plate.
+- `verified: "representative"` — a correctly licensed photograph of that same
+  dish from elsewhere. These carry a `license` and show their credit on the
+  menu page, which the licence requires.
+- A dish with **no** entry shows no photograph at all — the detail panel draws a
+  mark instead and says a photo is still being taken. That is deliberate: a
+  wrong photo is worse than none, and no image is ever reused across dishes.
+  `"unverified"` lists every dish still waiting for one.
+
+To add a photo: put the file in `assets/dishes/`, at 1200px or more on its long
+edge, and add its entry.
+
+## Ordering
+`ORDER_CONFIG` at the top of `assets/site.js` holds every ordering link. Change
+one there and all the Order buttons, the cart checkout and the mobile bar
+follow.
+
+- `direct` — **orderspicyindia.com**, the restaurant's own Menufy-powered
+  ordering site. Menufy charges a flat rate rather than a cut of each ticket, so
+  an order placed there keeps its value in the restaurant and the guest stays on
+  the restaurant's own list. This is what every Order button points at.
+- `doordash` / `ubereats` — the marketplace listings, kept as a secondary
+  mention. They take roughly 20–30% of each order they carry.
+
+The job of this site is to send more orders into the direct one instead of into
+the apps.
+
+**Later, if ever wanted:** an in-page checkout that posts to DoorDash Drive or
+Uber Direct for dispatch-only delivery. That needs a server to hold the API
+credentials and a webhook for driver status, so it is a follow-up, not part of
+this preview. The cart already keeps plain line items, so it can post to that —
+or to Menufy — without being rewritten.
+
+## The pages themselves
+`index.html`, `menu/index.html` and `visit/index.html` are generated from
+`tools/build_pages.py`, which exists only so the header, footer and `<head>`
+stay identical across the three. After editing anything in `tools/`:
+
+```
+python3 tools/build_pages.py
+```
+
+Editing the generated HTML by hand works fine too — just know the next run of
+the script will overwrite it. Prices, dishes and hours never need it.
+
+`tools/mklogo.py` redraws `assets/logo.svg` and `assets/logo-mark.svg` with the
+wordmark as real vector outlines, so the logo stays sharp at any size instead of
+depending on a font being installed. `tools/mkfoot.py` redraws the animated
+footer artwork.
+
+## The 3D storefront
+`assets/storefront3d.js` builds a small isometric model of the building — orange
+brick, tan awning, the sign, the window posters, Reddy on the door, the
+drive-thru sign and the parking bays. It loads only when the Visit section
+scrolls into view and only replaces the photograph once it has actually drawn a
+frame. Where it cannot run well — no WebGL, software rendering on a phone, a
+metered connection, or "reduce motion" switched on — the real photograph stays.

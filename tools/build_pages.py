@@ -206,8 +206,9 @@ def order_band():
         <div>
           <p class="eyebrow">Order direct</p>
           <h2>Order straight from the kitchen</h2>
-          <p class="lede">Build your order here, then check out on our own storefront.
-          No marketplace in the middle taking a cut of every plate.</p>
+          <p class="lede">Build your order here, then check out on orderspicyindia.com —
+          Spicy India&rsquo;s own ordering site. No delivery app in the middle taking a cut
+          of every plate.</p>
           <div class="order-actions">
             <a class="btn btn--orange order-link" href="{ORDER}" target="_blank" rel="noopener">Order online</a>
             <a class="btn btn--ghost" data-call href="tel:{TEL}">Call {PHONE}</a>
@@ -447,15 +448,15 @@ def build_index():
       </div>
       <div class="storefront reveal">
         <div class="scene" data-tilt>
-          <div class="scene-card">
+          <div class="scene-card" data-store3d>
             <span class="scene-frame" aria-hidden="true"></span>
-            <img src="assets/storefront.jpg" alt="The Spicy India storefront on W Stamford St in Abilene"
-                 width="1600" height="1200" loading="lazy" decoding="async"
-                 onerror="this.onerror=null;this.src='assets/Banner_palak-paneer.jpg'">
+            <img class="scene-photo" src="assets/storefront.jpg"
+                 alt="The Spicy India storefront on W Stamford St in Abilene"
+                 width="1700" height="1184" loading="lazy" decoding="async">
             <span class="scene-pin scene-pin--1">Add spice to life</span>
             <span class="scene-pin scene-pin--2">Free parking out front</span>
           </div>
-          <p class="scene-hint"><i data-icon="cursor"></i>Move your cursor across the building</p>
+          <p class="scene-hint" data-scene-hint><i data-icon="cursor"></i><span>Move your cursor across the building</span></p>
         </div>
         <div class="visit" style="grid-template-columns:1fr;gap:34px">
 {hours_block()}
@@ -576,16 +577,21 @@ def build_visit():
   <section class="sec sec--tight">
     <div class="wrap">
       <div class="scene reveal" data-tilt>
-        <div class="scene-card">
+        <div class="scene-card" data-store3d>
           <span class="scene-frame" aria-hidden="true"></span>
-          <img src="../assets/storefront.jpg" alt="The Spicy India storefront on W Stamford St in Abilene"
-               width="1600" height="1200" fetchpriority="high" decoding="async"
-               onerror="this.onerror=null;this.src='../assets/Banner_palak-paneer.jpg'">
+          <img class="scene-photo" src="../assets/storefront.jpg"
+               alt="The Spicy India storefront on W Stamford St in Abilene"
+               width="1700" height="1184" fetchpriority="high" decoding="async">
           <span class="scene-pin scene-pin--1">Add spice to life</span>
           <span class="scene-pin scene-pin--2">Free parking out front</span>
         </div>
-        <p class="scene-hint"><i data-icon="cursor"></i>Look for the orange building</p>
+        <p class="scene-hint" data-scene-hint><i data-icon="cursor"></i><span>Look for the orange building</span></p>
       </div>
+      <figure class="scene-aside reveal">
+        <img src="../assets/storefront-2.jpg" alt="The entrance to Spicy India at 243 W Stamford St"
+             width="1800" height="1350" loading="lazy" decoding="async">
+        <figcaption>The door at 243 — Reddy&rsquo;s picture is on the glass.</figcaption>
+      </figure>
     </div>
   </section>
 
