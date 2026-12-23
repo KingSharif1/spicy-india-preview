@@ -29,6 +29,7 @@ FONTS = ("https://fonts.googleapis.com/css2?"
 
 WAVES = (ROOT / "tools" / "parts" / "foot-waves.svg").read_text().strip()
 WREATH = (ROOT / "tools" / "parts" / "foot-wreath.svg").read_text().strip()
+DIYA = (ROOT / "tools" / "parts" / "foot-diya.svg").read_text().strip()
 
 
 def head(title, desc, depth, page_extra=""):
@@ -83,7 +84,11 @@ def footer(depth):
     return f"""<footer class="foot">
 {WAVES}
   <div class="wrap foot-in">
-    <img class="foot-logo" src="{up}assets/logo.svg" alt="{NAME} — Add Spice to Life" width="900" height="400">
+    <div class="foot-lockup">
+      {DIYA}
+      <img class="foot-logo" src="{up}assets/logo.svg" alt="{NAME} — Add Spice to Life" width="900" height="400">
+      {DIYA}
+    </div>
     <div class="wreath">
 {WREATH}
       <p class="wreath-script">thank<br>you!</p>

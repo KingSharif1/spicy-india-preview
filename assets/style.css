@@ -412,20 +412,30 @@ ul{margin:0;padding:0;list-style:none}
 .foot-wave{animation:drift 20s ease-in-out infinite alternate}
 .foot-wave--2{animation-duration:27s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translate3d(-18px,0,0)}to{transform:translate3d(18px,6px,0)}}
-.foot-leaf{animation:leafsway 9s ease-in-out infinite alternate;transform-origin:10% 90%}
+.foot-leaf{transform-box:fill-box;transform-origin:10% 90%;animation:leafsway 9s ease-in-out infinite alternate}
 @keyframes leafsway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
-.foot-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:clamp(28px,4vw,42px)}
-.foot-logo{width:min(440px,80vw);filter:drop-shadow(0 12px 26px rgba(20,50,10,.4))}
-.wreath{position:relative;width:min(340px,82vw);margin:clamp(10px,2vw,20px) auto 0}
-.wreath svg{width:100%;height:auto}
-.wreath-spin{transform-origin:50% 50%;animation:wreath 34s linear infinite}
+.foot-flame{transform-box:fill-box;transform-origin:50% 92%;animation:flicker 2.6s ease-in-out infinite}
+@keyframes flicker{
+  0%,100%{transform:scale(1,1) rotate(0deg);opacity:1}
+  28%{transform:scale(.94,1.08) rotate(-2.5deg);opacity:.9}
+  54%{transform:scale(1.06,.95) rotate(2deg);opacity:1}
+  76%{transform:scale(.97,1.04) rotate(-1deg);opacity:.94}
+}
+.foot-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:clamp(24px,3.5vw,36px)}
+.foot-lockup{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px)}
+.foot-logo{width:min(420px,72vw);filter:drop-shadow(0 12px 26px rgba(20,50,10,.4))}
+.foot-diya{width:clamp(44px,5vw,66px);height:auto;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(20,50,10,.35))}
+@media (max-width:620px){.foot-diya{width:34px}}
+.wreath{position:relative;width:min(360px,84vw);margin:clamp(6px,1.5vw,14px) auto 0}
+.wreath svg{width:100%;height:auto;overflow:visible}
+.wreath-spin{transform-origin:170px 150px;animation:wreath 48s linear infinite}
 @keyframes wreath{to{transform:rotate(360deg)}}
-.wreath-bloom{transform-box:fill-box;transform-origin:center;animation:bloom 6s ease-in-out infinite alternate}
-@keyframes bloom{from{transform:scale(.93)}to{transform:scale(1.07)}}
+.wreath-bloom{transform-box:fill-box;transform-origin:center;animation:bloom 5.5s ease-in-out infinite alternate}
+@keyframes bloom{from{transform:scale(.88)}to{transform:scale(1.12)}}
 .wreath-script{
   position:absolute;inset:0;display:grid;place-content:center;margin:0;
-  font-family:"Caveat",cursive;font-size:clamp(54px,14vw,78px);line-height:.9;
-  color:#fff;text-shadow:0 3px 14px rgba(30,70,15,.4);transform:rotate(-4deg);
+  font-family:"Caveat",cursive;font-size:clamp(50px,13vw,74px);line-height:.88;
+  color:#fff;text-shadow:0 3px 16px rgba(30,70,15,.45);transform:rotate(-4deg);
 }
 .foot-info{margin-top:clamp(16px,2.5vw,26px);display:grid;gap:7px;font-size:16px}
 .foot-info a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:1px}
@@ -562,16 +572,19 @@ ul{margin:0;padding:0;list-style:none}
    MENU PAGE — the printed menu, on screen
    ========================================================================== */
 body[data-page="menu"]{background:var(--leaf);color:#fff}
-body[data-page="menu"] .site-head{background:var(--paper-2)}
+/* the header and its sheets stay on cream paper on every page */
+body[data-page="menu"] .site-head,
+body[data-page="menu"] .nav,
+body[data-page="menu"] .sheet-inner{color:var(--ink)}
 body[data-page="menu"] .pagehead{background:none}
 body[data-page="menu"] .foot{background:var(--leaf-deep)}
 
 .menu-main{
   position:relative;
   background-image:
-    radial-gradient(ellipse 60% 420px at 108% 2%,rgba(183,201,78,.3),transparent 62%),
-    radial-gradient(ellipse 52% 380px at -8% 34%,rgba(183,201,78,.24),transparent 62%),
-    radial-gradient(ellipse 58% 400px at 108% 70%,rgba(183,201,78,.22),transparent 62%);
+    radial-gradient(ellipse 80% 560px at 112% 4%,rgba(183,201,78,.26),rgba(183,201,78,0) 70%),
+    radial-gradient(ellipse 72% 520px at -12% 36%,rgba(183,201,78,.2),rgba(183,201,78,0) 70%),
+    radial-gradient(ellipse 78% 540px at 112% 72%,rgba(183,201,78,.18),rgba(183,201,78,0) 70%);
   background-repeat:no-repeat;
 }
 
@@ -658,11 +671,18 @@ body[data-page="menu"] .foot{background:var(--leaf-deep)}
 .item-main{flex:1;min-width:0}
 .item-row{display:flex;align-items:baseline;gap:12px}
 .item-name{font-weight:600;font-size:17.5px;letter-spacing:.005em}
-.item-leader{flex:1;border-bottom:1px dotted rgba(255,255,255,.4);transform:translateY(-4px);min-width:14px}
+.item-leader{flex:1;border-bottom:1px dotted rgba(255,255,255,.4);transform:translateY(-4px);min-width:26px}
 .item-price{font-family:"Rozha One",Georgia,serif;font-size:19px;color:#FFE39A;white-space:nowrap;font-variant-numeric:tabular-nums}
 .item-desc{font-size:14.5px;color:#E3EFD6;margin-top:4px;line-height:1.5;max-width:52ch}
-.item-marks{display:inline-flex;gap:5px;vertical-align:middle;margin-left:7px}
+.item-marks{display:inline-flex;gap:5px;vertical-align:-2px;margin-left:7px}
 .item-marks svg{width:14px;height:14px}
+@media (max-width:620px){
+  /* a leader dot run that short reads as a stray dash — drop it and let the
+     price sit hard right instead */
+  .item-row{flex-wrap:wrap}
+  .item-leader{display:none}
+  .item-name{flex:1;min-width:0}
+}
 .mark-veg{color:#BFE88E}
 .mark-spicy{color:#FFB199}
 .item-go{flex:0 0 auto;align-self:center;width:30px;height:30px;display:grid;place-items:center;color:rgba(255,255,255,.5);transition:color .2s,transform .25s var(--ease)}

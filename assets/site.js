@@ -507,7 +507,7 @@ var ORDER_CONFIG = {
     return VEG_CATS.test(catId) || /^(Vegetable|Paneer|Palak|Dal|Aloo|Okra|Channa|Mutter|Malai Kofta|Mirch|Mushroom|Kadai Vegetable|Gutti|Gongura Dal|Samosa|Onion|Spinach|Gobi|Baby Corn|Chilli Paneer|Curd|Tamarind|Lemon|Bhele|Papidi)/.test(name);
   }
   function isSpicy(name) {
-    return /chilli|chili|vindaloo|bullet|chettinad|gongura|mirchi|mirch|andhra|65|manchurian/i.test(name);
+    return /chilli|chili|vindaloo|bullet|chettinad|mirchi|mirch ka|rogan josh/i.test(name);
   }
 
   // The ribbon: an orange banner with swallow-tail ends, drawn as SVG so the
