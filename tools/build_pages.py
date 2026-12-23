@@ -80,34 +80,57 @@ def header(active, depth):
 
 
 def footer(depth):
+    """The printed menu's back cover, as a footer.
+
+    Built on the patterns that make a footer worth scrolling to: one big call
+    to action sitting above it, layered waves, a marquee rule, and the brand
+    set oversized across the full width with only a handful of links.
+    """
     up = "../" * depth
-    return f"""<footer class="foot">
+    return f"""<section class="foot-cta" aria-labelledby="footcta-h">
+  <div class="wrap foot-cta-in">
+    <p class="eyebrow center">Open {HOURS_LINE.split('·')[0].strip()}</p>
+    <h2 id="footcta-h" class="foot-cta-h">Hungry?</h2>
+    <div class="foot-cta-actions">
+      <a class="btn btn--orange order-link" href="{ORDER}" target="_blank" rel="noopener">Order online</a>
+      <a class="btn btn--ghost" data-call href="tel:{TEL}">Call {PHONE}</a>
+    </div>
+  </div>
+</section>
+<footer class="foot">
 {WAVES}
   <div class="wrap foot-in">
     <div class="foot-lockup">
       {DIYA}
-      <img class="foot-logo" src="{up}assets/logo.svg" alt="{NAME} — Add Spice to Life" width="900" height="400">
+      <div class="wreath">
+{WREATH}
+        <p class="wreath-script">thank<br>you!</p>
+      </div>
       {DIYA}
     </div>
-    <div class="wreath">
-{WREATH}
-      <p class="wreath-script">thank<br>you!</p>
-    </div>
+
     <div class="foot-info">
       <p><a data-maps href="{MAPS}" target="_blank" rel="noopener"><span data-address-full>{ADDRESS}, {CITY}</span></a></p>
-      <p><a data-phone href="tel:{TEL}">{PHONE}</a></p>
+      <p><a class="foot-tel" data-phone href="tel:{TEL}">{PHONE}</a></p>
       <p class="foot-hours">{HOURS_LINE} · <span data-closed-note>Closed Tuesdays</span></p>
     </div>
+
     <nav class="foot-links" aria-label="Footer">
       <a href="{up}">Home</a>
       <a href="{up}menu/">Menu</a>
       <a href="{up}visit/">Visit</a>
       <a class="is-order order-link" href="{ORDER}" target="_blank" rel="noopener">Order online</a>
     </nav>
-    <div class="foot-base">
-      <span>{NAME} · Add Spice to Life</span>
-      <span>Preview site</span>
-    </div>
+  </div>
+
+  <div class="foot-wordmark" aria-hidden="true">
+    <span class="foot-wordmark-text">Spicy India</span>
+    <span class="foot-wordmark-tag">Add spice to life</span>
+  </div>
+
+  <div class="wrap foot-base">
+    <span>{NAME} · {ADDRESS}, {CITY}</span>
+    <span>Preview site</span>
   </div>
 </footer>
 <script src="{up}assets/site.js"></script>
@@ -333,7 +356,7 @@ def build_index():
     <div class="wrap">
       <div class="story reveal">
         <figure class="story-fig">
-          <img src="assets/owner-reddy.jpg" alt="Reddy, the owner of Spicy India" width="710" height="960" loading="lazy" decoding="async">
+          <img src="assets/owner-reddy.jpg" alt="Reddy, the owner of Spicy India" width="355" height="348" loading="lazy" decoding="async">
           <figcaption>Reddy welcomes you</figcaption>
         </figure>
         <div class="story-copy">
@@ -456,7 +479,7 @@ def build_index():
             <span class="scene-pin scene-pin--1">Add spice to life</span>
             <span class="scene-pin scene-pin--2">Free parking out front</span>
           </div>
-          <p class="scene-hint" data-scene-hint><i data-icon="cursor"></i><span>Move your cursor across the building</span></p>
+          <p class="scene-hint" data-scene-hint><i data-icon="cursor"></i><span>Drag to look around</span></p>
         </div>
         <div class="visit" style="grid-template-columns:1fr;gap:34px">
 {hours_block()}
@@ -616,7 +639,7 @@ def build_visit():
     <div class="wrap">
       <div class="story reveal">
         <figure class="story-fig">
-          <img src="../assets/owner-reddy.jpg" alt="Reddy, the owner of Spicy India" width="710" height="960" loading="lazy" decoding="async">
+          <img src="../assets/owner-reddy.jpg" alt="Reddy, the owner of Spicy India" width="355" height="348" loading="lazy" decoding="async">
           <figcaption>Reddy welcomes you</figcaption>
         </figure>
         <div class="story-copy">

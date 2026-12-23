@@ -87,16 +87,6 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "verified": "representative"
     },
-    "Samosa Chat": {
-      "file": "assets/dishes/samosa-chat.jpg",
-      "w": 1600,
-      "h": 1247,
-      "source": "https://commons.wikimedia.org/wiki/File:Samosa_chat_at_Kochi,_Kerala_-_September_2026.jpg",
-      "credit": "Dev Jadiya / Wikimedia Commons (CC BY-SA 4.0)",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "verified": "representative"
-    },
     "Papidi Chat": {
       "file": "assets/dishes/papidi-chat.jpg",
       "w": 955,
@@ -245,16 +235,6 @@
       "credit": "Monali.mishra / Wikimedia Commons (CC BY-SA 4.0)",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "verified": "representative"
-    },
-    "Vegetable Korma": {
-      "file": "assets/dishes/vegetable-korma.jpg",
-      "w": 1200,
-      "h": 1600,
-      "source": "https://commons.wikimedia.org/wiki/File:Vegetable_Kurma_India.jpg",
-      "credit": "Divya Kudua / Wikimedia Commons (CC BY 2.0)",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
       "verified": "representative"
     },
     "Dal-Tadka Indian Style": {
@@ -751,33 +731,35 @@
     }
   },
   "unverified": [
-    "Cut Mirchi",
-    "Baby Corn Manchurian",
-    "Spicy India Boneless Chicken Biryani",
-    "Fish Biryani",
-    "Lamb Biryani",
-    "Mushroom Mutter Masala",
-    "Kadai Vegetable",
-    "Vegetable Chettinad",
-    "Gongura Dal",
     "Aloo Gobi Dry",
+    "Baby Corn Manchurian",
     "Chicken Saag",
-    "Gongura Chicken Curry",
-    "Methi Chicken Curry",
-    "Gongura Mutton",
-    "Malabar Shrimp",
-    "Extra Meat",
     "Chilli Naan",
-    "Onion Kulcha",
     "Coke",
+    "Cut Mirchi",
     "Diet Coke",
+    "Dr. Pepper",
+    "Extra Meat",
+    "Fanta",
+    "Fish Biryani",
+    "Gongura Chicken Curry",
+    "Gongura Dal",
+    "Gongura Mutton",
+    "Kadai Vegetable",
+    "Lamb Biryani",
+    "Lemonade",
+    "Malabar Shrimp",
+    "Methi Chicken Curry",
+    "Mushroom Mutter Masala",
+    "Onion Kulcha",
+    "Root Beer",
+    "Samosa Chat",
+    "Spicy India Boneless Chicken Biryani",
     "Sprite",
     "Sweet Tea",
     "Unsweet Tea",
-    "Dr. Pepper",
-    "Lemonade",
-    "Fanta",
-    "Root Beer"
+    "Vegetable Chettinad",
+    "Vegetable Korma"
   ],
   "notes": "'own-photo' = food or building at Spicy India itself, taken by customers and posted to the restaurant's Google Maps or Yelp listing. Copyright stays with the people who took them; get the owner's/photographer's OK before public launch. 'representative' = freely licensed Wikimedia Commons photo of the same dish, NOT Spicy India's plate; CC BY / CC BY-SA images need the 'credit' and license shown on the site. Images were cropped and resized. In samosa.jpg a customer's ID card at the edge of the table was painted out."
 }

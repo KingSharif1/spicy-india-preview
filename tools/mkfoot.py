@@ -8,9 +8,9 @@ waves = '''<svg class="foot-waves" viewBox="0 0 1440 620" preserveAspectRatio="n
 <circle cx="1478" cy="318" r="104" fill="#B7C94E" opacity=".85"/>
 <circle cx="-28" cy="452" r="70" fill="#B7C94E" opacity=".8"/>
 <circle cx="1372" cy="42" r="44" fill="#B7C94E" opacity=".7"/>
-<g class="foot-leaf" transform="translate(1142 22)" fill="none" stroke="#3F6E22" stroke-width="2.6" stroke-linecap="round" opacity=".75">
+<g class="foot-leaf" transform="translate(1108 62)" fill="none" stroke="#3F6E22" stroke-width="2.6" stroke-linecap="round" opacity=".7">
 <path d="M8 46 Q72 8 154 2"/>{sprig}</g>
-<g class="foot-leaf" transform="translate(34 486) scale(.9)" fill="none" stroke="#3F6E22" stroke-width="3.2" stroke-linecap="round" opacity=".7">
+<g class="foot-leaf" transform="translate(96 432) scale(1.05)" fill="none" stroke="#3F6E22" stroke-width="3.2" stroke-linecap="round" opacity=".62">
 <path d="M10 92 C-6 40 36 6 60 22 C78 34 63 59 45 51 C29 44 39 20 63 8"/></g>
 </svg>'''
 sprig = "".join(
