@@ -851,3 +851,19 @@ body[data-page="menu"] .foot{background:var(--leaf-deep)}
   body[data-page="menu"]{background:#fff;color:#000}
   .item-price,.ribbon-text{fill:#000;color:#000}
 }
+
+/* Professional footer + moderate corners (Dec 23) */
+:root{--r:14px}
+.btn,.card,.dish,.chip,input,select,textarea,.order-actions a,.foot2-col a{border-radius:var(--r)!important}
+img,.hero-media,.signature-card,.catering-card{border-radius:18px}
+.foot2{background:#173D22;color:#F7EFE0;margin-top:0;padding:56px 0 0;overflow:hidden}
+.foot2-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-bottom:40px}
+.foot2-logo{width:170px;height:auto;background:#F7EFE0;border-radius:14px;padding:8px}
+.foot2-brand p{opacity:.85;max-width:280px;line-height:1.6}
+.foot2-col h3{color:#F2A541;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin:0 0 14px}
+.foot2-col p{line-height:1.7;opacity:.9;margin:0}
+.foot2-col a{display:block;color:#F7EFE0;text-decoration:none;padding:6px 0;opacity:.9}
+.foot2-col a:hover{color:#F2A541;opacity:1}
+.foot2-word{font-size:clamp(3.2rem,11.5vw,10rem);font-weight:900;letter-spacing:.02em;line-height:.95;text-align:center;color:#F7EFE0;opacity:.96;white-space:nowrap;padding:10px 0 4px}
+.foot2-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(247,239,224,.2);padding:18px 0 96px;font-size:.85rem;opacity:.8}
+@media(max-width:760px){.foot2-top{grid-template-columns:1fr 1fr}.foot2-brand{grid-column:1/-1}}
