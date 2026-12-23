@@ -939,3 +939,4 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
 .diorama img{width:100%;display:block;animation:dioFloat 7s ease-in-out infinite}
 @keyframes dioFloat{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.05) translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.diorama img{animation:none}}
+.hero-logo,.brand img{background:transparent!important}
