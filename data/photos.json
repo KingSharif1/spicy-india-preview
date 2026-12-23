@@ -47,6 +47,76 @@
       "credit": "Yelp customer photo of Spicy India",
       "verified": "own-photo"
     },
+    "Paneer Pakora": {
+      "file": "assets/dishes/paneer-pakora.jpg",
+      "w": 1280,
+      "h": 853,
+      "source": "https://commons.wikimedia.org/wiki/File:Paneer_Pakora_-_Cottage_Cheese_Fritters.jpg",
+      "credit": "Vidurmayor / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Vegetable Manchurian": {
+      "file": "assets/dishes/vegetable-manchurian.jpg",
+      "w": 1600,
+      "h": 1063,
+      "source": "https://commons.wikimedia.org/wiki/File:Veg_manchurian_recipe.jpg",
+      "credit": "Kvr.lohith / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Gobi Manchurian": {
+      "file": "assets/dishes/gobi-manchurian.jpg",
+      "w": 1600,
+      "h": 1443,
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%B2%97%E0%B3%8B%E0%B2%AC%E0%B2%BF_%E0%B2%AE%E0%B2%82%E0%B2%9A%E0%B3%81%E0%B2%B0%E0%B2%BF.jpg",
+      "credit": "Yakshitha / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Chilli Paneer": {
+      "file": "assets/dishes/chilli-paneer.jpg",
+      "w": 1600,
+      "h": 1593,
+      "source": "https://commons.wikimedia.org/wiki/File:Chilly_Paneer_01.jpg",
+      "credit": "Marajozkee / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Samosa Chat": {
+      "file": "assets/dishes/samosa-chat.jpg",
+      "w": 1600,
+      "h": 1247,
+      "source": "https://commons.wikimedia.org/wiki/File:Samosa_chat_at_Kochi,_Kerala_-_September_2026.jpg",
+      "credit": "Dev Jadiya / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Papidi Chat": {
+      "file": "assets/dishes/papidi-chat.jpg",
+      "w": 955,
+      "h": 1004,
+      "source": "https://commons.wikimedia.org/wiki/File:Papdi_Chaat_Plate.jpg",
+      "credit": "Raghavendra / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Bhele Poori": {
+      "file": "assets/dishes/bhele-poori.jpg",
+      "w": 1600,
+      "h": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:CHATPATI_BHELPURI.JPG",
+      "credit": "Aarti tripathi pandey / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
     "Vegetable Dum Biryani": {
       "file": "assets/dishes/vegetable-dum-biryani.jpg",
       "w": 1600,
@@ -77,6 +147,46 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "verified": "representative"
     },
+    "Shrimp Dum Biryani": {
+      "file": "assets/dishes/shrimp-dum-biryani.jpg",
+      "w": 1024,
+      "h": 683,
+      "source": "https://commons.wikimedia.org/wiki/File:Prawns_biriyani.JPG",
+      "credit": "Renupradhul / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Egg Dum Biryani": {
+      "file": "assets/dishes/egg-dum-biryani.jpg",
+      "w": 1600,
+      "h": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:Egg_biryani.JPG",
+      "credit": "Nirav bulsara / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Chicken Tikka Kebab": {
+      "file": "assets/dishes/chicken-tikka-kebab.jpg",
+      "w": 1600,
+      "h": 1067,
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_Tikka_Kebab.jpg",
+      "credit": "Sumit Surai / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Hariyali Kebab": {
+      "file": "assets/dishes/hariyali-kebab.jpg",
+      "w": 1200,
+      "h": 1600,
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_Hariyali_Kabab.jpg",
+      "credit": "Solomon The Magnifico / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
     "Chicken Tandoori Kebab": {
       "file": "assets/dishes/chicken-tandoori-kebab.jpg",
       "w": 1600,
@@ -87,12 +197,82 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "verified": "representative"
     },
+    "Kebab Platter": {
+      "file": "assets/dishes/kebab-platter.jpg",
+      "w": 1600,
+      "h": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_Tandoor_Mix_Platter.jpg",
+      "credit": "Contentshare / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Sheek Kabab": {
+      "file": "assets/dishes/sheek-kabab.jpg",
+      "w": 1600,
+      "h": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:Mutton_Seekh_Kabab.JPG",
+      "credit": "Dheerajk88 / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Mirch Ka Salan": {
+      "file": "assets/dishes/mirch-ka-salan.jpg",
+      "w": 1600,
+      "h": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Hari_Mirchi_Ka_Salan.JPG",
+      "credit": "Miansari66 / Wikimedia Commons (CC0)",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "verified": "representative"
+    },
     "Malai Kofta": {
       "file": "assets/dishes/malai-kofta.jpg",
       "w": 1600,
       "h": 1600,
       "source": "https://commons.wikimedia.org/wiki/File:MalaiKofta.jpg",
       "credit": "Monali.mishra / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Vegetable Korma": {
+      "file": "assets/dishes/vegetable-korma.jpg",
+      "w": 1200,
+      "h": 1600,
+      "source": "https://commons.wikimedia.org/wiki/File:Vegetable_Kurma_India.jpg",
+      "credit": "Divya Kudua / Wikimedia Commons (CC BY 2.0)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "verified": "representative"
+    },
+    "Dal-Tadka Indian Style": {
+      "file": "assets/dishes/dal-tadka-indian-style.jpg",
+      "w": 1600,
+      "h": 1067,
+      "source": "https://commons.wikimedia.org/wiki/File:Dal_Tadka-Delhi.jpg",
+      "credit": "AugustineKajur / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Dal-Spinach Indian Style": {
+      "file": "assets/dishes/dal-spinach-indian-style.jpg",
+      "w": 1600,
+      "h": 1071,
+      "source": "https://commons.wikimedia.org/wiki/File:Dal_Palak_Spinach_and_lentil_curry_(15914333462).jpg",
+      "credit": "Yummy O Yummy / Wikimedia Commons (CC BY 2.0)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "verified": "representative"
+    },
+    "Gutti Vankaya": {
+      "file": "assets/dishes/gutti-vankaya.jpg",
+      "w": 1600,
+      "h": 1422,
+      "source": "https://commons.wikimedia.org/wiki/File:Gutti_vankaya_curry.jpg",
+      "credit": "Nare lakshmi devi / Wikimedia Commons (CC BY-SA 4.0)",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "verified": "representative"
@@ -113,6 +293,16 @@
       "h": 1084,
       "source": "https://commons.wikimedia.org/wiki/File:Cottage_cheese_in_spinach_gravy(palak_paneer).jpg",
       "credit": "Radhikamprabhu82 / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Mutter Paneer": {
+      "file": "assets/dishes/mutter-paneer.jpg",
+      "w": 1600,
+      "h": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:Matar_Paneer.JPG",
+      "credit": "Subhankar Chatterjee / Wikimedia Commons (CC BY-SA 4.0)",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "verified": "representative"
@@ -147,12 +337,22 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "verified": "representative"
     },
+    "Okra Fry": {
+      "file": "assets/dishes/okra-fry.jpg",
+      "w": 1600,
+      "h": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:Karari_bhindi_!!!.jpg",
+      "credit": "Ashwani Singh / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
     "Dal Makhani": {
       "file": "assets/dishes/dal-makhani.jpg",
       "w": 1600,
-      "h": 1323,
-      "source": "https://commons.wikimedia.org/wiki/File:Dal_makhani.jpg",
-      "credit": "TarnishedPath / Wikimedia Commons (CC BY-SA 4.0)",
+      "h": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:Dal_Makhani_01.jpg",
+      "credit": "Marajozkee / Wikimedia Commons (CC BY-SA 4.0)",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "verified": "representative"
@@ -177,6 +377,26 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "verified": "representative"
     },
+    "Spicy India Chicken Curry": {
+      "file": "assets/dishes/spicy-india-chicken-curry.jpg",
+      "w": 1600,
+      "h": 759,
+      "source": "https://commons.wikimedia.org/wiki/File:Andhra_Chicken_Curry_-_WCI-Day0-Dinner.jpg",
+      "credit": "Sumitsurai / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Chicken Chettinad": {
+      "file": "assets/dishes/chicken-chettinad.jpg",
+      "w": 1600,
+      "h": 1205,
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_Chettinadu_-_Calcutta_16_2026-07-11.jpg",
+      "credit": "Andy Li / Wikimedia Commons (CC0)",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "verified": "representative"
+    },
     "Butter Chicken": {
       "file": "assets/dishes/butter-chicken.jpg",
       "w": 1344,
@@ -197,6 +417,36 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "verified": "representative"
     },
+    "Spicy India Goat Curry": {
+      "file": "assets/dishes/spicy-india-goat-curry.jpg",
+      "w": 1600,
+      "h": 1063,
+      "source": "https://commons.wikimedia.org/wiki/File:Goat_Meat_Curry_-_Kolkata_2011-03-02_1836.JPG",
+      "credit": "Biswarup Ganguly / Wikimedia Commons (CC BY 3.0)",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "verified": "representative"
+    },
+    "Goat Rogan Josh": {
+      "file": "assets/dishes/goat-rogan-josh.jpg",
+      "w": 1600,
+      "h": 1524,
+      "source": "https://commons.wikimedia.org/wiki/File:Mutton_Rogan_Josh_curry.jpg",
+      "credit": "Kajori.p / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Lamb Vindaloo": {
+      "file": "assets/dishes/lamb-vindaloo.jpg",
+      "w": 1600,
+      "h": 1501,
+      "source": "https://commons.wikimedia.org/wiki/File:Lamb_vindaloo_in_Helsinki.jpg",
+      "credit": "JIP / Wikimedia Commons (CC BY-SA 3.0)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "verified": "representative"
+    },
     "Lamb Curry": {
       "file": "assets/dishes/lamb-curry.jpg",
       "w": 1514,
@@ -205,12 +455,92 @@
       "credit": "Angel Howart (Google review of Spicy India)",
       "verified": "own-photo"
     },
+    "Lamb Rogan Josh": {
+      "file": "assets/dishes/lamb-rogan-josh.jpg",
+      "w": 1600,
+      "h": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:Rogan_Josh.JPG",
+      "credit": "Miansari66 / Wikimedia Commons (CC0)",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "verified": "representative"
+    },
+    "Spicy India Fish Curry": {
+      "file": "assets/dishes/spicy-india-fish-curry.jpg",
+      "w": 1170,
+      "h": 1418,
+      "source": "https://commons.wikimedia.org/wiki/File:Fish_curry,_Nellore,_andhra_pradesh_-DSC_0001.jpg",
+      "credit": "V Bhavya / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Shrimp Masala": {
+      "file": "assets/dishes/shrimp-masala.jpg",
+      "w": 1600,
+      "h": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:Prawns_Masala.jpg",
+      "credit": "Aiswaryamenonp / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Malabar Fish": {
+      "file": "assets/dishes/malabar-fish.jpg",
+      "w": 1600,
+      "h": 1067,
+      "source": "https://commons.wikimedia.org/wiki/File:Malabari_Fish_Curry_(Rawas).JPG",
+      "credit": "Kajori.p / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
     "Vegetable Fried Rice": {
       "file": "assets/dishes/vegetable-fried-rice.jpg",
       "w": 1600,
       "h": 1493,
       "source": "https://commons.wikimedia.org/wiki/File:Kerala_vegetable_fried_rice_2.jpg",
       "credit": "Ganesh Mohan T / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Egg Fried Rice": {
+      "file": "assets/dishes/egg-fried-rice.jpg",
+      "w": 1200,
+      "h": 1600,
+      "source": "https://commons.wikimedia.org/wiki/File:Egg_Fried_Rice.jpg",
+      "credit": "Gaurav Dhwaj Khadka / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Chicken Fried Rice": {
+      "file": "assets/dishes/chicken-fried-rice.jpg",
+      "w": 1126,
+      "h": 576,
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_Fried_rice.jpg",
+      "credit": "Deepak Official Id / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Vegetable Noodles": {
+      "file": "assets/dishes/vegetable-noodles.jpg",
+      "w": 1600,
+      "h": 1184,
+      "source": "https://commons.wikimedia.org/wiki/File:Hakka_Noodles_Veg.jpg",
+      "credit": "Farhana Sayyed / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Egg Noodles": {
+      "file": "assets/dishes/egg-noodles.jpg",
+      "w": 1500,
+      "h": 1600,
+      "source": "https://commons.wikimedia.org/wiki/File:Street_Style_Egg_Hakka_Noodles_(Chowmein)_with_Vegetables_and_Scrambled_Egg.jpg",
+      "credit": "Compassfoodie / Wikimedia Commons (CC BY-SA 4.0)",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "verified": "representative"
@@ -223,6 +553,36 @@
       "credit": "Mack Male from Edmonton, AB, Canada / Wikimedia Commons (CC BY-SA 2.0)",
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "verified": "representative"
+    },
+    "Curd Rice": {
+      "file": "assets/dishes/curd-rice.jpg",
+      "w": 1600,
+      "h": 1212,
+      "source": "https://commons.wikimedia.org/wiki/File:Curd_Rice.jpg",
+      "credit": "Sudharshan Shanmugasundaram / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Tamarind Rice": {
+      "file": "assets/dishes/tamarind-rice.jpg",
+      "w": 1600,
+      "h": 1600,
+      "source": "https://commons.wikimedia.org/wiki/File:Puliyogare_Or_Tamarind_Rice.jpg",
+      "credit": "Manjeshwari poet mysore / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Lemon Rice": {
+      "file": "assets/dishes/lemon-rice.jpg",
+      "w": 1600,
+      "h": 1323,
+      "source": "https://commons.wikimedia.org/wiki/File:Lemon_Rice_in_Kerala.jpg",
+      "credit": "Ganesh Gore / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "verified": "representative"
     },
     "Plain Naan": {
@@ -269,6 +629,26 @@
       "credit": "Thu Nguyen (Google review of Spicy India)",
       "verified": "own-photo"
     },
+    "Salt Lassi": {
+      "file": "assets/dishes/salt-lassi.jpg",
+      "w": 1185,
+      "h": 1600,
+      "source": "https://commons.wikimedia.org/wiki/File:Salt_lassi.jpg",
+      "credit": "Raksanand / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Sweet Lassi": {
+      "file": "assets/dishes/sweet-lassi.jpg",
+      "w": 1293,
+      "h": 1600,
+      "source": "https://commons.wikimedia.org/wiki/File:Banarasi_Lassi.jpg",
+      "credit": "Harshmander Rastogi / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
     "Chai Tea": {
       "file": "assets/dishes/chai-tea.jpg",
       "w": 1600,
@@ -277,6 +657,26 @@
       "credit": "Miansari66 / Wikimedia Commons (Public domain)",
       "license": "Public domain",
       "license_url": "",
+      "verified": "representative"
+    },
+    "Coffee": {
+      "file": "assets/dishes/coffee.jpg",
+      "w": 1600,
+      "h": 1300,
+      "source": "https://commons.wikimedia.org/wiki/File:Filter-Coffee.jpg",
+      "credit": "Triv.rao / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified": "representative"
+    },
+    "Gajar Halwa": {
+      "file": "assets/dishes/gajar-halwa.jpg",
+      "w": 1600,
+      "h": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:Gajar_Ka_Halwa_-_Indian_Desert.JPG",
+      "credit": "Zeel Patel / Wikimedia Commons (CC BY-SA 4.0)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "verified": "representative"
     },
     "Gulab Jamun": {
@@ -302,77 +702,37 @@
   },
   "unverified": [
     "Cut Mirchi",
-    "Paneer Pakora",
-    "Vegetable Manchurian",
-    "Gobi Manchurian",
     "Baby Corn Manchurian",
-    "Chilli Paneer",
-    "Samosa Chat",
-    "Papidi Chat",
-    "Bhele Poori",
     "Spicy India Boneless Chicken Biryani",
-    "Shrimp Dum Biryani",
     "Fish Biryani",
-    "Egg Dum Biryani",
     "Lamb Biryani",
-    "Chicken Tikka Kebab",
-    "Hariyali Kebab",
     "Malai Kebab",
-    "Kebab Platter",
-    "Sheek Kabab",
-    "Mirch Ka Salan",
     "Mushroom Mutter Masala",
     "Kadai Vegetable",
-    "Vegetable Korma",
     "Vegetable Chettinad",
-    "Dal-Tadka Indian Style",
     "Dal-Tomato Indian Style",
-    "Dal-Spinach Indian Style",
     "Gongura Dal",
-    "Gutti Vankaya",
-    "Mutter Paneer",
     "Aloo Gobi Dry",
-    "Okra Fry",
     "Chicken Saag",
     "Chicken Kadai",
-    "Spicy India Chicken Curry",
-    "Chicken Chettinad",
     "Gongura Chicken Curry",
     "Methi Chicken Curry",
     "Chicken Vindaloo",
-    "Spicy India Goat Curry",
-    "Goat Rogan Josh",
     "Gongura Mutton",
-    "Lamb Vindaloo",
-    "Lamb Rogan Josh",
-    "Spicy India Fish Curry",
-    "Shrimp Masala",
-    "Malabar Fish",
     "Malabar Shrimp",
     "Spicy India Shrimp Curry",
     "Extra Meat",
-    "Egg Fried Rice",
-    "Chicken Fried Rice",
-    "Vegetable Noodles",
-    "Egg Noodles",
-    "Curd Rice",
-    "Tamarind Rice",
-    "Lemon Rice",
     "Chilli Naan",
     "Onion Kulcha",
-    "Salt Lassi",
-    "Sweet Lassi",
     "Coke",
     "Diet Coke",
     "Sprite",
-    "Coffee",
     "Sweet Tea",
     "Unsweet Tea",
     "Dr. Pepper",
     "Lemonade",
     "Fanta",
-    "Root Beer",
-    "Gajar Halwa"
+    "Root Beer"
   ],
   "notes": "'own-photo' = food or building at Spicy India itself, taken by customers and posted to the restaurant's Google Maps or Yelp listing. Copyright stays with the people who took them; get the owner's/photographer's OK before public launch. 'representative' = freely licensed Wikimedia Commons photo of the same dish, NOT Spicy India's plate; CC BY / CC BY-SA images need the 'credit' and license shown on the site. Images were cropped and resized. In samosa.jpg a customer's ID card at the edge of the table was painted out."
 }

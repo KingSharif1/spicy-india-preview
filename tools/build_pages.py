@@ -278,11 +278,8 @@ def build_index():
 
   <section class="hero">
     <div class="hero-media">
-      <picture>
-        <source media="(max-width:860px)" srcset="assets/dishes/butter-chicken.jpg">
-        <img src="assets/Banner_palak-paneer.jpg" alt="Butter chicken with fresh naan at Spicy India"
-             width="1024" height="514" fetchpriority="high" decoding="async">
-      </picture>
+      <img src="assets/dishes/butter-chicken.jpg" alt="Butter chicken with fresh naan at Spicy India"
+           width="1344" height="1011" fetchpriority="high" decoding="async">
     </div>
     <div class="wrap">
       <div class="hero-in">

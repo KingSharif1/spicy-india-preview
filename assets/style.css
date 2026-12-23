@@ -617,7 +617,7 @@ body[data-page="menu"] .foot{background:var(--leaf-deep)}
   transition:background .2s;user-select:none;
 }
 .chip:hover{background:rgba(255,255,255,.12)}
-.chip input{position:absolute;opacity:0;width:0;height:0}
+.chip input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
 .chip:has(input:checked){background:var(--orange);border-color:var(--orange);color:#2A1504}
 .chip svg{width:16px;height:16px}
 .menu-count{font-size:13.5px;color:#EAF4DC;padding-top:12px}
@@ -652,11 +652,13 @@ body[data-page="menu"] .foot{background:var(--leaf-deep)}
 .gloss{position:relative;cursor:help;border-bottom:1px dotted rgba(255,255,255,.55)}
 .gloss-pop{
   position:absolute;left:0;top:calc(100% + 10px);z-index:30;width:max-content;max-width:min(300px,78vw);
-  background:var(--paper);color:var(--ink);padding:12px 15px;font-size:14px;line-height:1.45;font-weight:500;
-  letter-spacing:0;text-transform:none;box-shadow:var(--shadow-lift);border-left:3px solid var(--orange);
+  background:var(--paper);color:var(--ink);padding:12px 15px;box-shadow:var(--shadow-lift);
+  border-left:3px solid var(--orange);text-align:left;
+  font-family:"Archivo",system-ui,sans-serif;font-size:14px;line-height:1.5;font-weight:400;
+  letter-spacing:0;text-transform:none;text-shadow:none;
   opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease);
 }
-.gloss-pop b{display:block;font-family:"Rozha One",Georgia,serif;font-size:17px;margin-bottom:3px;letter-spacing:0}
+.gloss-pop b{display:block;font-family:"Rozha One",Georgia,serif;font-weight:400;font-size:19px;margin-bottom:4px;letter-spacing:0;color:var(--red)}
 .gloss.is-open .gloss-pop,.gloss:hover .gloss-pop,.gloss:focus-visible .gloss-pop{opacity:1;transform:none;pointer-events:auto}
 .ribbon-gloss{position:absolute;inset:0;background:none;border:0;width:100%;cursor:help}
 

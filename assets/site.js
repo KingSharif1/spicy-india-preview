@@ -48,8 +48,10 @@ var ORDER_CONFIG = {
     return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
   function titleCase(s) {
-    if (s !== s.toUpperCase()) return s;
-    return s.toLowerCase().replace(/(^|[\s\-(\/])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
+    var t = s === s.toUpperCase()
+      ? s.toLowerCase().replace(/(^|[\s\-(\/])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); })
+      : s;
+    return t.replace(/ - /g, " \u2014 ");   // the printed menu sets these as dashes
   }
   function money(n) { return "$" + n.toFixed(2); }
   function num(s) { return parseFloat(String(s).replace(/[^0-9.]/g, "")) || 0; }
@@ -434,7 +436,6 @@ var ORDER_CONFIG = {
     var tags = [];
     if (d.veg) tags.push('<span class="tag tag--veg">Vegetarian</span>');
     if (d.spicy) tags.push('<span class="tag tag--spicy">Spicy</span>');
-    if (d.cat) tags.push('<span class="tag">' + esc(d.cat) + "</span>");
     var g = glossFor(d.name);
     return media +
       '<p class="detail-cat">' + esc(d.cat || "Spicy India") + "</p>" +
@@ -686,32 +687,42 @@ var ORDER_CONFIG = {
     track.addEventListener("scroll", function () { requestAnimationFrame(paint); }, { passive: true });
     window.addEventListener("resize", paint);
 
-    // pointer drag, so the slider feels the same with a mouse as with a thumb
-    var down = false, startX = 0, startScroll = 0, moved = 0;
+    // Pointer drag, so the slider feels the same with a mouse as with a thumb.
+    // Capture is taken only once a real drag starts — capturing on pointerdown
+    // retargets the following click to the track and swallows taps on the
+    // Add buttons inside the cards.
+    var down = false, dragging = false, startX = 0, startScroll = 0, moved = 0, capturedId = null;
+    var DRAG_SLOP = 6;
     track.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "touch") return;      // native momentum is better on touch
-      down = true; moved = 0;
+      down = true; dragging = false; moved = 0;
       startX = e.clientX; startScroll = track.scrollLeft;
-      track.classList.add("is-dragging");
-      track.setPointerCapture(e.pointerId);
     });
     track.addEventListener("pointermove", function (e) {
       if (!down) return;
       var dx = e.clientX - startX;
       moved = Math.abs(dx);
+      if (!dragging && moved <= DRAG_SLOP) return;
+      if (!dragging) {
+        dragging = true;
+        track.classList.add("is-dragging");
+        try { track.setPointerCapture(e.pointerId); capturedId = e.pointerId; } catch (err) {}
+      }
       track.scrollLeft = startScroll - dx;
     });
-    function release(e) {
+    function release() {
       if (!down) return;
       down = false;
-      track.classList.remove("is-dragging");
-      if (moved > 8) {
+      if (dragging) {
+        track.classList.remove("is-dragging");
         var s = step() || 1;
         track.scrollTo({ left: Math.round(track.scrollLeft / s) * s, behavior: REDUCED ? "auto" : "smooth" });
         var swallow = function (ev) { ev.stopPropagation(); ev.preventDefault(); };
         track.addEventListener("click", swallow, { capture: true, once: true });
+        setTimeout(function () { track.removeEventListener("click", swallow, { capture: true }); }, 0);
       }
-      if (e && e.pointerId != null) { try { track.releasePointerCapture(e.pointerId); } catch (err) {} }
+      dragging = false;
+      if (capturedId != null) { try { track.releasePointerCapture(capturedId); } catch (err) {} capturedId = null; }
     }
     track.addEventListener("pointerup", release);
     track.addEventListener("pointercancel", release);
