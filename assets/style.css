@@ -934,3 +934,8 @@ body{padding-bottom:76px}
 .actionbar{bottom:0!important;transform:translateZ(0);min-height:64px}
 .actionbar a{padding:10px 4px calc(10px + env(safe-area-inset-bottom))!important}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+
+.diorama{position:relative;border-radius:18px;overflow:hidden}
+.diorama img{width:100%;display:block;animation:dioFloat 7s ease-in-out infinite}
+@keyframes dioFloat{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.05) translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.diorama img{animation:none}}
