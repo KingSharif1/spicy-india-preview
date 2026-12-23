@@ -940,3 +940,4 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
 @keyframes dioFloat{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.05) translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.diorama img{animation:none}}
 .hero-logo,.brand img{background:transparent!important}
+.brand img,.site-head img[src*=logo]{background:#f4801c!important;border-radius:999px;padding:6px 14px}
