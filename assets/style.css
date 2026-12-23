@@ -301,6 +301,9 @@ ul{margin:0;padding:0;list-style:none}
   will-change:transform;
 }
 .scene-card img{width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:var(--shadow-deep)}
+/* img{display:block} beats the browser's [hidden] rule, so the photo has to
+   be taken out of the layout explicitly once the model has drawn */
+.scene-card img[hidden]{display:none}
 /* the 3D model takes the photo's place once it has drawn */
 .scene-canvas{width:100%;height:auto;display:block;background:linear-gradient(180deg,#BFDCF2 0%,#E7F0F6 62%,#CFD6C6 100%);box-shadow:var(--shadow-deep)}
 .scene-canvas:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
